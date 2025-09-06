@@ -1,0 +1,836 @@
+
+
+
+[#Part: Company Other Details]
+	
+	Add	: Part	: After	: Company SecurityDetails	: VIMIntergrationCMP
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; Fennner Centroid Intergration ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[Part: VIMIntergrationCMP]
+	
+	Lines			:	VIMIntergrationTitle,VIMEnableintegration,VIMCMPOperName;,DownLoadUploadSetup
+	Scroll			:	Vertical
+	
+[Line: VIMIntergrationTitle]
+
+	Right Field		: 	Form SubTitle
+	Local			: 	Field	: Form SubTitle	: Info 	: $$LocaleString:"VIM Integration Details"
+	Space Top 		: 	0.25
+	Space Bottom	: 	0.5
+		
+[Line:VIMEnableintegration]
+	
+	Field			: 	Medium Prompt,VIMEnableintegration
+	Local       	: 	Field : Medium Prompt : Set as    : $$LocaleString:"Enable download Integration ?"
+	Local      	 	: 	Field : Medium Prompt : Color	  : Royal Blue
+	Local 			: 	Field : Default 	  : Style     : Normal Bold
+	Space Top		: 	0.25
+	Explode			: 	VIMEnableintegrationExpload		  : $VIMEnableintegration
+
+[Field: VIMEnableintegration]
+
+    Use         	: 	Logical Field
+    Storage     	: 	VIMEnableintegration
+;	Skip  			: 	If $$value=YES then yes else no
+	
+[Part: VIMEnableintegrationExpload]
+	
+	lines			: 	VIMCompanyCode,VIMpagecount,VIMIntergrationTitleMSD,VIMMSTDownloadURL,VIMMSTDownloadURLStatus,+
+						VIMIntergrationTitleTrans,VIMTRANSDownloadURL,VIMTRANSDownloadURLStatus,+
+						VIMTRANSDownloadURLPur,VIMTRANSDownloadURLPurStatus,VIMTRANSDownloadURLCRNote,+
+						VIMTRANSDownloadURLCRNoteStatus,VIMTRANSDownloadURLDRNote,VIMTRANSDownloadURLDRNoteStatus;,VIMTRANSDownloadURLReceipt,VIMTRANSDownloadURLReceiptStatus,+
+						/*VIMIntergrationTitleVCHTpye,VIMTRANSValueSalesVCHType,+
+						VIMTRANSValueSalesLedger,VIMTRANSValueRecVCHType*/;,VIMTRANSValuePurVCHType,VIMTRANSValuePurLedger,VIMTRANSValueCRVCHType,+
+;						VIMTRANSValueCRLedger
+							
+
+
+
+	
+	Local			: 	Line	: Default	: Space Top		: 0.3
+	Local			: 	Line	: Default	: Space Bottom	: 0.3
+	
+
+	
+[Line:  VIMCompanyCode]
+
+	Field			:	Medium Prompt, VIMCompanyCode
+	Local			: 	Field : Medium Prompt : Info 		: $$LocaleString:"Authorized Compny Code :"	
+	Local			: 	Field : Medium Prompt : Color 		: Royal Blue
+	Local 			: 	Field : Default 	  : Style   	: Small Bold
+	
+
+        
+[Field: VIMCompanyCode]
+
+    Use          	: 	Name Field
+    Storage      	: 	VIMCompanyCode
+	Set as:"12345"
+    Case    	 	: 	Normal
+    Width        	: 	20
+    Style		 	: 	Small Bold
+	ASCIIOnly	 	: 	Yes
+	KBLanguage   	: 	@@EnglishLanguageID
+;	Control 		:   VIMValidateSecurity	: $$ControlVIMCompanyCode:$$Value=yes;	
+    Max  		 	: 	6
+;	Skip    	 	: 	If (not $$isempty:$$value AND $$ControlVIMCompanyCode:$$Value=No) then yes else no
+
+
+	
+[Line:  VIMpagecount]
+
+	Field			:	Medium Prompt, VIMpagecount
+	Local			: 	Field : Medium Prompt : Info 		: $$LocaleString:"Page Count"	
+	Local			: 	Field : Medium Prompt : Color 		: Royal Blue
+	Local 			: 	Field : Default 	  : Style   	: Small Bold
+	
+
+        
+[Field: VIMpagecount]
+
+    Use          	: 	Name Field
+    Storage      	: 	VIMpagecount
+	Set as:" "
+    Case    	 	: 	Normal
+    Width        	: 	20
+    Style		 	: 	Small Bold
+	ASCIIOnly	 	: 	Yes
+	KBLanguage   	: 	@@EnglishLanguageID
+;	Control 		:   VIMValidateSecurity	: $$ControlVIMCompanyCode:$$Value=yes;	
+    ;Max  		 	: 	6
+;	Skip    	 	: 	If (not $$isempty:$$value AND $$ControlVIMCompanyCode:$$Value=No) then yes else no
+
+;;Skip:If $$IsEmpty:$$Value Then No Else Yes;If ($$isempty:#VIMpagecount =Yes) then no else Yes
+
+
+[Line: VIMIntergrationTitleMSD]
+
+	Field			: 	Name Field
+	Local			: 	Field	: Name Field	: Info 		: $$LocaleString:"Master Config :-"
+;	Local			: 	Field	: Name Field	: Border	: Thin Bottom
+	Local			: 	Field 	: Name Field	: Color		: Black
+	
+	Space Top 		: 	0.25
+	Space Bottom	: 	0.5
+	
+
+
+	
+[Line: VIMMSTDownloadURLStatus]
+	
+	Fields      	: Medium Prompt, VIMMSTDownloadURLStatus
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Masters Status URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMMSTDownloadURLStatus]
+	
+     Use        	: Name Field
+     Storage    	: VIMMSTDownloadURLStatus
+	 Full Width 	: Yes	 
+	 Max			: 1000
+	 
+[Line: VIMIntergrationTitleTrans]
+
+	Field			: 	Name Field
+	Local			: 	Field	: Name Field	: Info 		: $$LocaleString:"Transaction Config :-"
+;	Local			: 	Field	: Name Field	: Border	: Thin Bottom
+	Local			: 	Field 	: Name Field	: Color		: Black
+	
+	Space Top 		: 	0.25
+	Space Bottom	: 	0.5
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;new
+
+
+
+[Line: VIMTRANSDownloadURLCRNote]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURLCRNote
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Credit Note Download URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+	
+[Field: VIMTRANSDownloadURLCRNote]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURLCRNote
+	 Full Width 	: Yes	
+	 Max			: 1000
+	 
+[Line: VIMTRANSDownloadURLCRNoteStatus]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURLCRNoteStatus
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Credit Note Status URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+	
+[Field: VIMTRANSDownloadURLCRNoteStatus]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURLCRNoteStatus
+	 Full Width 	: Yes	
+	 Max			: 1000
+	
+[Line: VIMTRANSDownloadURLDRNote]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURLDRNote
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Debit Note Download URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+	
+[Field: VIMTRANSDownloadURLDRNote]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURLDRNote
+	 Full Width 	: Yes	
+	 Max			: 1000
+	 
+[Line: VIMTRANSDownloadURLDRNoteStatus]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURLDRNoteStatus
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Debit Note Status URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+	
+[Field: VIMTRANSDownloadURLDRNoteStatus]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURLDRNoteStatus
+	 Full Width 	: Yes	
+	 Max			: 1000
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[Line: VIMTRANSDownloadURLReceipt]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURLReceipt
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Receipt Download URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+	
+	
+[Field: VIMTRANSDownloadURLReceipt]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURLReceipt
+	 Full Width 	: Yes	
+	 Max			: 1000
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[Line: VIMTRANSDownloadURLReceiptStatus]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURLReceiptStatus
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Receipt Download Status URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	Border			: Thin Bottom
+	
+	
+[Field: VIMTRANSDownloadURLReceiptStatus]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURLReceiptStatus
+	 Full Width 	: Yes	
+	 Max			: 1000
+
+
+
+
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	
+[System:Formulae]
+	
+	VIMValidateSecurity	: "Enter Unit Code And it Must Be 6 Digit"
+	
+[Function : ControlVIMCompanyCode]
+	
+	 Parameter 	: GetVIMCompanyCode	: String
+	 Variable  	: splitcharvar1    		: String 
+	 Variable	: FindStrLen1  			: Number
+	 Variable	: returnvar1 			: Logical
+
+	03 :  SET   : FindStrLen1 : $$StringLength:##GetVIMCompanyCode
+;	05 : Msg Box: FindStrLen : ##FindStrLen 
+	06 : If:  ##FindStrLen1=$$Number:6;8
+	10 : Set: returnvar1 : No
+	15 : Else
+	20 : Set: returnvar1 : Yes
+	25 : End If 
+	30 : Return:##returnvar1
+	
+
+
+
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;; OLD ;;;;;;;;;;;;;;;;;;;;;;;
+;
+;
+;[#Part: Company Other Details]
+;	
+;	Add	: Part	: After	: Company SecurityDetails	: VIMIntergrationCMP
+;	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; Fennner Centroid Intergration ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+;[Part: VIMIntergrationCMP]
+;	
+;	Lines			:	VIMIntergrationTitle,VIMEnableintegration
+;	Scroll			:	Vertical
+;	
+;[Line: VIMIntergrationTitle]
+;
+;	Right Field		: 	Form SubTitle
+;	Local			: 	Field	: Form SubTitle	: Info 	: $$LocaleString:"VIM Integration Details"
+;	Space Top 		: 	0.25
+;	Space Bottom	: 	0.5
+;		
+;[Line:VIMEnableintegration]
+;	
+;	Field			: 	Medium Prompt,VIMEnableintegration
+;	Local       	: 	Field : Medium Prompt : Set as    : $$LocaleString:"Enable Integration ?"
+;	Local      	 	: 	Field : Medium Prompt : Color	  : Royal Blue
+;	Local 			: 	Field : Default 	  : Style     : Normal Bold
+;	Space Top		: 	0.25
+;	Explode			: 	VIMEnableintegrationExpload		  : $VIMEnableintegration
+;
+;[Field: VIMEnableintegration]
+;
+;    Use         	: 	Logical Field
+;    Storage     	: 	VIMEnableintegration
+;;	Skip  			: 	If $$value=YES then yes else no
+;	
+;[Part: VIMEnableintegrationExpload]
+;	
+;	lines			: 	VIMCompanyCode,VIMIntergrationTitleMSD,VIMMSTDownloadURL,VIMMSTDownloadURLStatus,+
+;						VIMIntergrationTitleTrans,VIMTRANSDownloadURL,VIMTRANSDownloadURLStatus,+
+;						VIMTRANSDownloadURLPur,VIMTRANSDownloadURLPurStatus
+;	
+;	Local			: 	Line	: Default	: Space Top		: 0.3
+;	Local			: 	Line	: Default	: Space Bottom	: 0.3
+;	
+;
+;	
+;[Line:  VIMCompanyCode]
+;
+;	Field			:	Medium Prompt, VIMCompanyCode
+;	Local			: 	Field : Medium Prompt : Info 		: $$LocaleString:"Authorized Compny Code :"	
+;	Local			: 	Field : Medium Prompt : Color 		: Royal Blue
+;	Local 			: 	Field : Default 	  : Style   	: Small Bold
+;	
+;
+;        
+;[Field: VIMCompanyCode]
+;
+;    Use          	: 	Name Field
+;    Storage      	: 	VIMCompanyCode
+;	Set as:"12345"
+;    Case    	 	: 	Normal
+;    Width        	: 	20
+;    Style		 	: 	Small Bold
+;	ASCIIOnly	 	: 	Yes
+;	KBLanguage   	: 	@@EnglishLanguageID
+;;	Control 		:   VIMValidateSecurity	: $$ControlVIMCompanyCode:$$Value=yes;	
+;    Max  		 	: 	6
+;;	Skip    	 	: 	If (not $$isempty:$$value AND $$ControlVIMCompanyCode:$$Value=No) then yes else no
+;
+;[Line: VIMIntergrationTitleMSD]
+;
+;	Field			: 	Name Field
+;	Local			: 	Field	: Name Field	: Info 		: $$LocaleString:"Master Config :-"
+;;	Local			: 	Field	: Name Field	: Border	: Thin Bottom
+;	Local			: 	Field 	: Name Field	: Color		: Black
+;	
+;	Space Top 		: 	0.25
+;	Space Bottom	: 	0.5
+;	
+;[Line: VIMMSTDownloadURLStatus]
+;	
+;	Fields      	: Medium Prompt, VIMMSTDownloadURLStatus
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Masters Status URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;[Field: VIMMSTDownloadURLStatus]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMMSTDownloadURLStatus
+;	 Full Width 	: Yes	 
+;	 Max			: 1000
+;	 
+;[Line: VIMIntergrationTitleTrans]
+;
+;	Field			: 	Name Field
+;	Local			: 	Field	: Name Field	: Info 		: $$LocaleString:"Transaction Config :-"
+;;	Local			: 	Field	: Name Field	: Border	: Thin Bottom
+;	Local			: 	Field 	: Name Field	: Color		: Black
+;	
+;	Space Top 		: 	0.25
+;	Space Bottom	: 	0.5
+;	
+;[System:Formulae]
+;	
+;	VIMValidateSecurity	: "Enter Unit Code And it Must Be 6 Digit"
+;	
+;[Function : ControlVIMCompanyCode]
+;	
+;	 Parameter 	: GetVIMCompanyCode	: String
+;	 Variable  	: splitcharvar1    		: String 
+;	 Variable	: FindStrLen1  			: Number
+;	 Variable	: returnvar1 			: Logical
+;
+;	03 :  SET   : FindStrLen1 : $$StringLength:##GetVIMCompanyCode
+;;	05 : Msg Box: FindStrLen : ##FindStrLen 
+;	06 : If:  ##FindStrLen1=$$Number:6;8
+;	10 : Set: returnvar1 : No
+;	15 : Else
+;	20 : Set: returnvar1 : Yes
+;	25 : End If 
+;	30 : Return:##returnvar1
+;	
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;old
+;
+;[#Part: Company Other Details]
+;	
+;	Add	: Part	: After	: Company SecurityDetails	: VIMIntergrationCMP
+;	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; Fennner Centroid Intergration ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+;[Part: VIMIntergrationCMP]
+;	
+;	Lines			:	VIMIntergrationTitle,VIMEnableintegration
+;	Scroll			:	Vertical
+;	
+;[Line: VIMIntergrationTitle]
+;
+;	Right Field		: 	Form SubTitle
+;	Local			: 	Field	: Form SubTitle	: Info 	: $$LocaleString:"VIM Integration Details"
+;	Space Top 		: 	0.25
+;	Space Bottom	: 	0.5
+;		
+;[Line:VIMEnableintegration]
+;	
+;	Field			: 	Medium Prompt,VIMEnableintegration
+;	Local       	: 	Field : Medium Prompt : Set as    : $$LocaleString:"Enable Integration ?"
+;	Local      	 	: 	Field : Medium Prompt : Color	  : Royal Blue
+;	Local 			: 	Field : Default 	  : Style     : Normal Bold
+;	Space Top		: 	0.25
+;	Explode			: 	VIMEnableintegrationExpload		  : $VIMEnableintegration
+;
+;[Field: VIMEnableintegration]
+;
+;    Use         	: 	Logical Field
+;    Storage     	: 	VIMEnableintegration
+;;	Skip  			: 	If $$value=YES then yes else no
+;	
+;[Part: VIMEnableintegrationExpload]
+;	
+;	lines			: 	VIMCompanyCode,VIMpagecount,VIMIntergrationTitleMSD,VIMMSTDownloadURL,VIMMSTDownloadURLStatus,+
+;						VIMIntergrationTitleTrans,VIMTRANSDownloadURL,VIMTRANSDownloadURLStatus,+
+;						VIMTRANSDownloadURLPur,VIMTRANSDownloadURLPurStatus,VIMTRANSDownloadURLCRNote,+
+;						VIMTRANSDownloadURLCRNoteStatus,VIMTRANSDownloadURLDRNote,VIMTRANSDownloadURLDRNoteStatus;,VIMTRANSDownloadURLReceipt,VIMTRANSDownloadURLReceiptStatus,+
+;						/*VIMIntergrationTitleVCHTpye,VIMTRANSValueSalesVCHType,+
+;						VIMTRANSValueSalesLedger,VIMTRANSValueRecVCHType*/;,VIMTRANSValuePurVCHType,VIMTRANSValuePurLedger,VIMTRANSValueCRVCHType,+
+;;						VIMTRANSValueCRLedger
+;							
+;
+;
+;
+;	
+;	Local			: 	Line	: Default	: Space Top		: 0.3
+;	Local			: 	Line	: Default	: Space Bottom	: 0.3
+;	
+;
+;	
+;[Line:  VIMCompanyCode]
+;
+;	Field			:	Medium Prompt, VIMCompanyCode
+;	Local			: 	Field : Medium Prompt : Info 		: $$LocaleString:"Authorized Compny Code :"	
+;	Local			: 	Field : Medium Prompt : Color 		: Royal Blue
+;	Local 			: 	Field : Default 	  : Style   	: Small Bold
+;	
+;
+;        
+;[Field: VIMCompanyCode]
+;
+;    Use          	: 	Name Field
+;    Storage      	: 	VIMCompanyCode
+;	Set as:"12345"
+;    Case    	 	: 	Normal
+;    Width        	: 	20
+;    Style		 	: 	Small Bold
+;	ASCIIOnly	 	: 	Yes
+;	KBLanguage   	: 	@@EnglishLanguageID
+;;	Control 		:   VIMValidateSecurity	: $$ControlVIMCompanyCode:$$Value=yes;	
+;    Max  		 	: 	6
+;;	Skip    	 	: 	If (not $$isempty:$$value AND $$ControlVIMCompanyCode:$$Value=No) then yes else no
+;
+;
+;	
+;[Line:  VIMpagecount]
+;
+;	Field			:	Medium Prompt, VIMpagecount
+;	Local			: 	Field : Medium Prompt : Info 		: $$LocaleString:"Page Count"	
+;	Local			: 	Field : Medium Prompt : Color 		: Royal Blue
+;	Local 			: 	Field : Default 	  : Style   	: Small Bold
+;	
+;
+;        
+;[Field: VIMpagecount]
+;
+;    Use          	: 	Name Field
+;    Storage      	: 	VIMpagecount
+;	Set as:" "
+;    Case    	 	: 	Normal
+;    Width        	: 	20
+;    Style		 	: 	Small Bold
+;	ASCIIOnly	 	: 	Yes
+;	KBLanguage   	: 	@@EnglishLanguageID
+;;	Control 		:   VIMValidateSecurity	: $$ControlVIMCompanyCode:$$Value=yes;	
+;    Max  		 	: 	6
+;;	Skip    	 	: 	If (not $$isempty:$$value AND $$ControlVIMCompanyCode:$$Value=No) then yes else no
+;
+;
+;
+;
+;[Line: VIMIntergrationTitleMSD]
+;
+;	Field			: 	Name Field
+;	Local			: 	Field	: Name Field	: Info 		: $$LocaleString:"Master Config :-"
+;;	Local			: 	Field	: Name Field	: Border	: Thin Bottom
+;	Local			: 	Field 	: Name Field	: Color		: Black
+;	
+;	Space Top 		: 	0.25
+;	Space Bottom	: 	0.5
+;	
+;[Line: VIMMSTDownloadURLStatus]
+;	
+;	Fields      	: Medium Prompt, VIMMSTDownloadURLStatus
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Masters Status URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;[Field: VIMMSTDownloadURLStatus]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMMSTDownloadURLStatus
+;	 Full Width 	: Yes	 
+;	 Max			: 1000
+;	 
+;[Line: VIMIntergrationTitleTrans]
+;
+;	Field			: 	Name Field
+;	Local			: 	Field	: Name Field	: Info 		: $$LocaleString:"Transaction Config :-"
+;;	Local			: 	Field	: Name Field	: Border	: Thin Bottom
+;	Local			: 	Field 	: Name Field	: Color		: Black
+;	
+;	Space Top 		: 	0.25
+;	Space Bottom	: 	0.5
+;
+;
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;new
+;
+;
+;
+;[Line: VIMTRANSDownloadURLCRNote]
+;	
+;	Fields      	: Medium Prompt, VIMTRANSDownloadURLCRNote
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Credit Note Download URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;	
+;[Field: VIMTRANSDownloadURLCRNote]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTRANSDownloadURLCRNote
+;	 Full Width 	: Yes	
+;	 Max			: 1000
+;	 
+;[Line: VIMTRANSDownloadURLCRNoteStatus]
+;	
+;	Fields      	: Medium Prompt, VIMTRANSDownloadURLCRNoteStatus
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Credit Note Status URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;	
+;[Field: VIMTRANSDownloadURLCRNoteStatus]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTRANSDownloadURLCRNoteStatus
+;	 Full Width 	: Yes	
+;	 Max			: 1000
+;	
+;[Line: VIMTRANSDownloadURLDRNote]
+;	
+;	Fields      	: Medium Prompt, VIMTRANSDownloadURLDRNote
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Debit Note Download URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;	
+;[Field: VIMTRANSDownloadURLDRNote]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTRANSDownloadURLDRNote
+;	 Full Width 	: Yes	
+;	 Max			: 1000
+;	 
+;[Line: VIMTRANSDownloadURLDRNoteStatus]
+;	
+;	Fields      	: Medium Prompt, VIMTRANSDownloadURLDRNoteStatus
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Debit Note Status URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;	
+;[Field: VIMTRANSDownloadURLDRNoteStatus]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTRANSDownloadURLDRNoteStatus
+;	 Full Width 	: Yes	
+;	 Max			: 1000
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+;[Line: VIMTRANSDownloadURLReceipt]
+;	
+;	Fields      	: Medium Prompt, VIMTRANSDownloadURLReceipt
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Receipt Download URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;	
+;	
+;[Field: VIMTRANSDownloadURLReceipt]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTRANSDownloadURLReceipt
+;	 Full Width 	: Yes	
+;	 Max			: 1000
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+;[Line: VIMTRANSDownloadURLReceiptStatus]
+;	
+;	Fields      	: Medium Prompt, VIMTRANSDownloadURLReceiptStatus
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Receipt Download Status URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	Border			: Thin Bottom
+;	
+;	
+;[Field: VIMTRANSDownloadURLReceiptStatus]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTRANSDownloadURLReceiptStatus
+;	 Full Width 	: Yes	
+;	 Max			: 1000
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+;	
+;[System:Formulae]
+;	
+;	VIMValidateSecurity	: "Enter Unit Code And it Must Be 6 Digit"
+;	
+;[Function : ControlVIMCompanyCode]
+;	
+;	 Parameter 	: GetVIMCompanyCode	: String
+;	 Variable  	: splitcharvar1    		: String 
+;	 Variable	: FindStrLen1  			: Number
+;	 Variable	: returnvar1 			: Logical
+;
+;	03 :  SET   : FindStrLen1 : $$StringLength:##GetVIMCompanyCode
+;;	05 : Msg Box: FindStrLen : ##FindStrLen 
+;	06 : If:  ##FindStrLen1=$$Number:6;8
+;	10 : Set: returnvar1 : No
+;	15 : Else
+;	20 : Set: returnvar1 : Yes
+;	25 : End If 
+;	30 : Return:##returnvar1
+;	
+;
+;
+;
+;
+;
+;
+;
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;; OLD ;;;;;;;;;;;;;;;;;;;;;;;
+;;
+;;
+;;[#Part: Company Other Details]
+;;	
+;;	Add	: Part	: After	: Company SecurityDetails	: VIMIntergrationCMP
+;;	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; Fennner Centroid Intergration ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;
+;;[Part: VIMIntergrationCMP]
+;;	
+;;	Lines			:	VIMIntergrationTitle,VIMEnableintegration
+;;	Scroll			:	Vertical
+;;	
+;;[Line: VIMIntergrationTitle]
+;;
+;;	Right Field		: 	Form SubTitle
+;;	Local			: 	Field	: Form SubTitle	: Info 	: $$LocaleString:"VIM Integration Details"
+;;	Space Top 		: 	0.25
+;;	Space Bottom	: 	0.5
+;;		
+;;[Line:VIMEnableintegration]
+;;	
+;;	Field			: 	Medium Prompt,VIMEnableintegration
+;;	Local       	: 	Field : Medium Prompt : Set as    : $$LocaleString:"Enable Integration ?"
+;;	Local      	 	: 	Field : Medium Prompt : Color	  : Royal Blue
+;;	Local 			: 	Field : Default 	  : Style     : Normal Bold
+;;	Space Top		: 	0.25
+;;	Explode			: 	VIMEnableintegrationExpload		  : $VIMEnableintegration
+;;
+;;[Field: VIMEnableintegration]
+;;
+;;    Use         	: 	Logical Field
+;;    Storage     	: 	VIMEnableintegration
+;;;	Skip  			: 	If $$value=YES then yes else no
+;;	
+;;[Part: VIMEnableintegrationExpload]
+;;	
+;;	lines			: 	VIMCompanyCode,VIMIntergrationTitleMSD,VIMMSTDownloadURL,VIMMSTDownloadURLStatus,+
+;;						VIMIntergrationTitleTrans,VIMTRANSDownloadURL,VIMTRANSDownloadURLStatus,+
+;;						VIMTRANSDownloadURLPur,VIMTRANSDownloadURLPurStatus
+;;	
+;;	Local			: 	Line	: Default	: Space Top		: 0.3
+;;	Local			: 	Line	: Default	: Space Bottom	: 0.3
+;;	
+;;
+;;	
+;;[Line:  VIMCompanyCode]
+;;
+;;	Field			:	Medium Prompt, VIMCompanyCode
+;;	Local			: 	Field : Medium Prompt : Info 		: $$LocaleString:"Authorized Compny Code :"	
+;;	Local			: 	Field : Medium Prompt : Color 		: Royal Blue
+;;	Local 			: 	Field : Default 	  : Style   	: Small Bold
+;;	
+;;
+;;        
+;;[Field: VIMCompanyCode]
+;;
+;;    Use          	: 	Name Field
+;;    Storage      	: 	VIMCompanyCode
+;;	Set as:"12345"
+;;    Case    	 	: 	Normal
+;;    Width        	: 	20
+;;    Style		 	: 	Small Bold
+;;	ASCIIOnly	 	: 	Yes
+;;	KBLanguage   	: 	@@EnglishLanguageID
+;;;	Control 		:   VIMValidateSecurity	: $$ControlVIMCompanyCode:$$Value=yes;	
+;;    Max  		 	: 	6
+;;;	Skip    	 	: 	If (not $$isempty:$$value AND $$ControlVIMCompanyCode:$$Value=No) then yes else no
+;;
+;;[Line: VIMIntergrationTitleMSD]
+;;
+;;	Field			: 	Name Field
+;;	Local			: 	Field	: Name Field	: Info 		: $$LocaleString:"Master Config :-"
+;;;	Local			: 	Field	: Name Field	: Border	: Thin Bottom
+;;	Local			: 	Field 	: Name Field	: Color		: Black
+;;	
+;;	Space Top 		: 	0.25
+;;	Space Bottom	: 	0.5
+;;	
+;;[Line: VIMMSTDownloadURLStatus]
+;;	
+;;	Fields      	: Medium Prompt, VIMMSTDownloadURLStatus
+;;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Masters Status URL :"
+;;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;;	Space Top   	: 0.5
+;;	Local 			: Field : Default : Style  : Small Bold
+;;	
+;;[Field: VIMMSTDownloadURLStatus]
+;;	
+;;     Use        	: Name Field
+;;     Storage    	: VIMMSTDownloadURLStatus
+;;	 Full Width 	: Yes	 
+;;	 Max			: 1000
+;;	 
+;;[Line: VIMIntergrationTitleTrans]
+;;
+;;	Field			: 	Name Field
+;;	Local			: 	Field	: Name Field	: Info 		: $$LocaleString:"Transaction Config :-"
+;;;	Local			: 	Field	: Name Field	: Border	: Thin Bottom
+;;	Local			: 	Field 	: Name Field	: Color		: Black
+;;	
+;;	Space Top 		: 	0.25
+;;	Space Bottom	: 	0.5
+;;	
+;;[System:Formulae]
+;;	
+;;	VIMValidateSecurity	: "Enter Unit Code And it Must Be 6 Digit"
+;;	
+;;[Function : ControlVIMCompanyCode]
+;;	
+;;	 Parameter 	: GetVIMCompanyCode	: String
+;;	 Variable  	: splitcharvar1    		: String 
+;;	 Variable	: FindStrLen1  			: Number
+;;	 Variable	: returnvar1 			: Logical
+;;
+;;	03 :  SET   : FindStrLen1 : $$StringLength:##GetVIMCompanyCode
+;;;	05 : Msg Box: FindStrLen : ##FindStrLen 
+;;	06 : If:  ##FindStrLen1=$$Number:6;8
+;;	10 : Set: returnvar1 : No
+;;	15 : Else
+;;	20 : Set: returnvar1 : Yes
+;;	25 : End If 
+;;	30 : Return:##returnvar1
+;;	
+;
+;
+;
+
+
+
+

@@ -1,0 +1,690 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;double entry method
+
+[Function: VIMDownloadTRANSFunctionReceipt]
+	
+	Parameter:Autorcpt_Download_TRANS_VchType:String
+	Parameter:Autorcpt_Download_TRANS_invoicenumber			:string
+	Parameter:Autorcpt_Download_TRANS_invoicedate           :string
+	Parameter:Autorcpt_Download_TRANS_customername          :string
+	Parameter:Autorcpt_Download_TRANS_invoicevalue          :string
+	Parameter:Autorcpt_Download_TRANS_receipttypecash       :string
+	Parameter:Autorcpt_Download_TRANS_receipttypegpay       :string
+	
+	
+
+	
+	Variable	: Download_TRANS_tallycode			: String
+	Variable	: Download_TRANS_tallyname			: String
+	Variable	: Download_TRANS_tallyserialno		: String
+	Variable	: Download_TRANS_Receiptguid		: String
+	Variable	: Download_TRANS_ipaddress			: String
+	Variable	: Download_TRANS_systemname			: String
+	Variable	: Download_TRANS_createduser		: String
+	Variable	: Download_TRANS_requesttype		: String
+	Variable	: Download_TRANS_Receiptlist		: String
+								 
+	Variable	: Download_TRANS_invoicenumber				: String
+	Variable	: Download_TRANS_invoicedate				: String
+	Variable	: Download_TRANS_narration					: String
+	Variable	: Download_TRANS_customername				: String
+	Variable	: Download_TRANS_vchtype					: String
+	Variable	: Download_TRANS_invoicemode				: String
+	Variable	: Download_TRANS_reference					: String
+	Variable	: Download_TRANS_Receiptledger				: String
+	Variable	: Download_TRANS_gsttype					: String
+	Variable	: Download_TRANS_vchclass					: String
+	Variable	: Download_TRANS_deliverynoteno				: String
+	Variable	: Download_TRANS_deliverynotedate			: String
+	Variable	: Download_TRANS_dispatchdocno				: String
+	Variable	: Download_TRANS_dipatchthrough				: String
+	Variable	: Download_TRANS_destination				: String
+	Variable	: Download_TRANS_lrrnumber					: String
+	Variable	: Download_TRANS_lrrdate					: String
+	Variable	: Download_TRANS_vehiclenumber				: String
+	Variable	: Download_TRANS_ordernumber				: String
+	Variable	: Download_TRANS_orderdate					: String
+	Variable	: Download_TRANS_modeofpayment				: String
+	Variable	: Download_TRANS_otherreference				: String
+	Variable	: Download_TRANS_termsofdelivery			: String
+	Variable	: Download_TRANS_buyername					: String
+	Variable	: Download_TRANS_buyeraddress1              : String
+	Variable	: Download_TRANS_buyeraddress2              : String
+	Variable	: Download_TRANS_buyeraddress3              : String
+	Variable	: Download_TRANS_buyeraddress4              : String
+	Variable	: Download_TRANS_buyeraddress5              : String
+	Variable	: Download_TRANS_country					: String
+	Variable	: Download_TRANS_buyerstate					: String				
+	Variable	: Download_TRANS_placeofsupply				: String
+	Variable	: Download_TRANS_buyergstinnumber			: String
+	Variable	: Download_TRANS_deliveryname				: String
+	Variable	: Download_TRANS_deliveryaddress1           : String
+	Variable	: Download_TRANS_deliveryaddress2           : String
+	Variable	: Download_TRANS_deliveryaddress3           : String
+	Variable	: Download_TRANS_deliveryaddress4           : String
+	Variable	: Download_TRANS_deliveryaddress5           : String
+	Variable	: Download_TRANS_consigneestate				: String
+	Variable	: Download_TRANS_consigneegstinnumber		: String
+	Variable	: Download_TRANS_subvalue					: String
+	Variable	: Download_TRANS_roundoffledger             : String
+	Variable	: Download_TRANS_roundoffamount             : String
+	Variable	: Download_TRANS_invoicevalue				: String
+	Variable	: Download_TRANS_irn						: String
+	Variable	: Download_TRANS_ackno						: String
+	Variable	: Download_TRANS_ackdate					: String
+	Variable	: Download_TRANS_SignedInvoice				: String
+	Variable	: Download_TRANS_SignedQRCode				: String
+	Variable	: Download_TRANS_ewaybillno					: String
+	Variable	: Download_TRANS_ewaybillnodate				: String
+	Variable	: Download_TRANS_vchproductlist				: String
+	
+	Variable	: Download_TRANS_invoicenumber		  		: String  
+	Variable	: Download_TRANS_product			        : String
+	Variable	: Download_TRANS_productdescription	        : String
+	Variable	: Download_TRANS_parent				        : String
+	Variable	: Download_TRANS_partno				        : String
+	Variable	: Download_TRANS_productgodown		        : String
+	Variable	: Download_TRANS_unit				        : String
+	Variable	: Download_TRANS_Altunit			        : String
+	Variable	: Download_TRANS_productqty			        : String
+	Variable	: Download_TRANS_productAltqty		        : String
+	Variable	: Download_TRANS_productrate		        : String
+	Variable	: Download_TRANS_producthsn				    : String
+	Variable	: Download_TRANS_productigstpercentage      : String
+	Variable	: Download_TRANS_productcgstpercentage      : String
+	Variable	: Download_TRANS_productsgstpercentage      : String
+	Variable	: Download_TRANS_taxamount				    : String
+	Variable	: Download_TRANS_taxableamount			    : String
+	Variable	: Download_TRANS_productvalue			    : String
+	
+	Variable	: Download_TRANS_vchledgerlist				: String
+	Variable	: Download_TRANS_invoicenumber1			    : String
+	Variable	: Download_TRANS_additionalledger		    : String
+	Variable	: Download_TRANS_parent					    : String
+	Variable	: Download_TRANS_rateofpercentage		    : String
+	Variable	: Download_TRANS_additionalledgervalue	    : String
+	;Variable	: Download_TRANS_creditdebit				: String
+	
+	
+;	Variable	: Download_TRANS_party_name				: String
+	Variable	: CheckReceiptVoucherNo					: String
+;	Variable	: Download_TRANS_STK_product			: String
+;	Variable	: Download_TRANS_ledger					: String
+;Variable:TotalSales:String
+;45:Call:ReceiptVoucherAlterEndFunction
+
+	Variable	: ProgressCount							: Number
+	Variable	: TotalSales1 							: Number	: 1
+	
+	List Variable	: CommonVariableUpdate1
+		
+
+
+;
+;
+;
+;10	: SET	: ProgressCount	: 1
+;							
+;	20 	: If: (##TotalSales1 > 0)  ;1
+;
+;	30	: Query Box	: "Do you want to \n Download Receipt ?": Yes: No	
+;	
+;	40	: If	: $$LastResult ;;; 2
+;
+;	50	: If	: ($$IsInternetActive)  ;;;3
+;	
+;	60	: If 	: NOT $$IsEmpty:$$LicenseInfo:SerialNumber   ;;; 4
+;	
+;	;60a		: Call				:VoucherAlterStartFunction1;VoucherAlterEndFunction1;VoucherAlterStartFunction1;:VoucherAlterEndFunction1;VoucherAlterEndFunction1;VoucherAlterStartFunction; VoucherAlterEndFunction;	VoucherAlterStartFunction
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	
+;;;;;;;;;	61		: Walk Collection	: 	Download_TRANS_URL_Receipt
+;;;;;;;;	62		: Walk Collection	: 	message  ;2
+;	63:Msg Box:"df":"dd"
+		
+	64		: Set	: Download_TRANS_tallycode			: $$LocaleString:$tallycode		
+	70		: Set	: Download_TRANS_tallyname			: $$LocaleString:$tallyname		
+	80		: Set	: Download_TRANS_tallyserialno		: $$LocaleString:$tallyserialno	
+	90		: Set	: Download_TRANS_Receiptguid		: $$LocaleString:$Receiptguid	
+	100		: Set	: Download_TRANS_ipaddress			: $$LocaleString:$ipaddress		
+	110		: Set	: Download_TRANS_systemname			: $$LocaleString:$systemname		
+	120		: Set	: Download_TRANS_createduser		: $$LocaleString:$createduser	
+	130		: Set	: Download_TRANS_requesttype		: $$LocaleString:$requesttype	
+	;130		: Set	: Download_TRANS_Paymentlist		: $$LocaleString:$Paymentlist	
+	
+
+
+
+
+;	135		: If	: ##Download_TRANS_tallycode=$VIMCompanyCode:Company:##SVCurrentCompany
+;136	: Call				: 	VoucherAlterStartFunction1;VoucherAlterEndFunction1;VoucherAlterStartFunction1
+	
+;	140		: Walk Collection: Receiptlist
+
+
+
+
+;140a:Msg Box:"df":"dd5455"
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;new ledger
+
+
+
+
+
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+
+
+
+
+
+
+
+	
+145	: NEW OBJECT	: Voucher	
+	
+	150		: Set	: Download_TRANS_invoicenumber				: $$LocaleString:##Autorcpt_Download_TRANS_invoicenumber;$invoicenumber				
+	160		: Set	: Download_TRANS_invoicedate				: ##Autorcpt_Download_TRANS_invoicedate;$invoicedate		;		YYYDateFormat:$invoicedate:"/"				
+	170		: Set	: Download_TRANS_narration					: $$LocaleString:"Auto-Created against" +$$LocaleString:"InvNo : "+$$LocaleString:##Autorcpt_Download_TRANS_invoicenumber;$narration					
+	171		: Set	: Download_TRANS_customername				: $$LocaleString:##Autorcpt_Download_TRANS_customername;$customername				
+	172		: Set	: Download_TRANS_vchtype					: $$LocaleString:"Receipt";$vchtype					
+	180		: Set	: Download_TRANS_invoicemode				: $$LocaleString:$invoicemode				
+	190		: Set	: Download_TRANS_reference					: $$LocaleString:$reference					
+	200		: Set	: Download_TRANS_Receiptledger				: $$LocaleString:$Receiptledger				
+	210		: Set	: Download_TRANS_gsttype					: $$LocaleString:$gsttype					
+	220		: Set	: Download_TRANS_vchclass					: $$LocaleString:$vchclass					
+	230		: Set	: Download_TRANS_deliverynoteno				: $$LocaleString:$deliverynoteno				
+	240		: Set	: Download_TRANS_deliverynotedate			: $$LocaleString:$deliverynotedate			
+	250		: Set	: Download_TRANS_dispatchdocno				: $$LocaleString:$dispatchdocno				
+	260		: Set	: Download_TRANS_dipatchthrough				: $$LocaleString:$dipatchthrough				
+	270		: Set	: Download_TRANS_destination				: $$LocaleString:$destination				
+	280		: Set	: Download_TRANS_lrrnumber					: $$LocaleString:$lrrnumber					
+	290		: Set	: Download_TRANS_lrrdate					: $$LocaleString:$lrrdate					
+	300		: Set	: Download_TRANS_vehiclenumber				: $$LocaleString:$vehiclenumber				
+	310		: Set	: Download_TRANS_ordernumber				: $$LocaleString:$ordernumber				
+	320		: Set	: Download_TRANS_orderdate					: $$LocaleString:$orderdate					
+	330		: Set	: Download_TRANS_modeofpayment				: $$LocaleString:$modeofpayment				
+	340		: Set	: Download_TRANS_otherreference				: $$LocaleString:$otherreference				
+	350		: Set	: Download_TRANS_termsofdelivery			: $$LocaleString:$termsofdelivery			
+	360		: Set	: Download_TRANS_buyername					: $$LocaleString:$buyername					
+	370		: Set	: Download_TRANS_buyeraddress1              : $$LocaleString:$buyeraddress1              
+	380		: Set	: Download_TRANS_buyeraddress2              : $$LocaleString:$buyeraddress2              
+	390		: Set	: Download_TRANS_buyeraddress3              : $$LocaleString:$buyeraddress3              
+	400		: Set	: Download_TRANS_buyeraddress4              : $$LocaleString:$buyeraddress4              
+	410		: Set	: Download_TRANS_buyeraddress5              : $$LocaleString:$buyeraddress5              
+	420		: Set	: Download_TRANS_country					: $$LocaleString:$country						
+	430		: Set	: Download_TRANS_buyerstate					: $$LocaleString:$buyerstate					
+	431		: Set	: Download_TRANS_placeofsupply				: $$LocaleString:$placeofsupply				
+	432		: Set	: Download_TRANS_buyergstinnumber			: $$LocaleString:$buyergstinnumber			
+    433		: Set	: Download_TRANS_deliveryname				: $$LocaleString:$deliveryname				
+    434		: Set	: Download_TRANS_deliveryaddress1           : $$LocaleString:$deliveryaddress1           
+    435		: Set	: Download_TRANS_deliveryaddress2           : $$LocaleString:$deliveryaddress2           
+    436		: Set	: Download_TRANS_deliveryaddress3           : $$LocaleString:$deliveryaddress3           
+    437		: Set	: Download_TRANS_deliveryaddress4           : $$LocaleString:$deliveryaddress4           
+    438		: Set	: Download_TRANS_deliveryaddress5           : $$LocaleString:$deliveryaddress5           
+    439		: Set	: Download_TRANS_consigneestate				: $$LocaleString:$consigneestate				
+    440		: Set	: Download_TRANS_consigneegstinnumber		: $$LocaleString:$consigneegstinnumber		
+    441		: Set	: Download_TRANS_subvalue					: $$LocaleString:$subvalue					
+    442		: Set	: Download_TRANS_roundoffledger             : $$LocaleString:$roundoffledger             
+    443		: Set	: Download_TRANS_roundoffamount             : $$LocaleString:$roundoffamount             
+    444		: Set	: Download_TRANS_invoicevalue				: $$LocaleString:##Download_TRANS_invoicevalue;$invoicevalue				
+    445		: Set	: Download_TRANS_irn						: $$LocaleString:$irn					
+    446		: Set	: Download_TRANS_ackno						: $$LocaleString:$ackno						
+    447		: Set	: Download_TRANS_ackdate					: $$LocaleString:$ackdate					
+    448		: Set	: Download_TRANS_SignedInvoice				: $$LocaleString:$SignedInvoice				
+    449		: Set	: Download_TRANS_SignedQRCode				: $$LocaleString:$SignedQRCode				
+    450		: Set	: Download_TRANS_ewaybillno					: $$LocaleString:$ewaybillno					
+    451		: Set	: Download_TRANS_ewaybillnodate				: $$LocaleString:$ewaybillnodate				
+
+
+
+
+;320:Set:CheckJournalVoucherNo:($$CollectionFieldByKey:$VoucherNumber:($$String:##Journal_voucher_no+$$String:##Journal_voucher_type):CheckJournalVchAvailabilities)	
+;
+;325: If: ##CheckJournalVoucherNo=''	
+
+;451a:Msg Box:"3":"dd5455"
+	
+;	436		: If: (Not($$IsEmpty:##Download_TRANS_party_name))
+	
+	452		: Set	: CheckReceiptVoucherNo:($$CollectionFieldByKey:$VoucherNumber:($$String:##Download_TRANS_invoicenumber+$$String:##Download_TRANS_VchType):CheckSalesVchAvailabilitReceipt)
+;478A:Msg Box:##Download_TRANS_invoicedate:hi;##Download_TRANS_lrrdate
+	;453	: If: ##CheckReceiptVoucherNo=''
+
+;	454:Msg Box:"4":"dd5455"
+    460A: SET           : SVViewName 		: "Accounting Voucher View"
+;   461:Msg Box:"5":"dd5455"
+   470B: 	Set Value	: VOUCHERNUMBER				: ##Download_TRANS_invoicenumber
+   470C: 	Set Value	: DATE						: ##Download_TRANS_invoicedate
+   470E: 	Set Value	: PERSISTEDVIEW				: "Accounting Voucher View" ;If ##Download_TRANS_invoicemode = "Accounting View" Then "Accounting Voucher View" Else "Invoice Voucher View"
+   470G: 	Set Value	: IsInvoice					: No
+   470H: 	Set Value	: VOUCHERTYPENAME			: ##Download_TRANS_vchtype
+  ; 740I:	Set Value	: COSTCENTRENAME        	: ##Journal_MST_Cost_Center
+   470J:	Set Value	: NARRATION		        	: ##Download_TRANS_narration
+   ;440k: 	Set Value	: ISCOSTCENTRE				: Yes
+;471: 	Set Value	: ISOPTIONAL				: $$LocaleString:"Yes"
+    480: SET TARGET		: ..
+	;481:Msg Box:"hi":##Download_TRANS_invoicenumber
+;	
+	
+;	
+;	700		: Walk Collection: vchledgerlist
+	
+	;710		: Set	: Download_TRANS_vchledgerlist				: $$LocaleString:$invoicenumber 		
+	
+	720		: Set	: Download_TRANS_invoicenumber1			    : $$LocaleString:##Autorcpt_Download_TRANS_invoicenumber;$invoicenumber			
+	721		: Set	: Download_TRANS_additionalledger		    : $$LocaleString:##Autorcpt_Download_TRANS_customername;$Name:Ledger:$additionalledger		
+	730		: Set	: Download_TRANS_parent					    : $$LocaleString:$parent				
+	740		: Set	: Download_TRANS_rateofpercentage		    : $$LocaleString:$rateofpercentage		
+	742		: Set	: Download_TRANS_additionalledgervalue	    : $$LocaleString:##Autorcpt_Download_TRANS_invoicevalue;$additionalledgervalue	
+	;744		: Set	: Download_TRANS_creditdebit				: $$LocaleString:$creditdebit			
+	;744:Call:createledger1
+;745a : If: (Not($$IsEmpty:##Download_TRANS_additionalledger)); AND (Not($$IsEmpty:##Journal_ledger_name)) ;;;; 5
+
+
+     750A: INSERT COLLECTION OBJECT				: ALLLEDGERENTRIES
+	 
+;760: If: (Not ($$IsLedOfGrp:##Download_TRANS_additionalledger:$$GroupSundryDebtors Or $$IsLedOfGrp:##Download_TRANS_additionalledger:$$GroupSundryCreditors))
+;		745b: Msg Box:Dr: ##Download_TRANS_additionalledger
+
+     770: SET VALUE		: LedgerName			: ##Download_TRANS_additionalledger
+     780: SET VALUE		: ISDEEMEDPOSITIVE		: no
+     790: SET VALUE		: LEDGERFROMITEM		: No
+     800: SET VALUE		: REMOVEZEROENTRIES		: No
+     810: SET VALUE		: ISPARTYLEDGER			: Yes
+     820: SET VALUE		: ISLASTDEEMEDPOSITIVE	: No
+     830: SET VALUE		: ISCAPVATTAXALTERED	: No
+     840: SET VALUE		: ISCAPVATNOTCLAIMED	: No
+     850: SET VALUE		: Amount				: ##Download_TRANS_additionalledgervalue
+;	850a: Msg Box:Dr: ##Download_TRANS_additionalledgervalue
+;850a : If: (Not($$IsEmpty:##Download_TRANS_invoicenumber1))   ;;; 7
+851: INSERT COLLECTION OBJECT					: BILLALLOCATIONS
+Variable			: DueOnValueVariableAGRef		: String
+
+851a: Set			: DueOnValueVariableAGRef		: $$LocaleString:##Download_TRANS_invoicenumber1
+;851b:Msg Box:##Download_TRANS_additionalledger:##DueOnValueVariableAGRef;##Download_TRANS_creditdebit
+;851c: Msg Box:BILLamt:##Download_TRANS_additionalledgervalue;"hi";##Autorcpt_Download_TRANS_invoicenumber
+852: SET VALUE		: NAME						: $$LocaleString:##DueOnValueVariableAGRef;$$LocaleString:"Zulu-INV-0511-0223";$$LocaleString:##Download_TRANS_invoicenumber
+
+Variable			: DueOnValueVariable		: String
+
+853: Set			: DueOnValueVariable		: $$LocaleString:$BillCreditPeriod:Ledger:##Download_TRANS_additionalledger
+;853a:Log	:##DueOnValueVariable
+;853b:Log	:##Download_TRANS_invoicedate
+;Variable	: SetDateRangeValue	: String
+;853c: Set			: SetDateRangeValue		: $$DateRange:($$LocaleString:##DueOnValueVariable):($$TgtObject:##Download_TRANS_invoicedate):True
+;853d:Log	:##SetDateRangeValue
+854: SET VALUE		: BILLCREDITPERIOD			: $$DateRange:(##DueOnValueVariable):(##Download_TRANS_invoicedate):True
+
+855: SET VALUE		: BILLTYPE					: $$LocaleString:"Agst Ref"
+856: SET VALUE		: TDSDEDUCTEEISSPECIALRATE	: $$LocaleString:"no"
+857: SET VALUE		: AMOUNT					:##Download_TRANS_additionalledgervalue;If ##Download_TRANS_invoicemode = "Accounting Voucher View" Then ##PartyLedAmountPurchase Else  "-"+##Download_TRANS_invoicevalue;##Partyproductamount;##Download_TRANS_invoicevalue; "-"+##Download_TRANS_invoicevalue
+
+858: SET TARGET	: ..
+859: SET TARGET	: ..
+;859a:End If
+
+
+	 
+;	 855: INSERT COLLECTION OBJECT	:BILLALLOCATIONS.LIST
+;        856: SET VALUE		: NAME:"224-21";>224-21</NAME>
+;     ;   857: SET VALUE		: BILLCREDITPERIOD JD="44475" P="120 Days">120 Days</BILLCREDITPERIOD>
+;        858: SET VALUE		: BILLTYPE:Agst Ref;>Agst Ref</BILLTYPE>
+;      ;  859: SET VALUE		: TDSDEDUCTEEISSPECIALRATE>No</TDSDEDUCTEEISSPECIALRATE>
+;      ;  860: SET VALUE		: AMOUNT>1080.00</AMOUNT>
+;       ; 861: SET VALUE		: INTERESTCOLLECTION.LIST>        </INTERESTCOLLECTION.LIST>
+;        ;862: SET VALUE		: STBILLCATEGORIES.LIST>        </STBILLCATEGORIES.LIST>
+;      863: SET VALUE		:BILLALLOCATIONS.LIST
+;900: Else
+     909: INSERT COLLECTION OBJECT				: ALLLEDGERENTRIES
+
+Variable:getcashname:String:if not $$IsEmpty:##Autorcpt_Download_TRANS_receipttypecash  and ##Autorcpt_Download_TRANS_VchType="Sales - Shift 1" then $$LocaleString:"Cash Stall Shift 1" else if  not $$IsEmpty:##Autorcpt_Download_TRANS_receipttypegpay  and ##Autorcpt_Download_TRANS_VchType="Sales - Shift 1" then $$LocaleString:"G Pay Shift 1" else if not $$IsEmpty:##Autorcpt_Download_TRANS_receipttypecash  and ##Autorcpt_Download_TRANS_VchType="Sales - Shift 2" then $$LocaleString:"Cash Stall Shift 2" else if  not $$IsEmpty:##Autorcpt_Download_TRANS_receipttypegpay  and ##Autorcpt_Download_TRANS_VchType="Sales - Shift 2" then $$LocaleString:"G Pay Shift 2" else ""  
+	 910: SET VALUE		: LedgerName			: ##getcashname
+     912: SET VALUE		: ISDEEMEDPOSITIVE		: Yes
+;     913: SET VALUE		: LEDGERFROMITEM		: No
+;     914: SET VALUE		: REMOVEZEROENTRIES		: No
+;     915: SET VALUE		: ISPARTYLEDGER			: yes
+;     916: SET VALUE		: ISLASTDEEMEDPOSITIVE	: Yes
+;     917: SET VALUE		: ISCAPVATTAXALTERED	: No
+;     918: SET VALUE		: ISCAPVATNOTCLAIMED	: No
+     919: SET VALUE		: Amount				: ##Download_TRANS_additionalledgervalue
+;	 919a: Msg Box:hi:##getcashname
+;	 
+;;;;;;;;;;;;;;;;;;;;;;
+;920 	: If: (Not($$IsEmpty:##Download_TRANS_invoicenumber1))  ;;; 8
+;921		: INSERT COLLECTION OBJECT					: BILLALLOCATIONS
+;		Variable			: DueOnValueVariableAGRef		: String
+;923	: Set			: DueOnValueVariableAGRef		: $$LocaleString:##Download_TRANS_invoicenumber1
+;;924	:Msg Box:##Download_TRANS_additionalledger:##DueOnValueVariableAGRef;##Download_TRANS_creditdebit
+;
+;925		: SET VALUE		: NAME						: $$LocaleString:##DueOnValueVariableAGRef;$$LocaleString:"Zulu-INV-0511-0223";$$LocaleString:##Download_TRANS_invoicenumber
+;
+;Variable			: DueOnValueVariable		: String
+;
+;926: Set			: DueOnValueVariable		: $$LocaleString:$BillCreditPeriod:Ledger:"Cash Stall Shift 1";:##Download_TRANS_additionalledger
+;927: SET VALUE		: BILLCREDITPERIOD			: $$DateRange:(##DueOnValueVariable):(##Download_TRANS_invoicedate):True
+;
+;928: SET VALUE		: BILLTYPE					: $$LocaleString:"Agst Ref"
+;929: SET VALUE		: TDSDEDUCTEEISSPECIALRATE	: $$LocaleString:"no"
+;930: SET VALUE		: AMOUNT					:##Download_TRANS_additionalledgervalue;If ##Download_TRANS_invoicemode = "Accounting Voucher View" Then ##PartyLedAmountPurchase Else  "-"+##Download_TRANS_invoicevalue;##Partyproductamount;##Download_TRANS_invoicevalue; "-"+##Download_TRANS_invoicevalue
+;
+;941: SET TARGET	: ..
+;;'942: SET TARGET	: ..
+;943:End If
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;
+
+
+
+;1000: End If
+
+
+     1010: SET TARGET	: ..
+;1011: End If
+	
+	;1750	: Alter TARGET
+
+
+;	1751	:  Else
+;	
+;	1752 : Set File Log On
+;	1753 : OPEN FILE : @@currentdate_LogFile : Text : Write
+;	1754 : Write File Line: "*****************"
+;	1755 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: "+##Download_TRANS_additionalledger+", Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+', Status: "'+##Download_TRANS_additionalledger+'" Ledger Not Found'
+;;	1756 : Write File Line: "*****************"
+;	1757 : Close Target File
+;	1758 : Set File Log Off
+;;
+;;1758a : LIST ADD EX :  CommonVariableUpdate1
+;;;1758b :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber1
+;;1758c :  Set : CommonVariableUpdate1[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+;;1758d :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+;;1758e :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+;;1758f :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_Msg	: ##Download_TRANS_additionalledger+" Ledger Not Found"
+;	
+;	1759 : End If
+;;1759a: End If
+
+;	1760		: End Walk
+;1761 : Call:UpdateStatus1:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+	
+	1765	:Create TARGET;Alter TARGET
+;		
+;2001: Else
+;
+;	2002 : Set File Log On
+;	2003 : OPEN FILE : @@currentdate_LogFile : Text : Write
+;	2004 : Write File Line: "*****************"
+;	2005 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: "+##Download_TRANS_VchType+", Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+", Status: Invoice Number Already Exist"
+;	2006 : Close Target File
+;	2007 : Set File Log Off
+;	
+;2007a : LIST ADD EX :  CommonVariableUpdate1
+;2007b :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+;2007c :  Set : CommonVariableUpdate1[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+;2007d :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+;2007e :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+;2007f :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_Msg	: ##Download_TRANS_invoicenumber+" Invoice Number Already Exist"
+;		
+;	
+;	2800 : End If
+;	
+;
+;	3000		: End Walk
+;	
+	;List Variable:CommonVariableUpdate1
+	
+	;1770 : Call:UpdateStatus1:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+;5500 : Call:UpdateStatus1:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+	
+;	5800	: If	: $$LastResult;=Yes
+;
+;	5810 	: Set File Log On
+;	5820 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+;	5830 	: Write File Line: "*****************"
+;	5840 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: No - Voucher Type: "+##Download_TRANS_vchtype+", Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+", Status: Imported Successfully"
+;	
+;	5860 	: Close Target File
+;	5870 	: Set File Log Off
+;	;5870a:Msg Box:"Success":"Receipt Downloaded Successfully"
+;	
+;;	Action:3063:Set:LastResultVar:$$LocaleString:"Voucher Number :"+$$LocaleString:$VRNO+"~"+$$LocaleString:"Voucher Type :"+$$LocaleString:##VoucherTypVar+"~"/*+##VoucherNoVar+"~"*/+$$LocaleString:"Voucher Date :"+$$LocaleString:$VRDATE+"~"+$$LocaleString:"Success"
+;
+;5871 : LIST ADD EX :  CommonVariableUpdate1
+;5872 :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+;5873 :  Set : CommonVariableUpdate1[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+;5874 :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+;5875 :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_STATUS: "Success"
+;5875f :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_Msg	: ""
+;
+;	5880	: Else
+;;	5881 : Call:UpdateStatus1:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+;
+;	5910 	: Set File Log On
+;	5920 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+;	5930 	: Write File Line: "*****************"
+;	5940 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: "+##Download_TRANS_vchtype+", Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+", Status: "+$$LastError
+;	5960 	: Close Target File
+;	5970 	: Set File Log Off
+;	
+;5971 : LIST ADD EX :  CommonVariableUpdate1
+;5972 :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+;5973 :  Set : CommonVariableUpdate1[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+;5974 :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+;5975 :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+;5975f :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_Msg	: $$LastError
+;	
+;	5980	: End if
+;;	5981 : Call:UpdateStatus1:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+;;	
+;;	6001: Else
+;;
+;;	6002 : Set File Log On
+;;	6003 : OPEN FILE : @@currentdate_LogFile : Text : Write
+;	6004 : Write File Line: "*****************"
+;	6005 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: "+##Download_TRANS_vchtype+", Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+", Status: Invoice Number Already Exist"
+;	6006 : Close Target File
+;	6007 : Set File Log Off
+;	
+;6007a : LIST ADD EX :  CommonVariableUpdate1
+;6007b :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+;6007c :  Set : CommonVariableUpdate1[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+;6007d :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+;6007e :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+;6007f :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_Msg	: ##Download_TRANS_invoicenumber+" Invoice Number Already Exist"
+;	  
+;	6008 : End If
+;;	
+;;	6081:  Else
+;	
+;	6082 : Set File Log On
+;	6083 : OPEN FILE : @@currentdate_LogFile : Text : Write
+;	6084 : Write File Line: "*****************"
+;	6085 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: "+##Download_TRANS_vchtype+", Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+', Status: "'+##Download_TRANS_customername+'" Ledger Not Found'
+;;	6086 : Write File Line: "*****************"
+;	6087 : Close Target File
+;	6088 : Set File Log Off
+;	
+;6088a : LIST ADD EX :  CommonVariableUpdate
+;6088b :  Set : CommonVariableUpdate[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+;6088c :  Set : CommonVariableUpdate[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+;6088d :  Set : CommonVariableUpdate[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+;6088e :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+;6088f :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_Msg	: ##Download_TRANS_customername+" Ledger Not Found"
+;	
+	;6089 : End If
+	
+;	7770		: End Walk
+	
+;	7780:  Else
+;	
+;	7790 : Set File Log On
+;	7800 : OPEN FILE : @@currentdate_LogFile : Text : Write
+;	7810 : Write File Line: "*****************"
+;	7820 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: "+##Download_TRANS_vchtype+", Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+', Status: Company Code Not Found'
+;;	7830 : Write File Line: "*****************"
+;	7840 : Close Target File
+;	7850 : Set File Log Off
+;	
+;7850a : LIST ADD EX :  CommonVariableUpdate1
+;7850b :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+;7850c :  Set : CommonVariableUpdate1[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+;7850d :  Set : CommonVariableUpdate1[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+;7850e :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+;7850f :  Set : CommonVariableUpdate1[$$LOOPINDEX].APIRESULT_Msg	: "Company Code Not Found"
+;	
+;;	7851 : End If
+;	7860 : Call:UpdateStatus1:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+;
+;;	7860a: End Walk
+	;7861: Msg Box:Msg:"Sales Invoice Downloaded Successfully"	
+;	7870		: End Walk
+	
+;7871:Call
+	;7871: Msg Box:Msg:"Sales Invoice Downloaded Successfully"	
+
+	;7900		: Call:UpdateStatus1:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+;;	Call	: SalesImportFunction:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate:##Download_TRANS_salesledger
+
+
+
+;7900		: Call:UpdateStatus:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+	
+	
+
+	;8610	: Else
+	
+	;8620	: Msg Box	: "Error"	: "You are in Educational Mode"
+	
+;	8630	: End If
+;	
+;	8640	: Else
+;	
+;	8650	: Msg Box	: "Error"	: "No Internet Connection"
+;	
+;	8660	: End If
+;	
+;	8670	: End If
+;	
+;	8680	: End If
+;	
+;;8681		: Call:UpdateStatus1:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+;	
+
+[Variable:CommonVariableUpdate1]
+
+Variables:VRNO    			:String
+Variables:APIRESULT_Msg		:String
+Variables:INVOICETYPES 		:String
+Variables:VRDATE    		:String
+Variables:APIRESULT_STATUS	:String
+
+[Collection:CheckSalesVchAvailabilitReceipt]
+
+	Type			: Vouchers	: VoucherType
+	
+	Child Of		: ##Download_TRANS_VchType
+	Native Method	: VoucherNumber,VoucherTypeName,MasterID
+	Aggr Method		: LastVoucherNumber1  : Last : $VoucherNumber
+	Search Key		: $VoucherNumber+$$String:##Download_TRANS_VchType
+
+;
+;[Function:createledger1]
+;	
+;
+;	141		: NEW OBJECT	: Ledger	
+;	
+;	141a		:	SET VALUE	: Name		: ##Download_TRANS_additionalledger
+;	141b		:	SET VALUE	: Parent	: Download_TRANS_parent;##ledgergroup
+;	141c		:   Insert Collection Object: MAILINGNAME
+;	141d		: 	Set Value	: MAILINGNAME	: ##Download_TRANS_additionalledger
+;	141e		: 	Set Target:..
+;
+;142:Msg Box:"hi":##Download_TRANS_additionalledger
+;
+;
+;
+;[Function: ReceiptVoucherAlterEndFunction]
+;	
+;	
+;	100		: NEW OBJECT	: VoucherType		:"Receipt";##Download_TRANS_VchType ;@@VIMTRANSDownloadURLReceipt
+;
+;	110		: Set Value		: NUMBERINGMETHOD	: "Manual"
+;	120		: Set Value		: PREVENTDUPLICATES	: "Yes"
+;	
+;	190		: Accept Alter
+
+
+
+	
+[Function: VoucherAlterStartFunction1]
+	
+	100		: NEW OBJECT	: VoucherType		: @@VIMTRANSValueRECVCHType
+102:	Set Value	: 	Name				: @@VIMTRANSValueRECVCHType;"Purchase"
+	110		: Set Value		: NUMBERINGMETHOD	: "Automatic (Manual Override)"
+	120		: Set Value		: PREVENTDUPLICATES	: "Yes"
+;	
+;	130		:   Insert Collection Object: RESTARTFROMLIST
+;	132		: 	Set Value	: DATE	: "20230101"
+;	140		: 	Set Value	: RESTARTFROM:"0"
+;	150		:	Set Value:PERIODBEGINNIGNUM:""
+;	
+;	160		:   Insert Collection Object: LASTNUMBERLIST
+;	170		:	Set Value	:DATE:"20230101"
+;	180		:	Set Value	:LASTNUMBER:"0"
+	
+;188: SET TARGET	: ..
+;189: SET TARGET	: ..
+	
+	;130: Set Value:ISDEFAULTALLOCENABLED:"No"
+	
+	190		: Accept Alter
+	;190: Alter Target	
+
+[Function: VoucherAlterEndFunction1]
+	
+	100		: NEW OBJECT	: VoucherType		: @@VIMTRANSValueRECVCHType
+
+	110		: Set Value		: NUMBERINGMETHOD	: "Manual"
+	120		: Set Value		: PREVENTDUPLICATES	: "Yes"
+
+	190		: Accept Alter
+
+;	
+;	176a: New Object	: 	VOUCHERTYPE:@@VIMTRANSValueRECVCHType
+;	176b: 	Set Value	: 	Name				: @@VIMTRANSValueRECVCHType;"Purchase"
+;	;176c: 	Set Value	: 	PARENT				: "Purchase"
+;	176d: 	Set Value	:   NUMBERINGMETHOD 	: "Manual"
+;	176e : 	Set Value	:   PREVENTDUPLICATES 	: "Yes"
+;	176f:   SET VALUE	:   ISDEEMEDPOSITIVE 	: "Yes"
+;	176g:   SET VALUE	:   ASORIGINAL			: "Yes"
+;	176h: Alter Target	
+
+
+;
+;[Function: VoucherAlterEndFunction1]
+;	
+;	100		: NEW OBJECT	: VoucherType		: @@VIMTRANSValueRECVCHType
+;
+;	110		: Set Value		: NUMBERINGMETHOD	: "Manual"
+;	120		: Set Value		: PREVENTDUPLICATES	: "Yes"
+;
+;	190		: Accept Alter
+
+
+
+
+
+
+

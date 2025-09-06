@@ -1,0 +1,116 @@
+
+		
+[#Menu: Gateway of Tally]
+	
+;		Option	: VIMTallyUtilitiesMenu 	: @@VIMEnableintegration 	
+;	
+;[!Menu: VIMTallyUtilitiesMenu]
+	
+		Add 	: Key Item	: After		: @@locIndentUtilities	: "VIM Tally Utilities"	: U : +
+										  Menu 	 		: VIMTallyUtilitiesSubMenus	: @@VIMEnableintegration 	
+;		
+;[Menu: VIMTallyUtilitiesSubMenus]
+;
+;	Title			: $$LocaleString:"VIM Tally Utilities"
+;		
+;	Indent  		: @@VIMDownload
+;	
+;    Key Item    	: @@VIMDownloadMST    	: M	: Call		: VIMDownloadMasterFunction
+;	Key Item    	: @@VIMDownloadTRANS    : S : Call	 	: VIMDownloadTRANSFunction
+;	Key Item    	: @@VIMDownloadTRANSPur : P : Call	 	: VIMDownloadTRANSFunctionPurchase
+;	Key Item    	: @@VIMDownloadTRANSRCP : R : Call	 	: VIMDownloadTRANSFunctionReceipt; 
+;
+
+;	Item    		: BLANK
+;
+;	Indent  		: @@VIMUpload
+;
+;    Key Item    	: @@VIMUploadMST    	: M	: Call		: VIMUploadMasterFunction
+; 	Key Item    	: @@VIMUploadTRANS		: T : DISPLAY 	: VIMdaybook
+	
+[System: Formulae]
+	
+	VIMDownload			: "Download"
+	VIMDownloadMST		: "Download Master"
+	VIMDownloadTRANS	: "Download Sales"
+	VIMDownloadTRANSPur	: "Download Purchase"
+	VIMDownloadTRANSRCP : "Download Receipt"
+	VIMUpload			: "Upload"
+	VIMUploadMST		: "Upload Master"
+	VIMUploadTRANS		: "Upload Transactions"
+	
+;		
+;[#Menu: Gateway of Tally]
+;	
+;;		Option	: VIMTallyUtilitiesMenu 	: @@VIMEnableintegration 	
+;;	
+;;[!Menu: VIMTallyUtilitiesMenu]
+;	
+;		Add 	: Key Item	: After		: @@locIndentUtilities	: "VIM Tally Utilities"	: U : +
+;										  Menu 	 		: VIMTallyUtilitiesSubMenus	: @@VIMEnableintegration 	
+;		
+[Menu: VIMTallyUtilitiesSubMenus]
+
+	Title			: $$LocaleString:"VIM Tally Utilities"
+		
+	Indent  		: @@VIMDownload
+	
+    Key Item    	: @@VIMDownloadMST    	: M	: Call		: VIMDownloadMasterFunction
+	Key Item    	: @@VIMDownloadTRANS    : S : Call	 	: VIMDownloadTRANSFunction
+	Key Item    	: @@VIMDownloadTRANSPur : P : Call	 	: VIMDownloadTRANSFunctionPurchase
+
+;	Item    		: BLANK
+;
+;	Indent  		: @@VIMUpload
+;
+;    Key Item    	: @@VIMUploadMST    	: M	: Call		: VIMUploadMasterFunction
+; 	Key Item    	: @@VIMUploadTRANS		: T : DISPLAY 	: VIMdaybook
+
+
+
+;;;;;;;;;;;;
+
+	Key Item    	: @@VIMDownloadTRANSC   : C : Call	 	: VIMDownloadTRANSFunction_CR
+	Key Item    	: @@VIMDownloadTRANSD	: D	: Call	 	: VIMDownloadTRANSFunction_DR
+	;Key Item    	: @@VIMDownloadTRANPYS	: P	: Call	 	: VIMDownloadTRANSFunctionPayment
+;	Key Item    	: @@VIMDownloadTRANReceipts	: R	: Call	 	: VIMDownloadTRANSFunctionReceipt;VIMDownloadTRANSFunctionReceipt
+	
+	Item    		: BLANK
+	Indent  		: "Schedule Config"
+	Key Item    	: "Auto Schedule Config"		: A : Alter 	: VIMAutoScheduleReport
+	
+
+;	Item			: Blank
+;	Indent			: "Upload Transaction"
+;	Key Item		:"Upload Transaction"			: U : Menu		: VIMUploadTransaction
+;;;;;;;
+	
+[System: Formulae]
+	
+	VIMDownload			: "Download"
+	VIMDownloadMST		: "Download Master"
+	VIMDownloadTRANS	: "Download Sales"
+	VIMDownloadTRANSPur	: "Download Purchase"
+	VIMUpload			: "Upload"
+	VIMUploadMST		: "Upload Master"
+	VIMUploadTRANS		: "Upload Transactions"
+	VIMDownloadTRANReceipts: "Download Receipt"
+	
+VIMDownloadTRANSC	: "Download Credit Note"
+	VIMDownloadTRANSD	: "Download Debit Note"
+
+
+	
+[Menu:VIMUploadTransaction]
+	
+
+Title:"Upload Transaction"
+
+Key Item:"Stock Journal Transaction"	:J: Call:VIMUploadStockJournalCreateFunction
+Key Item:"Purchase Transaction"			:P: Call:VIMUploadPurchasetransCreateFunction
+
+
+
+
+
+

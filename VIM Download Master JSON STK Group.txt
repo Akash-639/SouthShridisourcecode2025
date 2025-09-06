@@ -1,0 +1,366 @@
+
+
+[Collection: Download_Master_Stock_Group]
+	
+;	Data Source  		: File JSON : @@VIMMSTStkGrpDownloadURL
+	Data Source  		: HTTP JSON : @@VIMMSTDownloadURL
+		
+	RemoteRequest		: HTTP_POST_Download_Master_Stock_Group : UTF8
+		
+	JSON Object			: Download_Master_Stock_Group_Response
+		
+	Client Only			: Yes
+
+[Object: Download_Master_Stock_Group_Response]
+
+	Storage				: tallycode		: String
+	Storage				: tallyname		: String
+	Storage				: tallyserialno	: String
+	Storage				: requesttype	: String
+	
+	Collection			: productgrouplist	: productgrouplist
+		
+[Object: productgrouplist]
+
+	Storage				: productgroupname		: String
+	Storage				: productgroupcode		: String
+	Storage				: productgroupparent	: String
+	Storage				: productgst			: String
+	Storage				: producthsn			: String
+	Storage				: producttaxable		: String
+	Storage				: productigst			: String
+	Storage				: productcgst			: String
+	Storage				: productsgst			: String
+	Storage				: productcess			: String
+	Storage				: productgroupguid		: String
+	Storage				: ipaddress				: String
+	Storage				: systemname			: String
+	Storage				: createduser			: String
+
+
+[Report: HTTP_POST_Download_Master_Stock_Group]
+  
+	Form  				:  HTTP_POST_Download_Master_Stock_Group
+	
+	Plain JSON 			: No
+	
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Download_Master_Stock_Group]
+	
+    Parts 				:  HTTP_POST_Download_Master_Stock_Group
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Download_Master_Stock_Group]
+
+    Lines				:  HTTP_POST_Download_Master_Stock_Group
+				
+	Scroll				:  Vertical
+	
+[Line: HTTP_POST_Download_Master_Stock_Group]
+
+	Fields 				:  JSONCMPTallyCode_Stock_Group,JSONCMPTallyName_Stock_Group,JSONCMPTallySerial_Stock_Group,+
+						   JSONCMPTallyrequesttype_Stock_Group
+	
+[Field: JSONCMPTallyCode_Stock_Group]
+		
+	Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+	
+[Field: JSONCMPTallyName_Stock_Group]
+		
+	Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+	
+[Field: JSONCMPTallySerial_Stock_Group]
+		
+	Set As 				:  "796530204";$$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+	
+[Field:  JSONCMPTallyrequesttype_Stock_Group]
+		
+	Set As 				:  "PRODUCTGROUP"
+				
+	JSONTag				: 	"requesttype"
+
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock Group Import
+	
+[Function: PRODUCTGROUPFunction]
+	
+	Variable	: 	STKGrouptallycode		: String
+	Variable	: 	STKGrouptallyname		: String
+	Variable	: 	STKGrouptallyserialno	: String
+	Variable	: 	STKGrouprequesttype		: String
+
+	Variable	: 	STKGroupname1			: String
+	Variable	:   STKGroupcode			: String
+	Variable	:   STKGroupparent			: String	
+	Variable	:   STKGroupgst				: String
+	Variable	:   STKGrouphsn				: String
+	Variable	:   STKGrouptaxable			: String
+	Variable	:   STKGroupigst			: String
+	Variable	:   STKGroupcgst			: String
+	Variable	:   STKGroupsgst			: String
+	Variable	:   STKGroupcess			: String	
+	Variable	:   STKGroupguid			: String
+	Variable	:   STKGroupipaddress		: String
+	Variable	:   STKGroupsystemname		: String
+	Variable	:   STKGroupcreateduser		: String
+
+	002		: Walk Collection	: 	Download_Master_Stock_Group
+	
+	004		: if 		: "success" = "success"
+	
+	006		: Set		: STKGrouptallycode		: $$LocaleString:$tallycode
+	008		: Set		: STKGrouptallyname		: $$LocaleString:$tallyname
+	010		: Set		: STKGrouptallyserialno	: $$LocaleString:$tallyserialno
+	012		: Set		: STKGrouprequesttype	: $$LocaleString:$requesttype
+
+	014		: Walk Collection	: 	productgrouplist
+	
+	016		: Set		: STKGroupname1			: $$LocaleString:$productgroupname
+	018		: Set		: STKGroupcode			: $$LocaleString:$productgroupcode
+	020		: Set		: STKGroupparent		: $$LocaleString:$productgroupparent
+	022		: Set		: STKGroupgst			: $$LocaleString:$productgst
+	024		: Set		: STKGrouphsn			: $$LocaleString:$producthsn
+	026		: Set		: STKGrouptaxable		: $$LocaleString:$producttaxable
+	028		: Set		: STKGroupigst			: $$LocaleString:$productigst
+	030		: Set		: STKGroupcgst			: $$LocaleString:$productcgst
+	032		: Set		: STKGroupsgst			: $$LocaleString:$productsgst
+	034		: Set		: STKGroupcess			: $$LocaleString:$productcess
+	036		: Set		: STKGroupguid			: $$LocaleString:$productgroupguid
+	038		: Set		: STKGroupipaddress		: $$LocaleString:$ipaddress
+	040		: Set		: STKGroupsystemname	: $$LocaleString:$systemname
+	042		: Set		: STKGroupcreateduser	: $$LocaleString:$createduser
+
+	100		: NEW OBJECT	: StockGroup	
+	
+	105		:	SET VALUE	: Name		: ##STKGroupname1
+	110		:	SET VALUE	: Parent	: if $$IsEmpty:##STKGroupparent OR ##STKGroupparent="Primary" Then " Primary" Else ##STKGroupparent
+
+	115		:   Insert Collection Object: LANGUAGENAME	
+
+	130		:	SET VALUE	: Name		: if NOT $$IsEmpty:##STKGroupcode Then ##STKGroupcode Else	""
+
+	135  	: Set Target:..
+	
+	270		: 	Insert Collection Object: GSTDETAILS
+	
+	275		: 	Set Value	: ApplicableFrom: ##SVCurrentDate
+	280		: 	Set Value	: TAXABILITY	: if Not $$IsEmpty:##STKGrouptaxable Then ##STKGrouptaxable Else " Unknown"
+	285		: 	Set Value	: HSNCODE		: if Not $$IsEmpty:##STKGrouphsn Then ##STKGrouphsn Else ""
+
+	290		: 	Insert Collection Object: STATEWISEDETAILS
+	
+	295		:	Set Value	: StateName	: $$SysName:Any
+	
+	300		: 	Insert Collection Object: RATEDETAILS
+	
+	305		: 	Set Value	: GSTRATEDUTYHEAD		: "Integrated Tax"
+    310		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	315		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKGroupigst Then ##STKGroupigst Else ""
+	
+	320  	: Set Target:..
+		
+	325		: 	Insert Collection Object: RATEDETAILS
+	
+	330		: 	Set Value	: GSTRATEDUTYHEAD		: "Central Tax"
+    335		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	340		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKGroupcgst Then ##STKGroupcgst Else ""
+	
+	345  	: Set Target:..
+	
+	350		: 	Insert Collection Object: RATEDETAILS
+	
+	355		: 	Set Value	: GSTRATEDUTYHEAD		: "State Tax"
+    360		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	365		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKGroupsgst Then ##STKGroupsgst Else ""
+	
+	370  	: Set Target:..
+	
+	375		: 	Insert Collection Object: RATEDETAILS
+	
+	380		: 	Set Value	: GSTRATEDUTYHEAD		: "Cess"
+    385		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	390		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKGroupcess Then ##STKGroupcess Else ""
+	
+	400  	: Set Target:..
+	
+	410  	: Set Target:..
+	
+	420  	: Set Target:..
+
+	5765	: Accept Alter
+	
+	List Variable:CommonVariableUpdateSTKGroup
+	
+	5800	: If	: $$LastResult
+
+	5810 	: Set File Log On
+	5820 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5830 	: Write File Line: "*****************"
+	5840 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: No - Type: Master - Stock Group : "+##STKGroupname1+" - Status: Imported Successfully"
+	5860 	: Close Target File
+	5870 	: Set File Log Off
+	
+5870a : LIST ADD EX :  CommonVariableUpdateSTKGroup
+5870d :  Set : CommonVariableUpdateSTKGroup[$$LOOPINDEX].LEDGER_NAME  		: ##STKGroupname1;$VRDATE
+5870e :  Set : CommonVariableUpdateSTKGroup[$$LOOPINDEX].APIRESULT_STATUS	: "Success"
+5870f :  Set : CommonVariableUpdateSTKGroup[$$LOOPINDEX].APIRESULT_Msg		: ""
+
+	5880	: Else
+
+	5910 	: Set File Log On
+	5920 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5930 	: Write File Line: "*****************"
+	5940 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Type: Master - Stock Group : "+##STKGroupname1++" - Status: "+$$LastError
+	5960 	: Close Target File
+	5970 	: Set File Log Off
+	
+5970a : LIST ADD EX :  CommonVariableUpdateSTKGroup
+5970d :  Set : CommonVariableUpdateSTKGroup[$$LOOPINDEX].LEDGER_NAME  		: ##STKGroupname1;$VRDATE
+5970e :  Set : CommonVariableUpdateSTKGroup[$$LOOPINDEX].APIRESULT_STATUS		: "Error"
+5970f :  Set : CommonVariableUpdateSTKGroup[$$LOOPINDEX].APIRESULT_Msg		: $$LastError
+	
+	5980	: End if
+
+	6260	: End Walk
+	
+	6270	: Else	
+	
+	6280	: Msg Box	: "Out" : "Error"
+	
+	6290	: End If
+	
+	6300 	: End Walk
+
+	7900	: Call	: UpdateStatusSTKGroup
+	
+	
+[Variable: CommonVariableUpdateSTKGroup]
+	
+	Variable	: LEDGER_NAME		: String
+	Variable	: APIRESULT_STATUS	: String
+	Variable	: APIRESULT_Msg		: String
+	
+[Collection:StatusMain_STKGroup]
+	
+Data Source:Variable : CommonVariableUpdateSTKGroup
+
+[Collection:StatusSub_STKGroup]
+
+ Source Collection	: StatusMain_STKGroup
+
+By		:	LEDGER_NAME			:$LEDGER_NAME
+Compute	: 	APIRESULT_Msg		:$APIRESULT_Msg
+Compute	:	APIRESULT_STATUS	:$APIRESULT_STATUS	
+
+
+;Sort:@@InvoiceNumberIncr : $VRNO2,$INVOICETYPES2
+	
+[Function:UpdateStatusSTKGroup]
+
+200:Walk Collection:UpdateCollection_STKGroup
+
+300:End Walk
+
+
+;[System: Formulae]
+;	
+;	VIMMSTDownloadURLStatus	: $VIMMSTDownloadURLStatus:Company:##SVCurrentCompany
+
+[Collection: UpdateCollection_STKGroup]
+
+Data Source:HTTP JSON : @@VIMMSTDownloadURLStatus
+RemoteRequest:UpdateApi_HTTPStatusSTKGroup : UTF8
+SQLObject:"WebpostingResults:1"
+Client Only:Yes
+
+[Report:UpdateApi_HTTPStatusSTKGroup]
+
+Forms:UpdateApi_HTTPStatusSTKGroup
+
+[Form:UpdateApi_HTTPStatusSTKGroup]
+
+Top Parts:UpdateApi_HTTPStatusSTKGroup
+JSONTag:""
+
+[Part:UpdateApi_HTTPStatusSTKGroup]
+
+Top Lines:UpdateApi_HTTPStatusSTKGroup
+Scrolled:Vertical
+
+[Line:UpdateApi_HTTPStatusSTKGroup]
+
+Left Fields:UpdateApi_ClientTypeSTKGroup,UpdateApi__APIClientNameSTKGroup,UpdateApi_InvoiceTypeSTKGroup,+
+			UpdateApi_InvoiceValueSTKGroup
+Explode:UpdateApi_StatusSTKGroup
+
+[Field:UpdateApi_ClientTypeSTKGroup]
+	
+Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+
+[Field:UpdateApi__APIClientNameSTKGroup]
+
+Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+
+[Field:UpdateApi_InvoiceTypeSTKGroup]
+
+Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+
+[Field:UpdateApi_InvoiceValueSTKGroup]
+
+Set As 				:  "PRODUCTGROUP"
+				
+	JSONTag				: 	"requesttype"
+	
+
+
+[Part:UpdateApi_StatusSTKGroup]
+
+Top Lines:APIRESULT_STATUSLineSTKGroup
+Repeat:APIRESULT_STATUSLineSTKGroup:StatusSub_STKGroup
+Scrolled:Vertical
+	
+
+[Line:APIRESULT_STATUSLineSTKGroup]
+
+Left Fields:APIRESULT_STATUSSTKGroup,APIRESULT_MsgSTKGroup,S_INVOICETYPES2NewSTKGroup,InvstkPRODUCTGROUP
+JSONTag:"STATUSREPORTS"
+	
+
+[Field:APIRESULT_STATUSSTKGroup]
+
+Set As:$APIRESULT_STATUS
+JSONTag:"APIRESULT_STATUS"
+
+[Field:APIRESULT_MsgSTKGroup]
+
+Set As:$APIRESULT_Msg;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2NewSTKGroup]
+
+Set As:$LEDGER_NAME;"Sales"
+JSONTag:"PRODUCTGROUP_NAME"
+
+[Field:InvstkPRODUCTGROUP]
+
+Set As:$Parent:Ledger:$LEDGER_NAME;"Sales"
+JSONTag:"PRODUCTGROUP_PARENT"
+
+
+
+
+
+

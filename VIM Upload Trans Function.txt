@@ -1,0 +1,144 @@
+[Report:VIMdaybook]
+	
+	Use   	: Daybook
+;	Local 	: Collection 	 : Daybook Vouchers of Company : Add : fetch  : IsOptional ,FennerUploadStatusField,FennerActiveCancelValue,FennerStatusField,FennerGUIDField,PartyLedgerName,LedgerEntries.*,InventoryEntries.*
+;	Local 	: Collection 	 : Daybook Vouchers of Company : Add : filter : Fennercombinedfilter
+	Delete	: Set         	 : VoucherTypeName       : $$SysName:AllItems
+	Add : Set         	 	 : VoucherTypeName       : $$VchTypeSales;if @@VIMVCHTYPEFormula1="Yes" Then "Sales" Else $$SysName:AllItems
+	Local	: Line			 : DB Title					  : Local         : Field : Name Field:Set as:"Upload Transactions"
+	Local 	: form 			 : daybook 		 : Add : Button 	 		  : VIMUpload
+	
+	Local 	: form 			 : daybook 		 : Delete : Button 			  :  ChangeDybkDate, ChangeCompany, DYBK ChgVchType, Direct Columnar, DYBK Extract, DSPShowGP 
+	Local 	: form 			 : daybook 		 : Delete : Bottom Button	  :  BlankButton, RelReports, InvReports, AcctReports, Report Operations, DYBKConfigure, FilterButton, ValueButton
+    Replace : Set			 : SV From Date  : SV From Date				  : (if $$InPrintMode then $$MonthStart:##SVCurrentDate else ##SVFromDate)
+	Replace : Set			 : SV To Date    : SV To Date				  : (if $$InPrintMode then $$MonthEnd:##SVCurrentDate else ##SVToDate)
+
+[Button: VIMUpload]
+	
+	Key								:	Alt+U
+	Title 							:	"UPLOAD"
+	Action	: Call					:	VIMUploadTransactionFunction
+
+;[System: Formulae]	
+;
+;	CmpVchID:	$CmpVchID:Company:##SvCurrentCompany
+	
+[Collection: VIMSelectedSubCollection]
+	
+;	Data Source	:	 Report	:	Selected
+;	Type	: voucher
+;
+;	Fetch		: MasterID,VoucherNumber,VoucherTypeName,*.*
+	
+	Type	: Voucher		
+	Filter	: VIMSelectedSubFilter
+	Fetch	: VoucherTypeName,VoucherNumber,MasterID,Narration,REFERENCE,*.*
+	
+[System: Formulae]
+	
+	VIMSelectedSubFilter		:	$VoucherTypeName = ##VoucherTypeName; OR $Date="02-04-2021"
+	
+;[Collection: VIMSelectedCollection]
+;
+;	Source Collection	: VIMSelectedSubCollection
+;	Fetch				: MasterID,VoucherNumber,VoucherTypeName,*.*
+;	Client Only			: Yes
+	
+[Function: VIMUploadTransactionFunction]
+ 
+
+;	Parameter		: MasterID			: String
+	
+;	Variable 		: TotalSales 		: Number
+;	
+;	Variable 		: ProgressCount		: Number
+;	
+;	Variable 		: VoucherID			: String
+;	
+;	Variable		: ReportTitle		: String
+;		
+;	Variable		: VoucherNumber		: String
+	
+	Variable		: VIMMasterID		: String
+	
+;	Fetch Object	: Voucher			: $MasterID 
+;	
+;	Object      	: Voucher   		: $MasterID  
+
+;	50				: SET	: ProgressCount	: 1
+;				
+;	60				: Set	: TotalSales	: $$NumItems:VIMSelectedSubCollection
+;							
+;	80 				: If	: (##TotalSales > 0)
+;
+;	140				: Query Box	: "Do you want Upload ?": Yes: No
+;
+;	150		: If	: $$LastResult
+	
+;	160		: If	: $$IsInternetActive
+;	
+;	170		: If 	: NOT $$IsEmpty:$$LicenseInfo:SerialNumber  
+	
+;	172   	: Set	: currDate : $$LocaleString:$$SysInfo:SYSTEMDATE
+	
+	180		: Walk Collection: VIMSelectedSubCollection
+	
+	180a	: Set	: VIMMasterID			: $MasterID
+	
+;	180b	: Msg Box	: "Master ID"	: ##VIMMasterID
+	
+	181		: Call	: VIMSalesItemFunction	: ##VIMMasterID
+			 
+	11410	: End Walk
+	
+;	11420	: Else
+;	
+;	11430	: Msg Box	: "Error"	: "You are in \n Educational Mode"
+;	
+;	
+;	11440	: End If
+;		 
+;	11450  	: Else
+;			
+;	11460  	: Msg Box 	: "Error" 	: "No Internet Connection"	
+;		 
+;	11500  	: End If  
+	
+;	11510 	: End If
+;	
+;	11600	: Else
+;	
+;	11620  : Msg Box: "Not Found" : "Please Select Vouchers"
+;
+;
+;	11630  : End if
+
+	
+[system:Formulae]
+	
+	VIMTRANSUploadURL	: $VIMTRANSUploadURL:Company:##SVCurrentCompany
+	
+[Function: VIMSalesItemFunction]
+
+	Parameter	:	MasterID	: String
+	
+	50		: Walk Collection	: 	Upload_TRANS_URL
+	
+	100		: End Walk
+
+[Collection: Upload_TRANS_URL]
+	
+	Data Source  	: HTTP JSON : @@VIMTRANSUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Trans_Sales_ITEM_Wise : UTF8
+	
+;	JSON Object		: Upload_Master_Response
+	
+	Client Only		: Yes
+
+
+
+
+
+
+

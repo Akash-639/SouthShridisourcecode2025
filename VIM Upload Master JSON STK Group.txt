@@ -1,0 +1,342 @@
+
+
+
+[Report: HTTP_POST_Upload_Master_STK_Group]
+  
+	Form  				: HTTP_POST_Upload_Master_STK_Group
+	Plain JSON 			: No
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Upload_Master_STK_Group]
+	
+    Parts 				: HTTP_POST_Upload_Master_STK_Group
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Upload_Master_STK_Group]
+
+    Lines				: HTTP_POST_Upload_Master_STK_Group
+	
+	Scroll				: Vertical
+	
+
+[Line: HTTP_POST_Upload_Master_STK_Group]
+
+	Fields 				: JSONUploadCMPTallyCode_STK_Group,JSONUploadCMPTallyName_STK_Group,JSONUploadCMPTallySerial_STK_Group,+
+						  JSONUploadCMPTallyrequesttype_STK_Group
+	Explode				: JSONUpload_STK_Group	: yes
+
+[Field: JSONUploadCMPTallyCode_STK_Group]
+		
+	Set As 				: $VIMCompanyCode:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallycode"
+	
+[Field: JSONUploadCMPTallyName_STK_Group]
+		
+	Set As 				: $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: "tallyname"
+	
+[Field: JSONUploadCMPTallySerial_STK_Group]
+		
+	Set As 				: $$LicenseInfo:SerialNumber
+				
+	JSONTag				: "tallyserialno"
+	
+[Field: JSONUploadCMPTallyrequesttype_STK_Group]
+		
+	Set As 				: "PRODUCTGROUP"
+				
+	JSONTag				: "requesttype"
+	
+[Part: JSONUpload_STK_Group]
+	
+	Lines				: JSONUpload_STK_Group
+
+	;Repeat				: JSONUpload_STK_Group	: ListofStockGroups
+
+	Scroll				: Vertical
+	
+[Line: JSONUpload_STK_Group]
+	
+	Field				: JSONUploadproductgroupname,JSONUploadproductgroupcode,JSONUploadproductgroupparent,+
+						  JSONUploadproducthsn,JSONUploadproducttaxable,JSONUploadproductigst,JSONUploadproductcgst,+
+						  JSONUploadproductsgst,JSONUploadproductcess,JSONUploadproductgroupguid,+
+						  JSONUploadSTKGroupipaddress,JSONUploadSTKGroupsystemname,JSONUploadSTKGroupcreateduser
+	
+	JSONTag				: "productgrouplist"
+
+[Field: JSONUploadproductgroupname]
+		
+	Set As 				: if NOT $$IsEmpty:#mstname	Then #mstname Else "Null" 
+				
+	JSONTag				: "productgroupname"
+	
+[Field: JSONUploadproductgroupcode]
+		
+	Set As 				: if NOT $$IsEmpty:#MSTalias		Then #MSTalias	 Else "Null" 
+	
+;	Name				: $..Name[2].Name
+				
+	JSONTag				: "productgroupcode"
+	
+[Field: JSONUploadproductgroupparent]
+		
+	Set As 				: if NOT $$IsEmpty:#MSTparent	Then #MSTparent Else " Primary"
+				
+	JSONTag				: "productgroupparent"
+	
+[Field: JSONUploadSproductgst]
+		
+	;Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].Taxability="Taxable"	Then "applicable" Else "Null" 
+	Set As 				: if NOT $$IsEmpty:#STKIGSTApplicable	Then #STKIGSTApplicable Else "Null"						
+	JSONTag				: "productgst"
+	
+[Field: JSONUploadproducthsn]
+		
+	;Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].HSNCODE	Then $GSTDetails[Last].HSNCODE Else "Null" 
+	Set As 				: if NOT $$IsEmpty:$GSTMstHSNCode:Stockgroup:#MSTname	Then  $GSTMstHSNCode:Stockgroup:#MSTname Else "Null"			
+	JSONTag				: "producthsn"
+	
+[Field: JSONUploadproducttaxable]
+	
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].Taxability	Then $GSTDetails[Last].Taxability Else "Null" 
+Set As 				: if NOT $$IsEmpty:$GSTMstTaxability:Stockgroup:#mstname	Then $GSTMstTaxability:Stockgroup:#mstname Else "Null"
+	JSONTag				: "producttaxable"
+	
+[Field: JSONUploadproductigst]
+		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsIGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsIGST].GSTRate Else "Null" 
+;
+	Set as:If not $$ISempty:$GSTMstIGSTRate:Stockgroup:#mstname then $GSTMstIGSTRate:Stockgroup:#mstname else  "Null"			
+	JSONTag				: "productigst"
+	
+[Field: JSONUploadproductcgst]
+		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsCGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsCGST].GSTRate Else "Null" 
+;	
+	Set as:If not $$ISempty:$GSTMstCGSTRate:Stockgroup:#mstname then $GSTMstCGSTRate:Stockgroup:#mstname else  "Null"			
+	JSONTag				: "productcgst"
+	
+[Field: JSONUploadproductsgst]
+		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsSGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsSGST].GSTRate Else "Null" 
+	
+		Set as:If not $$ISempty:$GSTMstSGSTRate:Stockgroup:#mstname then $GSTMstSGSTRate:Stockgroup:#mstname else  "Null"
+
+	JSONTag				: "productsgst"
+	
+[Field: JSONUploadproductcess]
+		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsAddlCess].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsAddlCess].GSTRate Else "Null" 
+;
+Set as:If not $$ISempty:$GSTMstCessRate:Stockgroup:#mstname then $GSTMstCessRate:Stockgroup:#mstname else  "Null"				
+	JSONTag				: "productcess"
+	
+[Field: JSONUploadproductgroupguid]
+		
+	;Set As 				: if NOT $$IsEmpty:$GUID	Then $GUID Else "Null" 
+	Set As 				: if NOT $$IsEmpty:$GUID:Stockgroup:#mstname	Then $GUID:Stockgroup:#mstname Else "Null"			
+	JSONTag				: "productgroupguid"
+	
+	
+[Field: JSONUploadSTKGroupipaddress]
+		
+	Set As 				: $$SysInfo:IPAddress
+				
+	JSONTag				: "ipaddress"
+	
+[Field: JSONUploadSTKGroupsystemname]
+		
+	Set As 				: $$SysInfo:SystemName
+				
+	JSONTag				: "systemname"
+	
+[Field: JSONUploadSTKGroupcreateduser]
+		
+	Set As 				: $$SysInfo:WindowsUser
+				
+	JSONTag				: "createduser"
+
+[Object:Upload_Master_ResponseStockGroupcreate]
+	
+Storage:status:String
+Collection:returnCollection:returnCollection
+
+[#Object:returnCollection]
+	
+Storage:productgroupcode:String
+Storage:productgroupname:String
+Storage:tally_upload_status:String
+Storage:tally_upload_message:String
+
+
+
+
+;;;;;;;;;
+;
+;[Report: HTTP_POST_Upload_Master_STK_Group]
+;  
+;	Form  				: HTTP_POST_Upload_Master_STK_Group
+;	Plain JSON 			: No
+;	Export Empty Fields	: Yes
+;		
+;[Form: HTTP_POST_Upload_Master_STK_Group]
+;	
+;    Parts 				: HTTP_POST_Upload_Master_STK_Group
+;	JSONTag				: ""
+;	
+;[Part: HTTP_POST_Upload_Master_STK_Group]
+;
+;    Lines				: HTTP_POST_Upload_Master_STK_Group
+;	
+;	Scroll				: Vertical
+;	
+;
+;[Line: HTTP_POST_Upload_Master_STK_Group]
+;
+;	Fields 				: JSONUploadCMPTallyCode_STK_Group,JSONUploadCMPTallyName_STK_Group,JSONUploadCMPTallySerial_STK_Group,+
+;						  JSONUploadCMPTallyrequesttype_STK_Group
+;	Explode				: JSONUpload_STK_Group	: yes
+;
+;[Field: JSONUploadCMPTallyCode_STK_Group]
+;		
+;	Set As 				: $VIMCompanyCode:Company:##SVCurrentCompany
+;	
+;	JSONTag				: "tallycode"
+;	
+;[Field: JSONUploadCMPTallyName_STK_Group]
+;		
+;	Set As 				: $Name:Company:##SVCurrentCompany
+;				
+;	JSONTag				: "tallyname"
+;	
+;[Field: JSONUploadCMPTallySerial_STK_Group]
+;		
+;	Set As 				: $$LicenseInfo:SerialNumber
+;				
+;	JSONTag				: "tallyserialno"
+;	
+;[Field: JSONUploadCMPTallyrequesttype_STK_Group]
+;		
+;	Set As 				: "PRODUCTGROUP"
+;				
+;	JSONTag				: "requesttype"
+;	
+;[Part: JSONUpload_STK_Group]
+;	
+;	Lines				: JSONUpload_STK_Group
+;
+;	Repeat				: JSONUpload_STK_Group	: ListofStockGroups
+;
+;	Scroll				: Vertical
+;	
+;[Line: JSONUpload_STK_Group]
+;	
+;	Field				: JSONUploadproductgroupname,JSONUploadproductgroupcode,JSONUploadproductgroupparent,JSONUploadSproductgst,+
+;						  JSONUploadproducthsn,JSONUploadproducttaxable,JSONUploadproductigst,JSONUploadproductcgst,+
+;						  JSONUploadproductsgst,JSONUploadproductcess,JSONUploadproductgroupguid,+
+;						  JSONUploadSTKGroupipaddress,JSONUploadSTKGroupsystemname,JSONUploadSTKGroupcreateduser
+;	
+;	JSONTag				: "productgrouplist"
+;
+;[Field: JSONUploadproductgroupname]
+;		
+;	Set As 				: if NOT $$IsEmpty:$NAME	Then $NAME Else "Null" 
+;				
+;	JSONTag				: "productgroupname"
+;	
+;[Field: JSONUploadproductgroupcode]
+;		
+;	Set As 				: if NOT $$IsEmpty:@NAME	Then @NAME Else "Null" 
+;	
+;	Name				: $..Name[2].Name
+;				
+;	JSONTag				: "productgroupcode"
+;	
+;[Field: JSONUploadproductgroupparent]
+;		
+;	Set As 				: if NOT $$IsEmpty:$PARENT	Then $PARENT Else "Null" 
+;				
+;	JSONTag				: "productgroupparent"
+;	
+;[Field: JSONUploadSproductgst]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].Taxability="Taxable"	Then "applicable" Else "Null" 
+;				
+;	JSONTag				: "productgst"
+;	
+;[Field: JSONUploadproducthsn]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].HSNCODE	Then $GSTDetails[Last].HSNCODE Else "Null" 
+;				
+;	JSONTag				: "producthsn"
+;	
+;[Field: JSONUploadproducttaxable]
+;	
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].Taxability	Then $GSTDetails[Last].Taxability Else "Null" 
+;				
+;	JSONTag				: "producttaxable"
+;	
+;[Field: JSONUploadproductigst]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsIGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsIGST].GSTRate Else "Null" 
+;				
+;	JSONTag				: "productigst"
+;	
+;[Field: JSONUploadproductcgst]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsCGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsCGST].GSTRate Else "Null" 
+;				
+;	JSONTag				: "productcgst"
+;	
+;[Field: JSONUploadproductsgst]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsSGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsSGST].GSTRate Else "Null" 
+;				
+;	JSONTag				: "productsgst"
+;	
+;[Field: JSONUploadproductcess]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsAddlCess].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsAddlCess].GSTRate Else "Null" 
+;				
+;	JSONTag				: "productcess"
+;	
+;[Field: JSONUploadproductgroupguid]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GUID	Then $GUID Else "Null" 
+;				
+;	JSONTag				: "productgroupguid"
+;	
+;	
+;[Field: JSONUploadSTKGroupipaddress]
+;		
+;	Set As 				: $$SysInfo:IPAddress
+;				
+;	JSONTag				: "ipaddress"
+;	
+;[Field: JSONUploadSTKGroupsystemname]
+;		
+;	Set As 				: $$SysInfo:SystemName
+;				
+;	JSONTag				: "systemname"
+;	
+;[Field: JSONUploadSTKGroupcreateduser]
+;		
+;	Set As 				: $$SysInfo:WindowsUser
+;				
+;	JSONTag				: "createduser"
+;
+;
+
+
+
+

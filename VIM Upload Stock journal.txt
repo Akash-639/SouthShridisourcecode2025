@@ -1,0 +1,803 @@
+
+
+
+[#Form: Voucher] 
+add:Option:VCHStkJournal: If($$InAlterMode and $vouchertypename= "Stock Journal")  then "Yes" else "No" 
+	Add:Option:VCHPurchaseTransaction:If($$InAlterMode and $vouchertypename= "Purchase")  then "Yes" else "No"  
+
+	;add:Option:VCHStkJournal: If  ($$InCreateMode and $vouchertypename= "Stock Journal") or  ($$InAlterMode and $vouchertypename= "Stock Journal")  then "Yes" else "No" 
+	;Add:Option:VCHPurchaseTransaction:If  ($$InCreateMode and $vouchertypename= "Purchase") or  ($$InAlterMode and $vouchertypename= "Purchase")  then "Yes" else "No" 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[!Form:VCHStkJournal]
+	
+	Use:Voucher
+	on:Form Accept:Yes:Form Accept
+	on:Form Accept:Yes:call:VIMUploadStockJournalCreateFunction
+	Add : Bottom Part : At End : WebStatusStkJrl
+
+	[Part : WebStatusStkJrl]
+		
+		Add : Line : WebStatusStkJrl
+	
+
+	[Line : WebStatusStkJrl]
+		
+		Field : Short Prompt,WebStatusStkJrl ,WebStatusStkJrl1;,WebStatusId, WebStatus_Bill, WebStatus_BillX, WebStatus_Bill_Message, WebStatus_Bill_MessageX
+		Local : Field : ShortPrompt : Set as : "Web Status : "
+		
+		[Field : WebStatusStkJrl]
+			
+			Use : Number Field
+			Storage : WebStatusStkJrl
+			Set as : #WebStatusStkJrl1
+			
+		[Field : WebStatusStkJrl1]
+			
+			Use : Name Field
+			Set as : If $$InAlterMode or $$InDuplicateMode then "0" else if $$InCreateMode then "0" else $WebStatusStkJrl
+		
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[Function:VIMUploadStockJournalCreateFunction]
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	Variable:Success:String
+	Variable:statuscreatealter:String
+	Variable :StatusVouchernumber:String
+	Variable:statusmasterid:String
+	Variable :StatusVouchertype  :String;Variable:status:String
+	
+	550		: Walk Collection	: 	Upload_Trans_StockJournal
+	551		: Set				:	Success:$status
+	552		: If				:	##Success ="true"	
+	553		: Walk Collection	:	returnCollectionstkjrl
+	554		: Set				:	statuscreatealter:$tally_upload_status
+	554a	: Set				:   statusmasterid:$MasterId;$$Sprintf:@@VCHMasterID:$MasterId
+	555a	: Set				:	StatusVouchernumber:$Vouchernumber
+	555b	: Set				:	StatusVouchertype:$Vouchertype
+	556		: IF				:	##statuscreatealter="1" or ##statuscreatealter="2"
+	557		: Modify Object		:  (Voucher,##statusmasterid).WebStatusStkJrl[1].WebStatusStkJrl :##statuscreatealter
+	;557a	: Modify Object		:  (Voucher, ##StatusVouchernumber).WebStatusStkJrl[1].WebStatusStkJrl :##statuscreatealter
+	558		: End If
+	559		: End Walk
+	560		: End If
+	600		: End Walk
+;	
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+
+[Collection: Upload_Trans_StockJournal]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadTransStkjournalURL;@@VIMMSTUploadURLLED;@@VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Trans_Stockjournal : UTF8
+	
+	JSON Object		: Upload_Master_ResponseVouchercreate
+	
+	Client Only		: Yes
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+[Report: HTTP_POST_Upload_Trans_Stockjournal]
+
+	Set		: SVExportFormat    : $$SysName:Utf8JSON
+	Set		: SVExportLanguage	: $$SysName:UTF8JSON
+
+	Form  				: HTTP_POST_Upload_Trans_Stockjournal
+	Object		    	: Voucher	:	($$LocaleString:"ID :"+$$LocaleString:##MasterID)
+	
+	Plain JSON 			: No
+	Export Empty Fields	: Yes
+
+
+		
+[Form: HTTP_POST_Upload_Trans_Stockjournal]
+	
+    Parts 				: HTTP_POST_Upload_Trans_Stockjournal
+	JSONTag				: "Stock Journal"
+	
+[Part: HTTP_POST_Upload_Trans_Stockjournal]
+
+    Lines				: HTTP_POST_Upload_Trans_Stockjournal
+	
+	Scroll				: Vertical
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; part 1
+
+
+
+[Line: HTTP_POST_Upload_Trans_Stockjournal]
+
+	Fields 				: JSONUploadtallycode_Stockjournal,JSONUploadtallyname_Stockjournal,JSONUploadtallyserialno_Stockjournal,+
+						  JSONUploadrequesttype_Stockjournal
+						  
+	Explode				: UploadTransStockjournalVoucher	: Yes
+						  
+[Field: JSONUploadtallycode_Stockjournal]
+	
+	Set as				: $VIMCompanyCode:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallycode"
+	
+[Field: JSONUploadtallyname_Stockjournal]
+	
+	Set as				: $Name:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallyname"
+	
+[Field: JSONUploadtallyserialno_Stockjournal]
+	
+	Set as				: $$LicenseInfo:SerialNumber
+	
+	JSONTag				: "tallyserialno"
+	
+[Field: JSONUploadrequesttype_Stockjournal]
+	
+	Set as				: "Stock Journal"
+	
+	JSONTag				: "requesttype"
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;part 2
+[Part: UploadTransStockjournalVoucher]
+	
+	Line				: UploadTransStockjournalVoucher
+	
+[Line: UploadTransStockjournalVoucher]
+	
+	Field				:StkJrlinvoiceMasterid, StkJrlinvoicenumber,StkJrlinvoicedate,StkJrlnarration,StkJrlvchtype,StkJrlinvoicemode,StkJrlvchentrymode,StkJrldestinationgodown
+	
+	Explode				: StkJrlinventoryentriesin		: Yes
+	Explode				: StkJrlinventoryentriesout		: Yes;if @SalesAsService!= " End of List" and @SalesAsService!= "" Then "Yes" Else "NO"
+	
+	JSONTag				: "StockJournallist"
+	
+
+
+[Field:StkJrlinvoiceMasterid]
+	;Use:Number Field
+	Set as				:	#VchMasterID;Object	: Voucher : #VchMasterID;"";$$stkjournalmasterid:$MasterID
+	
+	JSONTag				: "masterid"
+	
+[Field: StkJrlinvoicenumber]
+	
+	Set as				: #VchNumber;
+	
+	JSONTag				: "invoicenumber"
+	
+[Field: StkJrlinvoicedate]
+	
+	Set as				:#PlainVCHDate
+	
+	JSONTag				: "invoicedate"
+	
+[Field: StkJrlnarration]
+	
+	Set as				: #Vchnarration
+	
+	JSONTag				: "narration"
+
+[Field: StkJrlvchtype]
+	
+	Set as				: #VCHType
+	
+	JSONTag				: "vchtype"
+	
+[Field: StkJrlinvoicemode]
+	
+	Set as				: ""
+
+	JSONTag				: "invoicemode"
+	Invisible:Yes
+[Field: StkJrlvchentrymode]
+	
+	Set as				: #VCHEntryMode
+	
+	JSONTag				: "vchentrymode"
+	
+[Field: StkJrldestinationgodown]
+	
+	Set as				: #VchGodown
+	
+	JSONTag				: "destinationgodown"
+	
+	
+[Part: StkJrlinventoryentriesin]
+	
+	Line				: StkJrlinventoryentriesin
+
+	Repeat				: StkJrlinventoryentriesin : Vchstkjournalstockrepeat
+	
+[Line: StkJrlinventoryentriesin]
+	
+	Field				: StkJrltype,StkJrlstockitemname,StkJrlrate,StkJrlamount1,StkJrlactualqty1,StkJrlbilledqty1;,StkJrlbatchallocations        
+						  
+	JSONTag				: "StkJrlinventoryentriesin"
+	
+	Explode	:StkuploadBatchallocation:Yes	
+[Field: StkJrltype]
+			
+	Set as				: "in"
+
+	JSONTag				: "type"
+	
+[Field: StkJrlstockitemname]
+			
+	Set as				:$Vchstockitemname
+
+	JSONTag				: "stockitemname"
+	
+[Field: StkJrlrate]
+			
+	Set as				:$Vchstkjrlrate
+
+	
+	
+	JSONTag				: "rate"
+	
+[Field: StkJrlamount1]
+			
+		Set as				: $Vchstkjrlkamount
+
+
+	JSONTag				: "amount"
+	
+[Field: StkJrlactualqty1]
+			
+	Set as				: $Vchstkjrlactualqty
+
+	JSONTag				: "actualqty"
+	
+[Field: StkJrlbilledqty1]
+			
+	Set as				: $Vchstkjrlbilledqty
+
+	JSONTag				: "billedqty"
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[Part:StkuploadBatchallocation]
+
+
+	Line				: StkJrlinventoryentriesinbatch
+
+	Repeat				: StkJrlinventoryentriesinbatch : Vchstkjournalbatchrepeat
+	
+
+
+[Line: StkJrlinventoryentriesinbatch]
+	
+	Field				:StkJrlgodownname,StkJrlbatchname,StkJrldestinationgodownname,StkJrlindentno,StkJrlorderno,StkJrltrackingnumber,StkJrlamount,StkJrlactualqty,StkJrlbilledqty 
+	JSONTag				: "Batch Allocation"
+						  
+[Field: StkJrlgodownname]
+			
+	Set as				: $Vchbatchgodownname
+
+	JSONTag				: "godownname"
+	
+[Field: StkJrlbatchname]
+			
+	Set as				: $Vchbatchbatchname
+
+	JSONTag				: "batchname"
+	
+[Field: StkJrldestinationgodownname]
+			
+	Set as				: $Vchbatchdestinationgodownname
+
+	JSONTag				: "destinationgodownname"
+	
+[Field: StkJrlindentno]
+			
+	Set as				: $Vchbatchindentno
+
+	JSONTag				: "indentno"
+	
+[Field: StkJrlorderno]
+			
+	Set as				: $Vchbatchorderno
+
+	JSONTag				: "orderno"
+
+
+[Field: StkJrltrackingnumber]
+			
+	Set as				: $Vchbatchtrackingnumber
+
+	JSONTag				: "trackingnumber"
+
+[Field: StkJrlamount]
+			
+	Set as				: $Vchbathchamount
+
+	JSONTag				: "amount"
+
+[Field: StkJrlactualqty]
+			
+	Set as				: $Vchbathchactualqty
+
+	JSONTag				: "actualqty"
+
+[Field: StkJrlbilledqty]
+			
+	Set as				: $Vchbathchbilledqty
+
+	JSONTag				: "billedqty"
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+[Part: StkJrlinventoryentriesout]
+	
+	Line				: StkJrlinventoryentriesout
+	
+	Repeat				: StkJrlinventoryentriesout	: Vchstkjournalstockrepeatout
+	
+
+[Line: StkJrlinventoryentriesout]
+	
+	Field				: StkJrlouttype,StkJrloutstockitemname,StkJrloutrate,StkJrloutamount,StkJrloutactualqty,StkJrloutbilledqty;,StkJrloutbatchallocations        
+						  
+	JSONTag				: "StkJrlinventoryentriesout"
+	
+	Explode	:StkoutuploadBatchallocation:Yes	
+[Field: StkJrlouttype]
+			
+	Set as				: "out"
+
+	JSONTag				: "type"
+	
+[Field: StkJrloutstockitemname]
+			
+	Set as				: $Vchoutstockitemname
+
+	JSONTag				: "stockitemname"
+	
+[Field: StkJrloutrate]
+			
+	Set as				: $Vchoutstkjrlrate
+	
+	JSONTag				: "rate"
+	
+[Field: StkJrloutamount]
+			
+	Set as				: $Vchoutstkjrlkamount
+
+	JSONTag				: "amount"
+	
+[Field: StkJrloutactualqty]
+			
+	Set as				: $Vchoutstkjrlactualqty
+
+	JSONTag				: "actualqty"
+	
+[Field: StkJrloutbilledqty]
+			
+	Set as				: $Vchoutstkjrlbilledqty
+
+	JSONTag				: "billedqty"
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[Part:StkoutuploadBatchallocation]
+
+
+	Line				: StkJrloutinventoryentriesinbatch
+
+	Repeat				: StkJrloutinventoryentriesinbatch : Vchstkjournalbatchrepeatout
+	
+
+
+[Line: StkJrloutinventoryentriesinbatch]
+	
+	Field				:StkJrloutgodownname,StkJrloutbatchname,StkJrloutdestinationgodownname,StkJrloutindentno,StkJrloutorderno,StkJrlouttrackingnumber,StkJrloutamount1,StkJrloutactualqty1,StkJrloutbilledqty1 
+	JSONTag				: "Batch Allocation"
+						  
+[Field: StkJrloutgodownname]
+			
+	Set as				: $Vchoutbatchgodownname
+
+	JSONTag				: "godownname"
+	
+[Field: StkJrloutbatchname]
+			
+	Set as				: $Vchoutbatchbatchname
+
+	JSONTag				: "batchname"
+	
+[Field: StkJrloutdestinationgodownname]
+			
+	Set as				: $Vchoutbatchdestinationgodownname
+
+	JSONTag				: "destinationgodownname"
+	
+[Field: StkJrloutindentno]
+			
+	Set as				: $Vchoutbatchindentno
+
+	JSONTag				: "indentno"
+	
+[Field: StkJrloutorderno]
+			
+	Set as				: $Vchoutbatchorderno
+
+	JSONTag				: "orderno"
+
+
+[Field: StkJrlouttrackingnumber]
+			
+	Set as				: $Vchoutbatchtrackingnumber
+
+	JSONTag				: "trackingnumber"
+
+[Field: StkJrloutamount1]
+			
+	Set as				: $Vchoutbathchamount
+
+	JSONTag				: "amount"
+
+[Field: StkJrloutactualqty1]
+			
+	Set as				: $Vchoutbathchactualqty
+
+	JSONTag				: "actualqty"
+
+[Field: StkJrloutbilledqty1]
+			
+	Set as				: $Vchoutbathchbilledqty
+
+	JSONTag				: "billedqty"
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stockitem it
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[Collection:VCHStkJournalSource]
+	
+	
+;	Type:voucher
+	type		: Vouchers	: VoucherType
+	Child Of	: $$VchTypeStockJrnl
+	Belongs To	: Yes
+	Fetch:stockitemname,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid 
+		Fetch:*.*
+
+	Filter:Vchstkjrnlnumber
+
+;;;;;;;;;;;;;;;;
+[Collection:Vchstkjournalstockrepeat]
+	Source Collection:VCHStkJournalSource
+	Walk		:InventoryEntriesIn
+	Compute		:Vchstkvouchernumber	:$Vouchernumber	
+	Compute		:Vchstockitemname		:$stockitemname
+	Compute		:Vchstkjrlrate			:$rate
+	Compute		:Vchstkjrlkamount		:$amount
+	Compute		:Vchstkjrlactualqty		:$actualqty
+	Compute		:Vchstkjrlbilledqty		:$billedqty
+	
+	Fetch:stockitemname,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid    
+
+;Filter:Vchstkjrnlnumber
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;batch in
+
+
+
+;;;;;;;;;;;;;;;;
+[Collection:Vchstkjournalbatchrepeat]
+	
+	Source Collection:VCHStkJournalSource
+	Walk:InventoryEntriesIn, Batch Allocations
+
+	Compute		:Vchbatchvouchernumber			:$Vouchernumber	
+	Compute		:Vchbatchstockitemname			:$stockitemname
+	Compute		:Vchbatchgodownname				:$godownname
+	Compute		:Vchbatchdestinationgodownname	:$destinationgodownname
+	;Comput		e:Vchbathchrate:$rate
+	Compute		:Vchbathchamount				:$amount
+	Compute		:Vchbathchactualqty				:$actualqty
+	Compute		:Vchbathchbilledqty				:$billedqty
+	Compute		:Vchbatchindentno				:$indentno
+	Compute		:Vchbatchbatchname				:$batchname
+	Compute		:Vchbatchorderno				:$orderno
+	Compute		:Vchbatchtrackingnumber			:$trackingnumber
+	
+	
+	
+	Fetch:stockitemname,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid  ,  
+	Fetch:godownname,batchname,destinationgodownname,indentno,orderno,trackingnumber,amount,actualqty,billedqty ,Masterid                   
+	
+	
+
+Filter:Vchbatchstkitemfilter
+
+
+[System: Formula]
+	Vchstkjrnlnumber:$vouchernumber=#StkJrlinvoicenumber
+	Vchbatchstkitemfilter:$Stockitemname=#StkJrlstockitemname
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stk Out
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;;;;;;;;;;;;;;;
+[Collection:Vchstkjournalstockrepeatout]
+	
+	Source Collection:VCHStkJournalSource
+	Walk		:InventoryEntriesout
+	Compute		:Vchoutstkvouchernumber		:$Vouchernumber	
+	Compute		:Vchoutstockitemname		:$stockitemname
+	Compute		:Vchoutstkjrlrate			:$rate
+	Compute		:Vchoutstkjrlkamount		:$amount
+	Compute		:Vchoutstkjrlactualqty		:$actualqty
+	Compute		:Vchoutstkjrlbilledqty		:$billedqty
+
+
+	Fetch:stockitemname,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid    
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;batch out
+
+
+
+;;;;;;;;;;;;;;;;
+[Collection:Vchstkjournalbatchrepeatout]
+	Source Collection:VCHStkJournalSource
+	Walk:InventoryEntriesout, Batch Allocations
+
+	Compute:Vchoutbatchvouchernumber:$Vouchernumber	
+	Compute:Vchoutbatchstockitemname:$stockitemname
+	Compute:Vchoutbatchgodownname:$godownname
+	Compute:Vchoutbatchdestinationgodownname:$destinationgodownname
+	;Compute:Vchbathchrate:$rate
+	Compute:Vchoutbathchamount:$amount
+	Compute:Vchoutbathchactualqty:$actualqty
+	Compute:Vchoutbathchbilledqty:$billedqty
+	Compute:Vchoutbatchindentno:$indentno
+	Compute:Vchoutbatchbatchname:$batchname
+	Compute:Vchoutbatchorderno:$orderno
+	Compute:Vchoutbatchtrackingnumber:$trackingnumber
+	
+	
+	
+	Fetch:stockitemname,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid  ,  
+	Fetch:godownname,batchname,destinationgodownname,indentno,orderno,trackingnumber,amount,actualqty,billedqty ,Masterid                   
+	
+	
+
+Filter:Vchbatchstkitemfilterout
+
+
+[System: Formula]
+	
+Vchbatchstkitemfilterout:$Stockitemname=#StkJrloutstockitemname
+ 
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+
+
+
+
+
+
+
+[Object:Upload_Master_ResponseVouchercreate]
+	
+
+Storage:status:String
+Collection:returnCollectionstkjrl:returnCollectionstkjrl
+
+[Object:returnCollectionstkjrl]
+Storage:masterid:String		
+Storage:Vouchernumber:String
+Storage:Vouchertype  :String
+Storage:tally_upload_status:String
+Storage:tally_upload_message:String
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+;
+;
+;
+;
+;[Collection:VCHStkJournalSource]
+;	Type:voucher
+;	Fetch:*.*
+;	type		: Vouchers	: VoucherType
+;	Child Of	: $$VchTypeStockJrnl
+;	Belongs To	: Yes
+;	
+;[Collection:VCHStkJournalSourcestock]
+;
+;Source Collection:VCHStkJournalSource
+;;
+;Walk				: InventoryEntriesIn
+;
+;;Compute:stockitemname :$stockitemname 
+;;Compute:rate          :$rate          
+;;Compute:amount        :$amount        
+;;Compute:actualqty     :$actualqty     
+;;Compute:billedqty     :$billedqty     
+;
+;Fetch:stockitemname,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid    
+;		;Fetch				: InventoryEntriesIn.StockItemName, InventoryEntriesIn.ActualQty, InventoryEntriesIn.Rate
+;	;Filter:UploadTransStkjournal
+;[System: Formulae]
+;	
+;	UploadTransStkjournal	: #StkJrlstockitemname=#vchstockitem and $Vouchernumber=#StkJrlinvoicenumber
+;
+;
+;
+;
+;[Collection:VchStkjournalbatch]
+;Source Collection:VCHStkJournalSource
+;Walk				: InventoryEntriesIn, Batch Allocations
+;;
+;	By					: GodownName		: $InventoryEntriesIn[1].BatchAllocations[1].GodownName
+;	By					: StockItemName		: $StockItemName
+;	Compute:batchname:$batchname
+;
+;Fetch:*.*
+;Fetch:godownname,batchname,destinationgodownname,indentno,orderno,trackingnumber,amount,actualqty,billedqty ,Masterid                   
+;
+;	Filter:UploadTransStkjournal
+
+
+/*
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[Function:invInstockitemNameIn]
+	
+	Parameter:GetInvInstockitemName:String
+	Variable:GetInvInstockitemrate:String
+;	
+;	Parameter:GetPricelistRateName:String
+;	Variable:GetPricelistRate:String
+;	
+100:Walk Collection:VCHStkJournalSource
+200:If:#StkJrlstockitemname=##GetInvInstockitemName
+300:Walk Collection:InventoryEntriesIn
+400:Set:GetInvInstockitemrate:$rate
+;500:Msg Box:"Hi":$rate
+600:End Walk
+700:End If
+750:End Walk
+800:Return:##GetInvInstockitemrate
+;;;;
+*/
+
+;
+;[Function:Batchallocationstk]
+;	Parameter:Getitemname:String
+;	Variable:STDStockitemrate:String
+;	
+;100:Walk Collection:TESTStandardCostList
+;110:If :$name=##Getitemname
+;200:Walk Collection:StandardCostList;STANDARDPRICELIST
+;300:Set:STDStockitemrate:$rate
+;;400:Msg Box:"hi":$rate
+;500:End Walk
+;600:End If
+;700:End Walk
+;800:Return:##STDStockitemrate
+;
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;[Collection:UploadTransSalesLedger]
+;	
+;	Source Collection 	: .
+;	Walk	: LEDGERENTRIES
+;	
+;	Fetch	: VoucherNumber,LEDGERNAME,BasicRateOfInvoiceTax,AMOUNT
+;	
+;	Filter	: UploadTransSalesLedger
+;	
+;[System: Formulae]
+;	
+;	UploadTransSalesLedger	: $LedgerName!=$PARTYLEDGERNAME
+	
+	
+
+;
+;
+;[Function:stkjournalmasterid]
+;	Parameter:Getstkjournalmasterid:String
+;	Variable:varstkjournalmasterid:String
+;	
+;100:Walk Collection:VCHStkJournalSource
+;110:If :$name=##Getstkjournalmasterid
+;;200:Walk Collection:StandardCostList;STANDARDPRICELIST
+;300:Set:varstkjournalmasterid:$Masterid
+;;400:Msg Box:"hi":$rate
+;;500:End Walk
+;600:End If
+;700:End Walk
+;800:Return:##varstkjournalmasterid
+;
+
+
+
+;
+;
+;Variable	: vMasterId			: String
+;	Variable	: BankName			: String
+;	Variable	: UniqueRefName		: String
+;	
+;	0005		: Start Batch Post
+;
+;	0010		: Walk Collection	: BPA Selected
+;	
+;	0020		:	Set				: vMasterId		: "ID:"+$$String:$MasterID
+;	0030		:	Set				: BankName		: $TransactionChqBankName
+;	0040		:	Set				: UniqueRefName	: $TransactionUniqueRef
+;	0060		: 	Modify Object	: (Voucher, ##vMasterID).LedgerEntries[1,($LedgerName = ##BankName)].BankAllocations[1,($Name = ##UniqueRefName)].EMail	: #BPAUpdateEmail
+;	
+;	0070		: End Walk	
+;	
+;	0100		: End Batch Post
+
+

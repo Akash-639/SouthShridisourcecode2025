@@ -1,0 +1,266 @@
+
+
+
+
+[Function:UpdateStatus]
+
+Parameter:Download_TRANS_invoicenumber:String
+Parameter:Download_TRANS_invoicedate:String
+Variable:Remainingcount: String
+Variable:Geterrorsatus,GetApPmsg:String
+
+;10:Msg Box:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+
+200:Walk Collection:UpdateCollection_Main
+
+201: Set: Remainingcount:$remainingCount
+;
+;202: Walk Collection: STATUSREPORTS;APIRESULT_STATUS
+;
+;202a: Set:Geterrorsatus:$APIRESULT_STATUS
+;
+;202b: Set:GetApPmsg:$APIRESULT_Msg
+;;
+;202c: If:  ##Geterrorsatus contains "Error" ;then no else yes
+;
+;203:Call: Errormsg:##GetApPmsg;Msg Box:Alert:##GetApPmsg ;Execute;Call:VIMDownloadTRANSFunctionRepeat:##Remainingcount
+;
+;204: else 
+
+;205: If: ##Geterrorsatus contains "Success"
+
+206 : Call:VIMDownloadTRANSFunctionRepeat:##Remainingcount
+
+;206a: End If
+
+;210: End Walk
+
+300:End Walk
+
+
+[Function:Errormsg]
+	Parameter:paraGetApPmsg: String
+
+100: Msg Box: Alert :##paraGetApPmsg
+
+
+
+[Function:VIMDownloadTRANSFunctionRepeat]
+	
+Parameter:RepeatRemainingcount:String
+
+10: If: $$String:##RepeatRemainingcount!=$$String:"0"
+
+;12: Msg Box:hi:##RepeatRemainingcount
+
+100: Call:VIMDownloadTRANSFunction 
+
+200: End If
+
+[System: Formulae]
+	
+	VIMTRANSDownloadURLStatus	: $VIMTRANSDownloadURLStatus:Company:##SVCurrentCompany
+
+[Collection:UpdateCollection_Main]
+
+Data Source:HTTP JSON : @@VIMTRANSDownloadURLStatus
+;"http://192.168.0.146/ntc_baba_temple/public/api/getstatus"
+;"http://mazedemo.3utilities.com:8080/texcel/public/api/getstatus"
+;					"http://localhost/texcel/public/api/getstatus"
+;"https://epic.talentproindia.com/INVOICEAPI/InvoiceStaffingAPI.svc/BULKINVOICEANDVOUCHER_STATUSLIST"
+RemoteRequest:UpdateApi_HTTPRequestResponseData : UTF8
+JSON Object: Getstatusreport
+;SQLObject:"WebpostingResults:1"
+Client Only:Yes
+
+
+
+[Object:Getstatusreport]
+	
+Storage:status:String
+ Storage:remainingCount:String
+
+ Collection:STATUSREPORTS:STATUSREPORTS
+ 
+[Object:STATUSREPORTS]
+	
+Storage:APIRESULT_STATUS:String
+Storage:APIRESULT_Msg:String
+
+
+;
+;[Object:status]
+;	Storage:remainingCount:String
+;	
+
+[Report:UpdateApi_HTTPRequestResponseData]
+
+Forms:UpdateApi_HTTPRequestResponseData
+
+[Form:UpdateApi_HTTPRequestResponseData]
+
+Top Parts:UpdateApi_HTTPRequestResponseData
+JSONTag:""
+
+[Part:UpdateApi_HTTPRequestResponseData]
+
+Top Lines:UpdateApi_HTTPRequestData_distributor_code
+Scrolled:Vertical
+
+[Line:UpdateApi_HTTPRequestData_distributor_code]
+
+Left Fields:UpdateApi_ClientType,UpdateApi__APIClientName,UpdateApi_InvoiceType,+
+			UpdateApi_InvoiceValue;,UpdateApi_APISessionID
+Explode:UpdateApi_Status
+;Left Fields:STATUSRETURNSESSIONID
+
+[Field:UpdateApi_ClientType]
+	
+Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+
+[Field:UpdateApi__APIClientName]
+
+Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+
+[Field:UpdateApi_InvoiceType]
+
+Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+
+[Field:UpdateApi_InvoiceValue]
+
+Set As 				:  "SALES"
+				
+	JSONTag				: 	"requesttype"
+
+;[Field:UpdateApi_APISessionID]
+;
+;Set:$$String:##APISessionIDVar
+;XMLTag:"APISessionID"
+;
+;[Field:STATUSRETURNSESSIONID]
+;Set:$$String:##APISessionIDVar
+;XMLTag:"STATUSRETURNSESSIONID"
+
+[Part:UpdateApi_Status]
+
+Top Lines:APIRESULT_STATUSLine
+Repeat:APIRESULT_STATUSLine:ReadVoucherUpdateFile1
+Scrolled:Vertical
+
+[Collection:ReadVoucherUpdateFileMain]
+	
+Data Source:Variable : CommonVariableUpdate
+
+[Collection:ReadVoucherUpdateFile1]
+
+ Source Collection	: ReadVoucherUpdateFileMain
+
+;By:invoicenumber:##Download_TRANS_invoicenumber;$invoicenumber
+;Method:APIRESULT_STATUS2:$APIRESULT_STATUS2
+;Method:VRDATE2:$VRDATE2
+;Method:INVOICETYPES2:$INVOICETYPES2
+;Aggr Method:INVOICETYPES3:Sum:if $APIRESULT_STATUS2="Success" then 1 else 0
+;Aggr Method:INVOICETYPES5:Sum:if $APIRESULT_STATUS2!="Success" then 1 else 0
+By		:	VRNO				:$VRNo
+Compute	: 	APIRESULT_Msg		:$APIRESULT_Msg
+Compute	:	INVOICETYPES		:$INVOICETYPES
+Compute	:	VRDATE				:$VRDATE
+Compute	:	APIRESULT_STATUS	:$APIRESULT_STATUS	
+
+
+Sort:@@InvoiceNumberIncr : $VRNO2,$INVOICETYPES2
+
+
+[Line:APIRESULT_STATUSLine]
+
+Left Fields:APIRESULT_STATUS,APIRESULT_Msg,S_INVOICETYPES2New,VRDATE,VRNOField
+JSONTag:"STATUSREPORTS"
+	;Field:MEDIUM PROMPT
+	;;Add:Option:APIRESULT_STATUSLine_Success:$APIRESULT_Msg="Success"
+	;Add:Option:APIRESULT_STATUSLine_error:$APIRESULT_Msg="Error"
+	
+[!Line:APIRESULT_STATUSLine_Success]
+
+Left Fields:APIRESULT_STATUS,APIRESULT_Msg,S_INVOICETYPES2New,VRDATE,VRNOField
+JSONTag:"STATUSREPORTS"
+
+;VRNo
+;INVOICETYPES
+;VRDATE
+;APIRESULT_STATUS	
+
+[Field:APIRESULT_STATUS]
+
+Set As:if $APIRESULT_Msg contains " Invoice Number Already Exist" then "Success" else if $APIRESULT_Msg CONTAINS "Error" then "" else  $APIRESULT_STATUS;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_STATUS"
+
+[Field:APIRESULT_Msg]
+
+Set As:if $APIRESULT_Msg contains " Invoice Number Already Exist" then "Success" else if $APIRESULT_Msg CONTAINS "Error" then "" else $APIRESULT_Msg ;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2New]
+
+Set As:if $APIRESULT_Msg contains " Invoice Number Already Exist" then "Success" else if $APIRESULT_Msg CONTAINS "Error" then "" else $INVOICETYPES;"Sales"
+JSONTag:"INVOICETYPES"
+
+[Field:VRDATE]
+
+Set as:$VRDATE;##Download_TRANS_invoicedate
+JSONTag:"VRDATE"
+
+[Field:VRNOField]
+
+Set as:$VRNo;##Download_TRANS_invoicenumber
+JSONTag:"VRNO"
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;  error ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+[!Line:APIRESULT_STATUSLine_error]
+
+Left Fields:APIRESULT_STATUS_error,APIRESULT_Msg_error,S_INVOICETYPES2New_error,VRDATE,VRNOField_error
+JSONTag:"STATUSREPORTS"
+
+;VRNo
+;INVOICETYPES
+;VRDATE
+;APIRESULT_STATUS	
+
+[Field:APIRESULT_STATUS_error]
+
+Set As:"Error";$APIRESULT_STATUS;if $APIRESULT_Msg contains " Invoice Number Already Exist" then "Success" else $APIRESULT_STATUS;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_STATUS"
+
+[Field:APIRESULT_Msg_error]
+
+Set As:"";if $APIRESULT_Msg contains " Invoice Number Already Exist" then "Success" else $APIRESULT_Msg ;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2New_error]
+
+Set As:"";$INVOICETYPES;"Sales"
+JSONTag:"INVOICETYPES"
+
+[Field:VRDATE_error]
+
+Set as:$VRDATE;##Download_TRANS_invoicedate
+JSONTag:"VRDATE"
+
+[Field:VRNOField_error]
+
+Set as:$VRNo;##Download_TRANS_invoicenumber
+JSONTag:"VRNO"
+
+
+
+
+
+

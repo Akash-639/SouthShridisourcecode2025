@@ -1,0 +1,67 @@
+
+
+[Function: VIMDownloadMasterFunction]
+
+	
+	
+;	01:Query Box: "Do you want Upload ?": Yes: No
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Ledger Group Import
+
+	100	: Call		: LEDGERGROUPFunction
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Ledger Import
+	
+	200	: Call		: LEDGERFunction
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock Godown Import
+
+	300	: Call		: PGroupFunction
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock Group Import
+;	
+	400	: Call		: PRODUCTGROUPFunction
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock UOM Import
+;
+	500	: Call		: PRODUCTUOMFunction
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock Item Import
+;
+	600	: Call	: STOCKItemFunction
+;	
+	
+
+[system:Formulae]
+	
+	VIMMSTDownloadURL		: $VIMMSTDownloadURL:Company:##SVCurrentCompany
+	VIMMSTLedGRPDownloadURL	: $$LocaleString:"http://localhost/Sandeep_Project/public/api/getLedgerGroup";"F:\Jeyanth TDL Code\Sandeep-Tax Doctor 31-08-2021\Sample Source for Cash Invoice and JSON\Master JSON\Master JSON\02 Download Request\LedgerGroupRequest.json"
+	VIMMSTLedDownloadURL	: $$LocaleString:"http://localhost/Sandeep_Project/public/api/getLedger";"F:\Jeyanth TDL Code\Sandeep-Tax Doctor 31-08-2021\Sample Source for Cash Invoice and JSON\Master JSON\Master JSON\02 Download Request\LedgerRequest.json"
+	VIMMSTGodownDownloadURL	: $$LocaleString:"http://localhost/Sandeep_Project/public/api/getmaster";"F:\Jeyanth TDL Code\Sandeep-Tax Doctor 31-08-2021\Sample Source for Cash Invoice and JSON\Master JSON\Master JSON\02 Download Request\GodownRequest.json"
+	VIMMSTStkGrpDownloadURL	: $$LocaleString:"http://localhost/Sandeep_Project/public/api/getSTKGroup";"F:\Jeyanth TDL Code\Sandeep-Tax Doctor 31-08-2021\Sample Source for Cash Invoice and JSON\Master JSON\Master JSON\02 Download Request\ProductGroupRequest.json"
+	VIMMSTuomDownloadURL	: $$LocaleString:"http://localhost/Sandeep_Project/public/api/getSTKUOM";$$LocaleString:"F:\Jeyanth TDL Code\Sandeep-Tax Doctor 31-08-2021\Sample Source for Cash Invoice and JSON\Master JSON\Master JSON\02 Download Request\UOMRequest.json"
+	VIMMSTStkDownloadURL	: $$LocaleString:"D:\Swetha mazeworks\SREE SAI KARPAGAVIRUKSHA TRUST 12-02-2022\SREE SAI KARPAGAVIRUKSHA TRUST 12-02-2022\Tally Prime 10-02-2022\JSON\Product.json";http://localhost/Sandeep_Project/public/api/getStock";$$LocaleString:"F:\Jeyanth TDL Code\Sandeep-Tax Doctor 31-08-2021\Sample Source for Cash Invoice and JSON\Master JSON\Master JSON\02 Download Request\ProductRequest.json"
+	
+;	VIMMVCHDownloadURL		: $$LocaleString:"F:\Jeyanth TDL Code\Sandeep-Tax Doctor 31-08-2021\Sample Source for Cash Invoice and JSON\Transaction JSON\Transaction\01 Upload Request\InvoiceModeRequest.json"
+	VIMMVCHDownloadURL		: $VIMTRANSDownloadURL:Company:##SVCurrentCompany;$$LocaleString:"http://localhost/Sandeep_Project/public/api/getvouchers";"http://localhost/Sandeep_Project/public/api/getvouchers";$$LocaleString:"http://3.22.70.254:8080/texcel/public/api/getvouchers"
+	VIMTRANSDownloadURLPur	: $VIMTRANSDownloadURLPur:Company:##SVCurrentCompany
+	
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+
+	VIMTRANSDownloadURLCRNoteStatus	: $VIMTRANSDownloadURLCRNoteStatus:Company:##SVCurrentCompany
+	
+
+
+	VIMTRANSDownloadURLCRNote		: $VIMTRANSDownloadURLCRNote:Company:##SVCurrentCompany
+	;VIMTRANSDownloadURLCRNoteStatus	: $VIMTRANSDownloadURLCRNoteStatus:Company:##SVCurrentCompany
+
+    VIMTRANSDownloadURLDRNote      	: $VIMTRANSDownloadURLDRNote:Company:##SVCurrentCompany
+    VIMTRANSDownloadURLDRNoteStatus : $VIMTRANSDownloadURLDRNoteStatus:Company:##SVCurrentCompany
+
+
+
+
+
+
+

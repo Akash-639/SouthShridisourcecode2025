@@ -1,0 +1,342 @@
+[Object:Message]
+[Object:Receiptlist]
+
+[Collection: Download_TRANS_URL_Receipt]
+	;Data Source  		: File JSON :"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\kathir cmp\trial1.json";"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\kathir cmp\receipt trial.json"
+	Data Source  		: File JSON :"D:\Swetha mazeworks\SREE SAI KARPAGAVIRUKSHA TRUST 12-02-2022\SREE SAI KARPAGAVIRUKSHA TRUST 12-02-2022\Tally Prime 10-02-2022\JSON\DownloadReceipt.json";;"D:\Maze work\south sai\swetha\Tally Prime 10-02-2022\Tally Prime 10-02-2022\JSON\DownloadReceipt.json";"D:\Swetha mazeworks\SREE SAI KARPAGAVIRUKSHA TRUST 12-02-2022\SREE SAI KARPAGAVIRUKSHA TRUST 12-02-2022\Tally Prime 10-02-2022\JSON\DownloadReceipt.json";"C:\Users\MAZEWORKS-NANDHINI\Downloads\Shree polymer 1\Shree polymer\JSON\DownloadReceipt.json";"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\DownloadReceipt.json" ;@@VIMMVCHDownloadURL;"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\Download Receipt new.json";
+	;Data Source  		: HTTP JSON : @@VIMTRANSDownloadURLReceipt
+	;Data Source  		: HTTP JSON : @@VIMTRANSDownloadURLPur
+		
+
+
+	;Data Source  		: File JSON :"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\kathir cmp\trial1.json";"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\kathir cmp\receipt trial.json"
+	;Data Source  		: File JSON :"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\DownloadReceipt.json" ;@@VIMMVCHDownloadURL;"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\Download Receipt new.json";
+;	Data Source  		: HTTP JSON : @@VIMTRANSDownloadURLReceipt
+	;Data Source  		: HTTP JSON : @@VIMTRANSDownloadURLPur
+		
+	RemoteRequest		: HTTP_POST_Download_TRANSReceipt : UTF8
+		
+	JSON Object			: Download_TRANS_Response_Receipt
+		
+	Client Only			: Yes
+
+[Object: Download_TRANS_Response_Receipt]
+	
+
+
+Collection			: message		: message
+	
+[#Object: message]
+
+	Storage				: tallycode		: String
+	Storage				: tallyname		: String
+	Storage				: tallyserialno	: String
+	Storage				: Receiptguid	: String
+	Storage				: ipaddress		: String
+	Storage				: systemname		: String
+	Storage				: createduser	: String
+	Storage				: requesttype	: String
+	
+	Collection			: Receiptlist	: Receiptlist
+		
+[#Object: Receiptlist]
+
+	Storage				: invoicenumber					        : String
+	Storage				: invoicedate					        : String
+	Storage				: narration						        : String
+	Storage				: customername					        : String
+	Storage				: vchtype						        : String
+	Storage				: invoicemode					        : String
+	Storage				: reference						        : String
+	Storage				: Receiptledger					        : String
+	Storage				: gsttype						        : String
+	Storage				: vchclass						        : String
+	Storage				: deliverynoteno					        : String
+	Storage				: deliverynotedate				        : String
+	Storage				: dispatchdocno					        : String
+	Storage				: dipatchthrough					        : String
+	Storage				: destination					        : String
+	Storage				: lrrnumber						        : String
+	Storage				: lrrdate						        : String
+	Storage				: vehiclenumber					        : String
+	Storage				: ordernumber					        : String
+	Storage				: orderdate						        : String
+	Storage				: modeofpayment					        : String
+	Storage				: otherreference					        : String
+	Storage				: termsofdelivery				        : String
+	Storage				: buyername						        : String
+	Storage				: buyeraddress1                          : String
+	Storage				: buyeraddress2                          : String
+	Storage				: buyeraddress3                          : String
+	Storage				: buyeraddress4                          : String
+	Storage				: buyeraddress5                          : String
+	Storage				: country						        : String
+	Storage				: buyerstate									: String
+	Storage				: placeofsupply								: String
+	Storage				: buyergstinnumber							: String
+	Storage				: deliveryname								: String
+    Storage				: deliveryaddress1              : String 
+    Storage				: deliveryaddress2              : String 
+    Storage				: deliveryaddress3              : String 
+    Storage				: deliveryaddress4              : String 
+    Storage				: deliveryaddress5              : String 
+    Storage				: consigneestate				: String	
+    Storage				: consigneegstinnumber			: String
+    Storage				: subvalue						: String
+    Storage				: roundoffledger                : String 
+    Storage				: roundoffamount                : String 
+    Storage				: invoicevalue					: String
+    Storage				: irn						    : String
+    Storage				: ackno							: String
+    Storage				: ackdate						: String
+    Storage				: SignedInvoice					: String
+    Storage				: SignedQRCode					: String
+    Storage				: ewaybillno					: String	
+    Storage				: ewaybillnodate				: String	
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	Collection			: vchproductlist: vchproductlist
+	Collection			: vchledgerlist	: vchledgerlist
+		
+[#Object: vchproductlist]
+
+	Storage				: invoicenumber 		: String
+	Storage				: product				: String
+	Storage				: productdescription	: String
+	Storage				: parent				: String
+	Storage				: partno				: String
+	Storage				: productgodown			: String
+	Storage				: unit					: String
+	Storage				: productqty			: String
+	Storage				: productrate			: String
+	Storage				: producthsn			: String
+	Storage				: productigstpercentage	: String
+	Storage				: productcgstpercentage	: String
+	Storage				: productsgstpercentage	: String
+	Storage				: taxamount				: String
+	Storage				: taxableamount			: String
+	Storage				: productvalue			: String
+	
+
+
+
+	
+[#Object: vchledgerlist]
+
+	Storage				: invoicenumber			: String
+	Storage				: additionalledger		: String
+	Storage				: parent				: String
+	Storage				: rateofpercentage		: String
+	Storage				: additionalledgervalue	: String
+	;Storage				: creditdebit			: String
+
+[Report: HTTP_POST_Download_TRANSReceipt]
+  
+	Form  				:  HTTP_POST_Download_TRANSReceipt
+	
+	Plain JSON 			: No
+	
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Download_TRANSReceipt]
+	
+    Parts 				:  HTTP_POST_Download_TRANSReceipt
+
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Download_TRANSReceipt]
+
+    Lines				:  HTTP_POST_Download_TRANSReceipt
+				
+	Scroll				:  Vertical
+	
+[Line: HTTP_POST_Download_TRANSReceipt]
+
+	Fields 				:  JSONCMPTallyCode_Download_TRANSReceipt,JSONCMPTallyName_Download_TRANSReceipt,+
+						   JSONCMPTallySerial_Download_TRANSReceipt,JSONCMPTallyrequesttype_Download_TRANSReceipt
+	
+[Field: JSONCMPTallyCode_Download_TRANSReceipt]
+		
+	Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+	
+[Field: JSONCMPTallyName_Download_TRANSReceipt]
+		
+	Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+	
+[Field: JSONCMPTallySerial_Download_TRANSReceipt]
+		
+	Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+	
+[Field:  JSONCMPTallyrequesttype_Download_TRANSReceipt]
+		
+	Set As 				:  "Receipt"
+				
+	JSONTag				: 	"requesttype"
+
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Sales Import
+
+/*	
+
+[Function: SalesImportFunction]
+	
+	Parameter	: Download_TRANS_invoicenumber	: String
+	Parameter	: Download_TRANS_invoicedate	: String
+	Parameter	: Download_TRANS_salesledger	: String
+
+	10:Msg Box:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+	
+	
+	
+	20	: NEW OBJECT	: Voucher
+	
+;	25	: Walk Collection: saleslist
+	
+	30  : SET           : SVViewName 		: $$SysName:InvVchView
+	
+	110	: 	Set Value	: VOUCHERNUMBER				: "5";##Download_TRANS_invoicenumber
+	120	: 	Set Value	: DATE						: ##Download_TRANS_invoicedate
+	130	:	Set Value	: PARTYLEDGERNAME			: ##Download_TRANS_customername
+	140	: 	Set Value	: PERSISTEDVIEW				: "Invoice Voucher View";##Download_TRANS_invoicemode
+	150	: 	Set Value	: REFERENCE					: ##Download_TRANS_reference
+	160	: 	Set Value	: IsInvoice					: Yes
+	170	: 	Set Value	: VOUCHERTYPENAME			: ##Download_TRANS_salesledger
+	
+	180 :	Insert Collection Object:INVOICEDELNOTES
+	190	: 	Set Value	: BASICSHIPDELIVERYNOTE		: ##Download_TRANS_deliverynoteno
+	200	: 	Set Value	: BASICSHIPPINGDATE			: ##Download_TRANS_deliverynotedate
+	210	:	Set Target:..
+
+	220	: 	Set Value	: BASICSHIPDOCUMENTNO		: ##Download_TRANS_dispatchdocno
+	230	: 	Set Value	: BASICSHIPPEDBY			: ##Download_TRANS_dipatchthrough
+	240	: 	Set Value	: BASICFINALDESTINATION		: ##Download_TRANS_destination
+	250	: 	Set Value	: BILLOFLADINGNO			: ##Download_TRANS_lrrnumber
+	260	: 	Set Value	: BILLOFLADINGDATE			: ##Download_TRANS_lrrdate
+	270	: 	Set Value	: BASICSHIPVESSELNO			: ##Download_TRANS_vehiclenumber
+	
+	280	: 	Insert Collection Object:INVOICEORDERLIST
+	290	:	Set Value	: BASICPURCHASEORDERNO		: ##Download_TRANS_ordernumber
+	300	:	Set Value	: BASICORDERDATE			: ##Download_TRANS_orderdate
+	310	:	Set Target:..
+	
+	320	: 	Set Value	: BASICDUEDATEOFPYMT		: ##Download_TRANS_modeofpayment
+	330	: 	Set Value	: BASICORDERREF				: ##Download_TRANS_otherreference
+	
+	340	:	Insert Collection Object:BASICORDERTERMS
+	350	:	Set Value	: BASICORDERTERMS			: ##Download_TRANS_termsofdelivery
+	360	:	Set Target:..
+	
+	370	: 	Set Value	: BASICBUYERNAME			: ##Download_TRANS_buyername
+	
+	380	:	Insert Collection Object:BASICBUYERADDRESS
+	390	:	Set Value	: BASICBUYERADDRESS			: ##Download_TRANS_buyeraddress
+	400	:	Set Target:..
+	
+	410	: 	Set Value	: COUNTRYOFRESIDENCE		: ##Download_TRANS_country
+	420	: 	Set Value	: STATENAME					: ##Download_TRANS_Byr_state
+	430	: 	Set Value	: PLACEOFSUPPLY				: ##Download_TRANS_placeofsupply
+	440	: 	Set Value	: PARTYGSTIN				: ##Download_TRANS_Byr_gstinnumber
+
+	500	: INSERT COLLECTION OBJECT			: LEDGER ENTRIES
+	510	: SET VALUE		: LedgerName		: ##Download_TRANS_customername
+	520	: SET VALUE		: IsDeemedPositive	: Yes
+	530	: SET VALUE		: Amount			: "-"+##Download_TRANS_invoicevalue
+	540	: SET TARGET	: ..
+
+	545		: Walk Collection: vchproductlist
+
+	550	: INSERT COLLECTION OBJECT			: INVENTORY ENTRIES
+	560	: SET VALUE		: StockItemName		: ##Download_TRANS_product
+	570	: SET VALUE		: IsDeemedPositive	: No
+	571	: SET VALUE		: ActualQty			: ($$TgtObject:($$AsQty:##Download_TRANS_productqty)) * -1
+	572	: SET VALUE		: BilledQty			: ($$TgtObject:($$AsQty:##Download_TRANS_productqty)) * -1
+	573	: SET VALUE		: Rate				: ($$TgtObject:($$AsRate:##Download_TRANS_productrate))
+	580	: SET VALUE		: Amount			: ##Download_TRANS_productvalue
+
+	590	: INSERT COLLECTION OBJECT			: BATCH ALLOCATIONS
+
+;; Field & Method of Type Due Date cannot accept values directly
+;; and there was no Type casting function available like $$Date,
+;; $$String, etc. This function has been introduced to convert
+;; any Type to Date Range Type which can be imported to Field
+;; of Type Due Date
+
+;; DateRange Function accepts 3 parameters
+;; i)  Number of Days/Months/Weeks/Years or Date
+;; ii) From Date
+;; iii)Logical value denoting inclusion of current date
+
+;; TgtObject Function evaluates the parameter in context of Target Object
+
+;	600	: SET VALUE		: OrderDueDate		: $$DateRange:"10 Days":($$TgtObject:$Date):True
+	610	: SET VALUE		: GodownName		: ##Download_TRANS_productgodown
+;	620	: SET VALUE		: BatchName			: "Test"
+;	630	: SET VALUE		: OrderNo			: "Test"
+	640	: SET VALUE		: ActualQty			: ($$TgtObject:($$AsQty:##Download_TRANS_productqty)) * -1
+	650	: SET VALUE		: BilledQty			: ($$TgtObject:($$AsQty:##Download_TRANS_productqty)) * -1
+	660	: SET VALUE		: Rate				: ($$TgtObject:($$AsRate:##Download_TRANS_productrate))
+	670	: SET VALUE		: Amount			: ($$TgtObject:($$AsAmount:##Download_TRANS_productvalue))
+	680	: SET TARGET	: ..
+
+	690	: INSERT COLLECTION OBJECT			: ACCOUNTING ALLOCATIONS
+	700	: SET VALUE		: LedgerName		: "Sales1"
+	710	: SET VALUE		: Amount			: ##Download_TRANS_productvalue
+	720	: SET TARGET	: ...
+	
+	723	: End Walk
+
+	725	: Walk Collection	: vchledgerlist
+
+	730	: INSERT COLLECTION OBJECT				: LEDGERENTRIES
+	740	: SET VALUE		: LedgerName			: ##Download_TRANS_additionalledger
+	750	: SET VALUE		: ISDEEMEDPOSITIVE		: No
+	760	: SET VALUE		: LEDGERFROMITEM		: No
+	770	: SET VALUE		: REMOVEZEROENTRIES		: No
+	780	: SET VALUE		: ISPARTYLEDGER			: No
+	790	: SET VALUE		: ISLASTDEEMEDPOSITIVE	: No
+	800	: SET VALUE		: ISCAPVATTAXALTERED	: No
+	810	: SET VALUE		: ISCAPVATNOTCLAIMED	: No
+	820	: SET VALUE		: Amount				: ##Download_TRANS_additionalledgervalue
+	830	: SET TARGET	: ..
+	
+	835	: End Walk
+
+	840 : SET VALUE    	: PersistedView 	: ##SVViewName
+	
+;	845	: End Walk
+	
+	850	: CREATE TARGET
+	
+*/	
+
+	
+[System: Formulae]
+	
+	DownloadSTKRate	: $$TgtObject:##Download_TRANS_productrate / $$TgtObject:##Download_TRANS_unit;$$LocaleString:##Download_TRANS_productrate+$$LocaleString:"/"+$$LocaleString:##Download_TRANS_unit
+	
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,639 @@
+
+
+
+[Report: HTTP_POST_Upload_Master_STOCKITEM]
+  
+	Form  				: HTTP_POST_Upload_Master_STOCKITEM
+	Plain JSON 			: No
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Upload_Master_STOCKITEM]
+	
+    Parts 				: HTTP_POST_Upload_Master_STOCKITEM
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Upload_Master_STOCKITEM]
+
+    Lines				: HTTP_POST_Upload_Master_STOCKITEM
+	
+	Scroll				: Vertical
+	
+
+[Line: HTTP_POST_Upload_Master_STOCKITEM]
+
+	Fields 				: JSONUploadCMPTallyCode_STOCKITEM,JSONUploadCMPTallyName_STOCKITEM,JSONUploadCMPTallySerial_STOCKITEM,+
+						  JSONUploadCMPTallyrequesttype_STOCKITEM
+	Explode				: JSONUpload_STOCKITEM	: yes
+
+[Field: JSONUploadCMPTallyCode_STOCKITEM]
+		
+	Set As 				: $VIMCompanyCode:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallycode"
+	
+[Field: JSONUploadCMPTallyName_STOCKITEM]
+		
+	Set As 				: $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: "tallyname"
+	
+[Field: JSONUploadCMPTallySerial_STOCKITEM]
+		
+	Set As 				: $$LicenseInfo:SerialNumber
+				
+	JSONTag				: "tallyserialno"
+	
+[Field: JSONUploadCMPTallyrequesttype_STOCKITEM]
+		
+	Set As 				: "PRODUCT"
+				
+	JSONTag				: "requesttype"
+	
+[Part: JSONUpload_STOCKITEM]
+	
+	Lines				: JSONUpload_STOCKITEM
+
+	;Repeat				: JSONUpload_STOCKITEM	: ListofStockItems
+
+	Scroll				: Vertical
+	
+[Line: JSONUpload_STOCKITEM]
+	
+	Field				: JSONUploadSTOCKITEMproductname,JSONUploadSTOCKITEMproductcode,JSONUploadSTOCKITEMproductgroup,+
+						  JSONUploadSTOCKITEMproductpartno,JSONUploadSTOCKITEMproductdescription,JSONUploadSTOCKITEMproductuom,+
+						  JSONUploadSTOCKITEMproductgst,JSONUploadSTOCKITEMproducthsn,JSONUploadSTOCKITEMproducthsnDesctiption,JSONUploadSTOCKITEMproducttaxable,+
+						  JSONUploadSTOCKITEMproductigst,JSONUploadSTOCKITEMproductcgst,JSONUploadSTOCKITEMproductsgst,+
+						  JSONUploadSTOCKITEMproductcess,JSONUploadSTOCKITEMproductClosingqty,JSONUploadSTOCKITEMproductClosingrate,JSONUploadSTOCKITEMproductclosingbalance,JSONUploadSTOCKITEMproductgroupguid,+
+						  JSONUploadSTOCKITEMipaddress,JSONUploadSTOCKITEMsystemname,JSONUploadSTOCKITEMcreateduser
+
+	Explode				: JSONUploadproductsellingdetails	: Yes
+	Explode				: JSONUploadproductcostdetails		: Yes
+	
+	JSONTag				: "productlist"
+	
+
+[Field: JSONUploadSTOCKITEMproductname]
+		
+	Set As 				: if NOT $$IsEmpty:#MSTname	Then #MSTname Else "Null"
+				
+	JSONTag				: "productname"
+	
+	
+[Field: JSONUploadSTOCKITEMproductcode]
+		
+	Set As 				: if NOT $$IsEmpty:#MSTalias	Then #MSTalias Else "Null" 
+	
+	Name				: $..Name[2].Name
+	
+	JSONTag				: "productcode"
+	
+[Field: JSONUploadSTOCKITEMproductgroup]
+		
+	Set As 				: if NOT $$IsEmpty:#STKIParent	Then #STKIParent Else " Primary" 
+				
+	JSONTag				: "productgroup"
+	
+[Field: JSONUploadSTOCKITEMproductpartno]
+		
+	Set As 				: if NOT $$IsEmpty:#STKIPARTNO	Then #STKIPARTNO Else "Null"
+				
+	JSONTag				: "productpartno"
+	
+[Field: JSONUploadSTOCKITEMproductdescription]
+		
+	;Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].HSN	Then $GSTDetails[Last].HSN Else "Null" 
+	
+	Set As 				: if NOT $$IsEmpty:#STKIDESC	Then #STKIDESC	 Else "Null" 			
+
+	JSONTag				: "productdescription"
+	
+[Field: JSONUploadSTOCKITEMproductuom]
+		
+	;Set As 				: if NOT $$IsEmpty:$BASEUNITS Then $BASEUNITS else "Null"
+	
+	Set As 				: if NOT $$IsEmpty:$BASEUNITS:stockitem:#MSTNAME Then $BASEUNITS:stockitem:#MSTNAME else "Null"
+	
+	JSONTag				: "productuom"
+	
+[Field: JSONUploadSTOCKITEMproductgst]
+		
+	Set As 				: if NOT $$IsEmpty:#STKIGSTApplicable	Then #STKIGSTApplicable Else "Null"
+				
+	JSONTag				: "productgst"
+	
+[Field: JSONUploadSTOCKITEMproducthsn]
+		
+	;Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].HSNCODE	Then $GSTDetails[Last].HSNCODE Else "Null"
+	Set As 				: if NOT $$IsEmpty:$GSTMstHSNCode:StockItem:#MSTname	Then  $GSTMstHSNCode:StockItem:#MSTname Else "Null"
+;	
+	JSONTag				: "producthsn"
+	
+[Field: JSONUploadSTOCKITEMproducthsnDesctiption]
+		
+	;Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].HSNCODE	Then $GSTDetails[Last].HSNCODE Else "Null"
+	Set As 				: if NOT $$IsEmpty:$GSTMstHSNDesc:StockItem:#MSTname	Then  $GSTMstHSNDesc:StockItem:#MSTname Else "Null"
+;	
+	JSONTag				: "producthsndescription"
+
+;				
+	
+[Field: JSONUploadSTOCKITEMproducttaxable]
+		
+	Set As 				: if NOT $$IsEmpty:$GSTMstTaxability:StockItem:#mstname	Then $GSTMstTaxability:StockItem:#mstname Else "Null"
+				
+	JSONTag				: "producttaxable"
+	
+[Field: JSONUploadSTOCKITEMproductigst]
+		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsIGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsIGST].GSTRate Else "Null" 
+	
+	Set as:If not $$ISempty:$GSTMstIGSTRate:stockitem:#mstname then $GSTMstIGSTRate:stockitem:#mstname else  "Null"
+	
+	JSONTag				: "productigst"
+	
+[Field: JSONUploadSTOCKITEMproductcgst]
+		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsCGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsCGST].GSTRate Else "Null"
+		
+	Set as:If not $$ISempty:$GSTMstCGSTRate:stockitem:#mstname then $GSTMstCGSTRate:stockitem:#mstname else  "Null"
+
+	JSONTag				: "productcgst"
+	
+[Field: JSONUploadSTOCKITEMproductsgst]
+		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsSGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsSGST].GSTRate Else "Null"
+;
+	Set as:If not $$ISempty:$GSTMstSGSTRate:stockitem:#mstname then $GSTMstSGSTRate:stockitem:#mstname else  "Null"
+				
+	JSONTag				: "productsgst"
+	
+[Field: JSONUploadSTOCKITEMproductcess]
+		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsAddlCess].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsAddlCess].GSTRate Else "Null" 
+;	
+	Set as:If not $$ISempty:$GSTMstCessRate:stockitem:#mstname then $GSTMstCessRate:stockitem:#mstname else  "Null"
+			
+	JSONTag				: "productcess"
+	
+
+
+	
+[Field: JSONUploadSTOCKITEMproductClosingqty]
+		
+Set As 				: if NOT $$IsEmpty:$StkClBalance:stockitem:#mstname	Then $StkClBalance:stockitem:#mstname Else "Null"
+	;Set As 				:  if NOT $$IsEmpty:$$BaseValue:$TBalClosing/$StkClBalance:#mstname	Then $$BaseValue:$TBalClosing/$StkClBalance:#mstname Else "Null"
+				
+	JSONTag				: "productClosingQty"
+
+
+	
+[Field: JSONUploadSTOCKITEMproductClosingrate]
+		
+	;Set As 				: if NOT $$IsEmpty:$GUID	Then $GUID Else "Null"
+	Set As 				: if NOT $$IsEmpty:$ClosingRate:stockitem:#mstname	Then $ClosingRate:stockitem:#mstname Else "Null"
+				
+	JSONTag				: "productClosingRate"
+ ;$$BaseValue:$TBalClosing/$StkClBalance
+
+	
+[Field: JSONUploadSTOCKITEMproductclosingbalance]
+		
+	;Set As 				: if NOT $$IsEmpty:$GUID	Then $GUID Else "Null"
+	Set As 				: if NOT $$IsEmpty:$TBalClosing:stockitem:#mstname	Then $TBalClosing:stockitem:#mstname Else "Null"
+				
+	JSONTag				: "productClosingBalance"
+
+	
+[Field: JSONUploadSTOCKITEMproductgroupguid]
+		
+	;Set As 				: if NOT $$IsEmpty:$GUID	Then $GUID Else "Null"
+	Set As 				: if NOT $$IsEmpty:$GUID:stockitem:#mstname	Then $GUID:stockitem:#mstname Else "Null"
+				
+	JSONTag				: "productgroupguid"
+	
+[Field: JSONUploadSTOCKITEMipaddress]
+		
+	Set As 				: $$SysInfo:IPAddress
+				
+	JSONTag				: "ipaddress"
+	
+[Field: JSONUploadSTOCKITEMsystemname]
+		
+	Set As 				: $$SysInfo:SystemName
+				
+	JSONTag				: "systemname"
+	
+[Field: JSONUploadSTOCKITEMcreateduser]
+		
+	Set As 				: $$SysInfo:WindowsUser
+				
+	JSONTag				: "createduser"
+	
+
+
+[Part: JSONUploadproductsellingdetails]
+	
+	Lines				: JSONUploadproductsellingdetails
+
+;	Repeat				: JSONUploadproductsellingdetails	: TESTStandardCostList
+
+	Scroll				: Vertical
+	
+
+	
+[Line: JSONUploadproductsellingdetails]
+	
+	Field				: JSONUploadproductsellingdate,JSONUploadproductsellingrate
+	
+	JSONTag				: "productcostdetails";"productsellingdetails"
+	
+
+[Field: JSONUploadproductsellingdate]
+		
+	;Set As 				: if NOT $$IsEmpty:$DATE	Then $$DDMMYYYYDateFormat:$Date:"-" Else "Null"
+	Set As 				:$$Getstddate:#MSTname;'$$LocaleString:$StandardPriceList[1].Date:stockitem:#mstname;@yyy:stockitem:#mstname;$StandardPriceList[1].Date;@@StandDate;$$FilterValue:$Rate:StdPurCost:Last:StandDate;if NOT $$IsEmpty:$StdPurCost:STANDARDPRICELIST:#MSTname	Then $StdPurCost:STANDARDPRICELIST:#MSTname Else "Null"
+	yyy:$StandardPriceList[1].Date
+	;StdPurCost      	: $$FilterValue:$Rate:StdPurCost:Last:StandDate
+;StandDate			: $Date <= $$ReqObject:$Date
+	JSONTag				: "costdate";"sellingdate"
+	
+
+
+
+	
+	
+[Field: JSONUploadproductsellingrate]
+		Use:Number field
+	
+	Set As 				:$$StockStandardCostListrate:#MSTname;$Rate:StdPurCost:$stockitemname;if NOT $$IsEmpty:$rate:STANDARDPRICELIST:$stockitemname	Then $rate:STANDARDPRICELIST:$stockitemname Else "Null"
+	Format:"No Symbol ,decimal:2"
+	JSONTag				: "costrate";"sellingrate"
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[Collection:TESTStandardCostList]
+	Type:stockitem
+	;Walk :STANDARDPRICELIST
+	;Child Of:"Baba Cap Rs.100/-";#mstname
+	Fetch:*.*
+	Fetch:name, date,rate
+	;Filter:standardcostSys
+	
+[System:Formula]
+	
+	standardcostSys:#mstname
+	
+[Function:Getstddate]
+	Parameter:getitem:String
+	Variable:stddate:String
+	
+100: Walk Collection: TESTStandardCostList
+
+150: If: $name=##getitem
+
+200:Walk Collection:StandardCostList
+
+250: Set: stddate:$date
+;300: Msg Box:hi:$date
+
+
+
+400: End Walk
+
+450: End If
+500: End Walk
+
+
+600: Return:##stddate
+
+
+[Function:StockStandardCostListrate]
+	Parameter:Getitemname:String
+	Variable:STDStockitemrate:String
+	
+100:Walk Collection:TESTStandardCostList
+110:If :$name=##Getitemname
+200:Walk Collection:StandardCostList;STANDARDPRICELIST
+300:Set:STDStockitemrate:$rate
+;400:Msg Box:"hi":$rate
+500:End Walk
+600:End If
+700:End Walk
+800:Return:##STDStockitemrate
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	
+[Function:GEtSTANDARDPRICELIST]
+	
+Parameter:Getpricename:String
+Variable:Getpricedate:String
+
+100:Walk Collection:TESTStandardCostList
+200:If:$name=##Getpricename
+300:Walk Collection:STANDARDPRICELIST
+400:Set:Getpricedate:$date
+;401:Msg Box:"Hi":$date
+500:End Walk
+600:End If
+700:End Walk
+800:Return:##Getpricedate
+	
+[Function:GetPRICELISTRate]
+	Parameter:GetPricelistRateName:String
+	Variable:GetPricelistRate:String
+	
+100:Walk Collection:TESTStandardCostList
+200:If:$name=##GetPricelistRateName
+300:Walk Collection:STANDARDPRICELIST
+400:Set:GetPricelistRate:$rate
+;500:Msg Box:"Hi":$rate
+600:End Walk
+700:End If
+750:End Walk
+800:Return:##GetPricelistRate
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[Part: JSONUploadproductcostdetails]
+	
+	Lines				: JSONUploadproductcostdetails
+
+	;Repeat				: JSONUploadproductcostdetails	: TESTStandardCostList;STANDARDCOSTLIST
+
+	Scroll				: Vertical
+	
+[Line: JSONUploadproductcostdetails]
+	
+	Field				: JSONUploadproductcostdate,JSONUploadproductcostrate
+
+	JSONTag				:"productsellingdetails"; "productcostdetails"
+	
+
+[Field: JSONUploadproductcostdate]
+		
+	Set As 				: $$GEtSTANDARDPRICELIST:#Mstname;if NOT $$IsEmpty:$DATE	Then $$DDMMYYYYDateFormat:$Date:"-" Else "Null"
+	
+	JSONTag				: "sellingdate";"costdate"
+	
+[Field: JSONUploadproductcostrate]
+	
+	Use					: Number Field
+	
+	Set As 				: $$GetPRICELISTRate:#mstname;if NOT $$IsEmpty:$RATE	Then $RATE Else "Null"
+	Format:"No Symbol ,decimal:2"						
+	JSONTag				: "sellingrate";"costrate"
+
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;old
+;
+;[Report: HTTP_POST_Upload_Master_STOCKITEM]
+;  
+;	Form  				: HTTP_POST_Upload_Master_STOCKITEM
+;	Plain JSON 			: No
+;	Export Empty Fields	: Yes
+;		
+;[Form: HTTP_POST_Upload_Master_STOCKITEM]
+;	
+;    Parts 				: HTTP_POST_Upload_Master_STOCKITEM
+;	JSONTag				: ""
+;	
+;[Part: HTTP_POST_Upload_Master_STOCKITEM]
+;
+;    Lines				: HTTP_POST_Upload_Master_STOCKITEM
+;	
+;	Scroll				: Vertical
+;	
+;
+;[Line: HTTP_POST_Upload_Master_STOCKITEM]
+;
+;	Fields 				: JSONUploadCMPTallyCode_STOCKITEM,JSONUploadCMPTallyName_STOCKITEM,JSONUploadCMPTallySerial_STOCKITEM,+
+;						  JSONUploadCMPTallyrequesttype_STOCKITEM
+;	Explode				: JSONUpload_STOCKITEM	: yes
+;
+;[Field: JSONUploadCMPTallyCode_STOCKITEM]
+;		
+;	Set As 				: $VIMCompanyCode:Company:##SVCurrentCompany
+;	
+;	JSONTag				: "tallycode"
+;	
+;[Field: JSONUploadCMPTallyName_STOCKITEM]
+;		
+;	Set As 				: $Name:Company:##SVCurrentCompany
+;				
+;	JSONTag				: "tallyname"
+;	
+;[Field: JSONUploadCMPTallySerial_STOCKITEM]
+;		
+;	Set As 				: $$LicenseInfo:SerialNumber
+;				
+;	JSONTag				: "tallyserialno"
+;	
+;[Field: JSONUploadCMPTallyrequesttype_STOCKITEM]
+;		
+;	Set As 				: "PRODUCT"
+;				
+;	JSONTag				: "requesttype"
+;	
+;[Part: JSONUpload_STOCKITEM]
+;	
+;	Lines				: JSONUpload_STOCKITEM
+;
+;	Repeat				: JSONUpload_STOCKITEM	: ListofStockItems
+;
+;	Scroll				: Vertical
+;	
+;[Line: JSONUpload_STOCKITEM]
+;	
+;	Field				: JSONUploadSTOCKITEMproductname,JSONUploadSTOCKITEMproductcode,JSONUploadSTOCKITEMproductgroup,+
+;						  JSONUploadSTOCKITEMproductpartno,JSONUploadSTOCKITEMproductdescription,JSONUploadSTOCKITEMproductuom,+
+;						  JSONUploadSTOCKITEMproductgst,JSONUploadSTOCKITEMproducthsn,JSONUploadSTOCKITEMproducttaxable,+
+;						  JSONUploadSTOCKITEMproductigst,JSONUploadSTOCKITEMproductcgst,JSONUploadSTOCKITEMproductsgst,+
+;						  JSONUploadSTOCKITEMproductcess,JSONUploadSTOCKITEMproductgroupguid,+
+;						  JSONUploadSTOCKITEMipaddress,JSONUploadSTOCKITEMsystemname,JSONUploadSTOCKITEMcreateduser
+;
+;	Explode				: JSONUploadproductsellingdetails	: Yes
+;	Explode				: JSONUploadproductcostdetails		: Yes
+;	
+;	JSONTag				: "productlist"
+;	
+;
+;[Field: JSONUploadSTOCKITEMproductname]
+;		
+;	Set As 				: if NOT $$IsEmpty:$NAME	Then $NAME Else "Null"
+;				
+;	JSONTag				: "productname"
+;	
+;	
+;[Field: JSONUploadSTOCKITEMproductcode]
+;		
+;	Set As 				: if NOT $$IsEmpty:@NAME	Then @NAME Else "Null" 
+;	
+;	Name				: $..Name[2].Name
+;	
+;	JSONTag				: "productcode"
+;	
+;[Field: JSONUploadSTOCKITEMproductgroup]
+;		
+;	Set As 				: if NOT $$IsEmpty:$PARENT	Then $PARENT Else "Null" 
+;				
+;	JSONTag				: "productgroup"
+;	
+;[Field: JSONUploadSTOCKITEMproductpartno]
+;		
+;	Set As 				: if NOT $$IsEmpty:$.MAILINGNAME	Then $.MAILINGNAME Else "Null"
+;				
+;	JSONTag				: "productpartno"
+;	
+;[Field: JSONUploadSTOCKITEMproductdescription]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].HSN	Then $GSTDetails[Last].HSN Else "Null" 
+;				
+;	JSONTag				: "productdescription"
+;	
+;[Field: JSONUploadSTOCKITEMproductuom]
+;		
+;	Set As 				: if NOT $$IsEmpty:$BASEUNITS Then $BASEUNITS else "Null"
+;				
+;	JSONTag				: "productuom"
+;	
+;[Field: JSONUploadSTOCKITEMproductgst]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTAPPLICABLE	Then $GSTAPPLICABLE Else "Null"
+;				
+;	JSONTag				: "productgst"
+;	
+;[Field: JSONUploadSTOCKITEMproducthsn]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].HSNCODE	Then $GSTDetails[Last].HSNCODE Else "Null"
+;				
+;	JSONTag				: "producthsn"
+;	
+;[Field: JSONUploadSTOCKITEMproducttaxable]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].TAXABILITY	Then $GSTDetails[Last].TAXABILITY Else "Null"
+;				
+;	JSONTag				: "producttaxable"
+;	
+;[Field: JSONUploadSTOCKITEMproductigst]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsIGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsIGST].GSTRate Else "Null" 
+;				
+;	JSONTag				: "productigst"
+;	
+;[Field: JSONUploadSTOCKITEMproductcgst]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsCGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsCGST].GSTRate Else "Null"
+;				
+;	JSONTag				: "productcgst"
+;	
+;[Field: JSONUploadSTOCKITEMproductsgst]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsSGST].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsSGST].GSTRate Else "Null"
+;				
+;	JSONTag				: "productsgst"
+;	
+;[Field: JSONUploadSTOCKITEMproductcess]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsAddlCess].GSTRate+
+;						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsAddlCess].GSTRate Else "Null" 
+;				
+;	JSONTag				: "productcess"
+;	
+;[Field: JSONUploadSTOCKITEMproductgroupguid]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GUID	Then $GUID Else "Null"
+;				
+;	JSONTag				: "productgroupguid"
+;	
+;[Field: JSONUploadSTOCKITEMipaddress]
+;		
+;	Set As 				: $$SysInfo:IPAddress
+;				
+;	JSONTag				: "ipaddress"
+;	
+;[Field: JSONUploadSTOCKITEMsystemname]
+;		
+;	Set As 				: $$SysInfo:SystemName
+;				
+;	JSONTag				: "systemname"
+;	
+;[Field: JSONUploadSTOCKITEMcreateduser]
+;		
+;	Set As 				: $$SysInfo:WindowsUser
+;				
+;	JSONTag				: "createduser"
+;	
+;
+;
+;[Part: JSONUploadproductsellingdetails]
+;	
+;	Lines				: JSONUploadproductsellingdetails
+;
+;	Repeat				: JSONUploadproductsellingdetails	: STANDARDPRICELIST
+;
+;	Scroll				: Vertical
+;	
+;[Line: JSONUploadproductsellingdetails]
+;	
+;	Field				: JSONUploadproductsellingdate,JSONUploadproductsellingrate
+;	
+;	JSONTag				: "productsellingdetails"
+;
+;[Field: JSONUploadproductsellingdate]
+;		
+;	Set As 				: if NOT $$IsEmpty:$DATE	Then $$DDMMYYYYDateFormat:$Date:"-" Else "Null"
+;				
+;	JSONTag				: "sellingdate"
+;	
+;[Field: JSONUploadproductsellingrate]
+;		
+;	Use					: Number Field
+;	
+;	Set As 				: if NOT $$IsEmpty:$RATE	Then $RATE Else "Null"
+;				
+;	JSONTag				: "sellingrate"
+;	
+;[Part: JSONUploadproductcostdetails]
+;	
+;	Lines				: JSONUploadproductcostdetails
+;
+;	Repeat				: JSONUploadproductcostdetails	: STANDARDCOSTLIST
+;
+;	Scroll				: Vertical
+;	
+;[Line: JSONUploadproductcostdetails]
+;	
+;	Field				: JSONUploadproductcostdate,JSONUploadproductcostrate
+;
+;	JSONTag				: "productcostdetails"
+;	
+;
+;[Field: JSONUploadproductcostdate]
+;		
+;	Set As 				: if NOT $$IsEmpty:$DATE	Then $$DDMMYYYYDateFormat:$Date:"-" Else "Null"
+;				
+;	JSONTag				: "costdate"
+;	
+;[Field: JSONUploadproductcostrate]
+;	
+;	Use					: Number Field
+;	
+;	Set As 				: if NOT $$IsEmpty:$RATE	Then $RATE Else "Null"
+;				
+;	JSONTag				: "costrate"
+;
+;
+
+
+
+

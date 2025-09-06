@@ -1,0 +1,363 @@
+
+
+
+[Collection: Download_Master_Led_Group]
+	
+;	Data Source  		: File JSON : @@VIMMSTLedGRPDownloadURL
+	Data Source  		: HTTP JSON : @@VIMMSTDownloadURL
+		
+	RemoteRequest		: HTTP_POST_Download_Master_Led_Group : UTF8
+		
+	JSON Object			: Download_Master_Led_Group_Response
+		
+	Client Only			: Yes
+
+[Object: Download_Master_Led_Group_Response]
+
+	Storage				: tallycode		: String
+	Storage				: tallyname		: String
+	Storage				: tallyserialno	: String
+	Storage				: requesttype	: String
+	
+	Collection			: ledgergrouplist	: ledgergrouplist
+		
+[Object: ledgergrouplist]
+
+	Storage				: ledgergroupname 	: String
+	Storage				: ledgergroupcode	: String
+	Storage				: ledgergroupparent	: String
+	Storage				: ledgertaxability	: String
+	Storage				: ledgerhsn			: String
+	Storage				: ledgerigst		: String
+	Storage				: ledgercgst		: String
+	Storage				: ledgersgst		: String
+	Storage				: ledgercess		: String
+	Storage				: ledgergroupguid	: String
+	Storage				: ipaddress			: String
+	Storage				: systemname		: String
+	Storage				: createduser		: String
+
+[Report: HTTP_POST_Download_Master_Led_Group]
+  
+	Form  				:  HTTP_POST_Download_Master_Led_Group
+	
+	Plain JSON 			: No
+	
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Download_Master_Led_Group]
+	
+    Parts 				:  HTTP_POST_Download_Master_Led_Group
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Download_Master_Led_Group]
+
+    Lines				:  HTTP_POST_Download_Master_Led_Group
+				
+	Scroll				:  Vertical
+	
+[Line: HTTP_POST_Download_Master_Led_Group]
+
+	Fields 				:  JSONCMPTallyCode_Led_Group,JSONCMPTallyName_Led_Group,JSONCMPTallySerial_Led_Group,JSONCMPTallyrequesttype_Led_Group
+	
+[Field: JSONCMPTallyCode_Led_Group]
+		
+	Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+	
+[Field: JSONCMPTallyName_Led_Group]
+		
+	Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+	
+[Field: JSONCMPTallySerial_Led_Group]
+		
+	Set As 				:  "796530204";$$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+	
+[Field:  JSONCMPTallyrequesttype_Led_Group]
+		
+	Set As 				:  "LEDGERGROUP"
+				
+	JSONTag				: 	"requesttype"
+
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock Godown Import
+	
+[Function: LEDGERGROUPFunction]
+		
+	Variable	: 	ledgergrouptallycode		: String
+	Variable	: 	ledgergrouptallyname		: String
+	Variable	: 	ledgergrouptallyserialno	: String
+	Variable	: 	ledgergrouprequesttype		: String
+	
+	Variable	: ledgergroupname 				: String
+	Variable	: ledgergroupcode				: String
+	Variable	: ledgergroupparent				: String
+	Variable	: ledgergrouptaxability			: String
+	Variable	: ledgergrouphsn				: String
+	Variable	: ledgergroupigst				: String
+	Variable	: ledgergroupcgst				: String
+	Variable	: ledgergroupsgst				: String
+	Variable	: ledgergroupcess				: String
+	Variable	: ledgergroupguid				: String
+	Variable	: ledgergroupipaddress			: String
+	Variable	: ledgergroupsystemname			: String
+	Variable	: ledgergroupcreateduser		: String
+
+
+	50	: Walk Collection	: 	Download_Master_Led_Group
+
+	60	: if 		: "success" = "success"
+
+	70	: Set		: ledgergrouptallycode		: $$LocaleString:$tallycode
+	80	: Set		: ledgergrouptallyname		: $$LocaleString:$tallyname
+	90	: Set		: ledgergrouptallyserialno	: $$LocaleString:$tallyserialno
+	100	: Set		: ledgergrouprequesttype	: $$LocaleString:$requesttype
+
+	110	: Walk Collection	: 	ledgergrouplist
+	
+	120	: Set		: ledgergroupname			: $$LocaleString:$ledgergroupname
+	130	: Set		: ledgergroupcode			: $$LocaleString:$ledgergroupcode
+	140	: Set		: ledgergroupparent			: $$LocaleString:$ledgergroupparent
+	150	: Set		: ledgergrouptaxability		: $$LocaleString:$ledgertaxability
+	160	: Set		: ledgergrouphsn			: $$LocaleString:$ledgerhsn
+	170	: Set		: ledgergroupigst			: $$LocaleString:$ledgerigst
+	180	: Set		: ledgergroupcgst			: $$LocaleString:$ledgercgst
+	190	: Set		: ledgergroupsgst			: $$LocaleString:$ledgersgst
+	200	: Set		: ledgergroupcess			: $$LocaleString:$ledgercess
+	210	: Set		: ledgergroupguid			: $$LocaleString:$ledgergroupguid
+	220	: Set		: ledgergroupipaddress		: $$LocaleString:$ipaddress
+	230	: Set		: ledgergroupsystemname		: $$LocaleString:$systemname
+	240	: Set		: ledgergroupcreateduser	: $$LocaleString:$createduser
+
+	300		: NEW OBJECT	: Group	
+	
+	310		:	SET VALUE	: Name		: ##ledgergroupname
+	320		:	SET VALUE	: Parent	: if NOT $$IsEmpty:##ledgergroupparent Then ##ledgergroupparent Else " Primary"
+	
+	330		: 	Insert Collection Object: GSTDETAILS
+	
+	335		: 	Set Value	: ApplicableFrom: ##SVCurrentDate
+	340		: 	Set Value	: TAXABILITY	: if Not $$IsEmpty:##ledgergrouptaxability Then ##ledgergrouptaxability Else " Unknown"
+	350		: 	Set Value	: HSNCODE		: if Not $$IsEmpty:##ledgergrouphsn Then ##ledgergrouphsn Else ""
+
+	360		: 	Insert Collection Object: STATEWISEDETAILS
+	
+	365		:	Set Value	: StateName	: $$SysName:Any
+	
+	370		: 	Insert Collection Object: RATEDETAILS
+	
+	380		: 	Set Value	: GSTRATEDUTYHEAD		: "Integrated Tax"
+    385		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	390		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##ledgergroupigst Then ##ledgergroupigst Else ""
+	
+	400  	: Set Target:..
+		
+	460		: 	Insert Collection Object: RATEDETAILS
+	
+	470		: 	Set Value	: GSTRATEDUTYHEAD		: "Central Tax"
+    480		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	490		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##ledgergroupcgst Then ##ledgergroupcgst Else ""
+	
+	500  	: Set Target:..
+	
+	510		: 	Insert Collection Object: RATEDETAILS
+	
+	520		: 	Set Value	: GSTRATEDUTYHEAD		: "State Tax"
+    530		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	540		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##ledgergroupsgst Then ##ledgergroupsgst Else ""
+	
+	550  	: Set Target:..
+	
+	560		: 	Insert Collection Object: RATEDETAILS
+	
+	570		: 	Set Value	: GSTRATEDUTYHEAD		: "Cess"
+    580		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	590		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##ledgergroupcess Then ##ledgergroupcess Else ""
+	
+	600  	: Set Target:..
+	
+	610  	: Set Target:..
+	
+	620  	: Set Target:..
+	
+	630		:   Insert Collection Object: LANGUAGENAME	
+
+	640		:	SET VALUE	: Name		: if NOT $$IsEmpty:##ledgergroupcode Then ##ledgergroupcode Else	""
+
+	650  	: Set Target:..
+
+	5765	: Accept Alter
+	
+	List Variable:CommonVariableUpdateLedgerGroup
+	
+	5800	: If	: $$LastResult
+
+	5810 	: Set File Log On
+	5820 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5830 	: Write File Line: "*****************"
+	5840 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: No - Type: Master - Ledger Group : "+##ledgergroupname+" - Status: Imported Successfully"
+	5860 	: Close Target File
+	5870 	: Set File Log Off
+	
+5870a : LIST ADD EX :  CommonVariableUpdateLedgerGroup
+5870d :  Set : CommonVariableUpdateLedgerGroup[$$LOOPINDEX].LEDGER_NAME  		: ##ledgergroupname;$VRDATE
+5870e :  Set : CommonVariableUpdateLedgerGroup[$$LOOPINDEX].APIRESULT_STATUS	: "Success"
+5870f :  Set : CommonVariableUpdateLedgerGroup[$$LOOPINDEX].APIRESULT_Msg		: ""
+
+	5880	: Else
+
+	5910 	: Set File Log On
+	5920 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5930 	: Write File Line: "*****************"
+	5940 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Type: Master - Ledger Group : "+##ledgergroupname++" - Status: "+$$LastError
+	5960 	: Close Target File
+	5970 	: Set File Log Off
+	
+5970a : LIST ADD EX :  CommonVariableUpdateLedgerGroup
+5970d :  Set : CommonVariableUpdateLedgerGroup[$$LOOPINDEX].LEDGER_NAME  		: ##ledgergroupname;$VRDATE
+5970e :  Set : CommonVariableUpdateLedgerGroup[$$LOOPINDEX].APIRESULT_STATUS		: "Error"
+5970f :  Set : CommonVariableUpdateLedgerGroup[$$LOOPINDEX].APIRESULT_Msg		: $$LastError
+	
+	5980	: End if
+
+	6260	: End Walk
+	
+	6270	: Else	
+	
+	6280	: Msg Box	: "Out" : "Error"
+	
+	6290	: End If
+	
+	6300 	: End Walk
+	
+	7900	: Call	: UpdateStatusLedgerGroup
+	
+	
+[Variable: CommonVariableUpdateLedgerGroup]
+	
+	Variable	: LEDGER_NAME		: String
+	Variable	: APIRESULT_STATUS	: String
+	Variable	: APIRESULT_Msg		: String
+	
+[Collection:StatusMain_LedgerGroup]
+	
+Data Source:Variable : CommonVariableUpdateLedgerGroup
+
+[Collection:StatusSub_LedgerGroup]
+
+ Source Collection	: StatusMain_LedgerGroup
+
+By		:	LEDGER_NAME			:$LEDGER_NAME
+Compute	: 	APIRESULT_Msg		:$APIRESULT_Msg
+Compute	:	APIRESULT_STATUS	:$APIRESULT_STATUS	
+
+
+;Sort:@@InvoiceNumberIncr : $VRNO2,$INVOICETYPES2
+	
+[Function:UpdateStatusLedgerGroup]
+
+200:Walk Collection:UpdateCollection_LedgerGroup
+
+300:End Walk
+
+
+;[System: Formulae]
+;	
+;	VIMMSTDownloadURLStatus	: $VIMMSTDownloadURLStatus:Company:##SVCurrentCompany
+
+[Collection: UpdateCollection_LedgerGroup]
+
+Data Source:HTTP JSON : @@VIMMSTDownloadURLStatus
+RemoteRequest:UpdateApi_HTTPStatusLedgerGroup : UTF8
+SQLObject:"WebpostingResults:1"
+Client Only:Yes
+
+[Report:UpdateApi_HTTPStatusLedgerGroup]
+
+Forms:UpdateApi_HTTPStatusLedgerGroup
+
+[Form:UpdateApi_HTTPStatusLedgerGroup]
+
+Top Parts:UpdateApi_HTTPStatusLedgerGroup
+JSONTag:""
+
+[Part:UpdateApi_HTTPStatusLedgerGroup]
+
+Top Lines:UpdateApi_HTTPStatusLedgerGroup
+Scrolled:Vertical
+
+[Line:UpdateApi_HTTPStatusLedgerGroup]
+
+Left Fields:UpdateApi_ClientTypeLedgerGroup,UpdateApi__APIClientNameLedgerGroup,UpdateApi_InvoiceTypeLedgerGroup,+
+			UpdateApi_InvoiceValueLedgerGroup
+Explode:UpdateApi_StatusLedgerGroup
+
+[Field:UpdateApi_ClientTypeLedgerGroup]
+	
+Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+
+[Field:UpdateApi__APIClientNameLedgerGroup]
+
+Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+
+[Field:UpdateApi_InvoiceTypeLedgerGroup]
+
+Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+
+[Field:UpdateApi_InvoiceValueLedgerGroup]
+
+Set As 				:  "LEDGERGROUP"
+				
+	JSONTag				: 	"requesttype"
+	
+
+
+[Part:UpdateApi_StatusLedgerGroup]
+
+Top Lines:APIRESULT_STATUSLineLedgerGroup
+Repeat:APIRESULT_STATUSLineLedgerGroup:StatusSub_LedgerGroup
+Scrolled:Vertical
+	
+
+[Line:APIRESULT_STATUSLineLedgerGroup]
+
+Left Fields:APIRESULT_STATUSLedgerGroup,APIRESULT_MsgLedgerGroup,S_INVOICETYPES2NewLedgerGroup,InvLedgerGroup
+JSONTag:"STATUSREPORTS"
+	
+
+[Field:APIRESULT_STATUSLedgerGroup]
+
+Set As:if $APIRESULT_STATUS contains "Error" and $APIRESULT_Msg contains "Invoice Number Already Exist" then "Success" else $APIRESULT_STATUS
+JSONTag:"APIRESULT_STATUS"
+
+[Field:APIRESULT_MsgLedgerGroup]
+
+Set As:$APIRESULT_Msg;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2NewLedgerGroup]
+
+Set As:$LEDGER_NAME;"Sales"
+JSONTag:"LEDGERGROUP_NAME"
+
+[Field:InvLedgerGroup]
+
+Set As:$Parent:Ledger:$LEDGER_NAME;"Sales"
+JSONTag:"LEDGERGROUP_PARENT"
+
+
+
+
+
+

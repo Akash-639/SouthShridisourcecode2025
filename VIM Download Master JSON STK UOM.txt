@@ -1,0 +1,302 @@
+
+
+[Collection: Download_Master_Stock_UOM]
+	
+;	Data Source  		: File JSON : @@VIMMSTuomDownloadURL
+	Data Source  		: HTTP JSON : @@VIMMSTDownloadURL
+		
+	RemoteRequest		: HTTP_POST_Download_Master_Stock_UOM : UTF8
+		
+	JSON Object			: Download_Master_Stock_UOM_Response
+		
+	Client Only			: Yes
+
+[Object: Download_Master_Stock_UOM_Response]
+
+	Storage				: tallycode		: String
+	Storage				: tallyname		: String
+	Storage				: tallyserialno	: String
+	Storage				: requesttype	: String
+	
+	Collection			: uomlist	: uomlist
+		
+[Object: uomlist]
+
+	Storage				: uomname		: String
+	Storage				: uomcode		: String
+	Storage				: uomshortcode	: String
+	Storage				: uomdecimals	: String
+	Storage				: uomguid		: String
+	Storage				: ipaddress		: String
+	Storage				: systemname	: String
+	Storage				: createduser	: String
+
+
+[Report: HTTP_POST_Download_Master_Stock_UOM]
+  
+	Form  				:  HTTP_POST_Download_Master_Stock_UOM
+	
+	Plain JSON 			: No
+	
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Download_Master_Stock_UOM]
+	
+    Parts 				:  HTTP_POST_Download_Master_Stock_UOM
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Download_Master_Stock_UOM]
+
+    Lines				:  HTTP_POST_Download_Master_Stock_UOM
+				
+	Scroll				:  Vertical
+	
+[Line: HTTP_POST_Download_Master_Stock_UOM]
+
+	Fields 				:  JSONCMPTallyCode_Stock_UOM,JSONCMPTallyName_Stock_UOM,JSONCMPTallySerial_Stock_UOM,+
+						   JSONCMPTallyrequesttype_Stock_UOM
+	
+[Field: JSONCMPTallyCode_Stock_UOM]
+		
+	Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+	
+[Field: JSONCMPTallyName_Stock_UOM]
+		
+	Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+	
+[Field: JSONCMPTallySerial_Stock_UOM]
+		
+	Set As 				:  "796530204";$$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+	
+[Field:  JSONCMPTallyrequesttype_Stock_UOM]
+		
+	Set As 				:  "UOM"
+				
+	JSONTag				: 	"requesttype"
+
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock UOM Import
+	
+[Function: PRODUCTUOMFunction]
+	
+	Variable	: 	STKUOMtallycode		: String
+	Variable	: 	STKUOMtallyname		: String
+	Variable	: 	STKUOMtallyserialno	: String
+	Variable	: 	STKUOMrequesttype	: String
+
+	Variable	: 	STKuomname			: String
+	Variable	:   STKuomcode			: String
+	Variable	:   STKuomshortcode		: String	
+	Variable	:   STKuomdecimals		: String
+	Variable	:   STKuomguid			: String
+	Variable	:   STKUOMipaddress		: String
+	Variable	:   STKUOMsystemname	: String
+	Variable	:   STKUOMcreateduser	: String
+	
+
+	05		: Walk Collection	: 	Download_Master_Stock_UOM
+	
+	10	: if 		: "success" = "success"
+	
+	15	: Set		: STKUOMtallycode		: $$LocaleString:$tallycode
+	20	: Set		: STKUOMtallyname		: $$LocaleString:$tallyname
+	25	: Set		: STKUOMtallyserialno	: $$LocaleString:$tallyserialno
+	30	: Set		: STKUOMrequesttype		: $$LocaleString:$requesttype
+
+	35	: Walk Collection	: 	uomlist
+	
+	40	: Set		: STKuomname			: $$LocaleString:$uomname
+	45	: Set		: STKuomcode			: $$LocaleString:$uomcode
+	50	: Set		: STKuomshortcode		: $$LocaleString:$uomshortcode
+	55	: Set		: STKuomdecimals		: $$LocaleString:$uomdecimals
+	60	: Set		: STKuomguid			: $$LocaleString:$uomguid
+	65	: Set		: STKUOMipaddress		: $$LocaleString:$ipaddress
+	70	: Set		: STKUOMsystemname		: $$LocaleString:$systemname
+	75	: Set		: STKUOMcreateduser		: $$LocaleString:$createduser
+
+	100		: NEW OBJECT	: Unit
+	
+	105		:	SET VALUE	: Name			: ##STKuomname
+	110		:	SET VALUE	: ORIGINALNAME	: ##STKuomcode
+	120		:	SET VALUE	: GSTREPUOM		: ##STKuomshortcode
+	125		:	SET VALUE	: DECIMALPLACES	: ##STKuomdecimals
+	130		:	SET VALUE	: ISSIMPLEUNIT	: "Yes"
+
+	135		: Set Target:..
+
+	5765	: Accept Alter
+	
+	List Variable:CommonVariableUpdateUOM
+	
+	5800	: If	: $$LastResult
+
+	5810 	: Set File Log On
+	5820 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5830 	: Write File Line: "*****************"
+	5840 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: No - Type: Master - Stock UOM : "+##STKuomname+" - Status: Imported Successfully"
+	5860 	: Close Target File
+	5870 	: Set File Log Off
+	
+5870a : LIST ADD EX :  CommonVariableUpdateUOM
+5870d :  Set : CommonVariableUpdateUOM[$$LOOPINDEX].LEDGER_NAME  		: ##STKuomname;$VRDATE
+5870e :  Set : CommonVariableUpdateUOM[$$LOOPINDEX].APIRESULT_STATUS	: "Success"
+5870f :  Set : CommonVariableUpdateUOM[$$LOOPINDEX].APIRESULT_Msg		: ""
+
+	5880	: Else
+
+	5910 	: Set File Log On
+	5920 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5930 	: Write File Line: "*****************"
+	5940 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Type: Master - Stock UOM : "+##STKuomname++" - Status: "+$$LastError
+	5960 	: Close Target File
+	5970 	: Set File Log Off
+	
+5970a : LIST ADD EX :  CommonVariableUpdateUOM
+5970d :  Set : CommonVariableUpdateUOM[$$LOOPINDEX].LEDGER_NAME  		: ##STKuomname;$VRDATE
+5970e :  Set : CommonVariableUpdateUOM[$$LOOPINDEX].APIRESULT_STATUS		: "Error"
+5970f :  Set : CommonVariableUpdateUOM[$$LOOPINDEX].APIRESULT_Msg		: $$LastError
+	
+	5980	: End if
+
+	6260	: End Walk
+	
+	6270	: Else	
+	
+	6280	: Msg Box	: "Out" : "Error"
+	
+	6290	: End If
+	
+	6300 	: End Walk
+	
+	7900	: Call	: UpdateStatusUOM
+	
+	
+[Variable: CommonVariableUpdateUOM]
+	
+	Variable	: LEDGER_NAME		: String
+	Variable	: APIRESULT_STATUS	: String
+	Variable	: APIRESULT_Msg		: String
+	
+[Collection:StatusMain_UOM]
+	
+Data Source:Variable : CommonVariableUpdateUOM
+
+[Collection:StatusSub_UOM]
+
+ Source Collection	: StatusMain_UOM
+
+By		:	LEDGER_NAME			:$LEDGER_NAME
+Compute	: 	APIRESULT_Msg		:$APIRESULT_Msg
+Compute	:	APIRESULT_STATUS	:$APIRESULT_STATUS	
+
+
+;Sort:@@InvoiceNumberIncr : $VRNO2,$INVOICETYPES2
+	
+[Function:UpdateStatusUOM]
+
+200:Walk Collection:UpdateCollection_UOM
+
+300:End Walk
+
+
+;[System: Formulae]
+;	
+;	VIMMSTDownloadURLStatus	: $VIMMSTDownloadURLStatus:Company:##SVCurrentCompany
+
+[Collection: UpdateCollection_UOM]
+
+Data Source:HTTP JSON : @@VIMMSTDownloadURLStatus
+RemoteRequest:UpdateApi_HTTPStatusUOM : UTF8
+SQLObject:"WebpostingResults:1"
+Client Only:Yes
+
+[Report:UpdateApi_HTTPStatusUOM]
+
+Forms:UpdateApi_HTTPStatusUOM
+
+[Form:UpdateApi_HTTPStatusUOM]
+
+Top Parts:UpdateApi_HTTPStatusUOM
+JSONTag:""
+
+[Part:UpdateApi_HTTPStatusUOM]
+
+Top Lines:UpdateApi_HTTPStatusUOM
+Scrolled:Vertical
+
+[Line:UpdateApi_HTTPStatusUOM]
+
+Left Fields:UpdateApi_ClientTypeUOM,UpdateApi__APIClientNameUOM,UpdateApi_InvoiceTypeUOM,+
+			UpdateApi_InvoiceValueUOM
+Explode:UpdateApi_StatusUOM
+
+[Field:UpdateApi_ClientTypeUOM]
+	
+Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+
+[Field:UpdateApi__APIClientNameUOM]
+
+Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+
+[Field:UpdateApi_InvoiceTypeUOM]
+
+Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+
+[Field:UpdateApi_InvoiceValueUOM]
+
+Set As 				:  "UOM"
+				
+	JSONTag				: 	"requesttype"
+	
+
+
+[Part:UpdateApi_StatusUOM]
+
+Top Lines:APIRESULT_STATUSLineUOM
+Repeat:APIRESULT_STATUSLineUOM:StatusSub_UOM
+Scrolled:Vertical
+	
+
+[Line:APIRESULT_STATUSLineUOM]
+
+Left Fields:APIRESULT_STATUSUOM,APIRESULT_MsgUOM,S_INVOICETYPES2NewUOM;,InvstkPRODUCTUOM
+JSONTag:"STATUSREPORTS"
+	
+
+[Field:APIRESULT_STATUSUOM]
+
+Set As:$APIRESULT_STATUS
+JSONTag:"APIRESULT_STATUS"
+
+[Field:APIRESULT_MsgUOM]
+
+Set As:$APIRESULT_Msg;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2NewUOM]
+
+Set As:$LEDGER_NAME;"Sales"
+JSONTag:"UOM_NAME"
+
+;[Field:InvstkPRODUCTUOM]
+;
+;Set As:$Parent:Ledger:$LEDGER_NAME;"Sales"
+;JSONTag:"UOM_PARENT"
+
+
+
+
+
+

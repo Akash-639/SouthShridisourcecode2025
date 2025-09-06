@@ -1,0 +1,1155 @@
+
+
+[Function: VIMDownloadTRANSFunctionPurchase]
+	
+	Variable	: Download_TRANS_tallycode				: String
+	Variable	: Download_TRANS_tallyname				: String
+	Variable	: Download_TRANS_tallyserialno			: String
+	Variable	: Download_TRANS_salesguid				: String
+	Variable	: Download_TRANS_ipaddress				: String
+	Variable	: Download_TRANS_systemname    			: String
+	Variable	: Download_TRANS_createduser   			: String
+	Variable	: Download_TRANS_requesttype			: String
+		
+	Variable	: Download_TRANS_invoicenumber 			: String
+	Variable	: Download_TRANS_invoicedate			: String
+	Variable	: Download_TRANS_customername			: String
+	Variable	: Download_TRANS_VchType				: String
+	Variable	: Download_TRANS_invoicemode			: String
+	Variable	: Download_TRANS_reference				: String
+	Variable	: Download_TRANS_salesledger			: String
+	Variable	: Download_TRANS_deliverynoteno			: String
+	Variable	: Download_TRANS_deliverynotedate		: String
+	Variable	: Download_TRANS_dispatchdocno			: String
+	Variable	: Download_TRANS_dipatchthrough			: String
+	Variable	: Download_TRANS_destination			: String
+	Variable	: Download_TRANS_lrrnumber				: String
+	Variable	: Download_TRANS_lrrdate				: String
+	Variable	: Download_TRANS_vehiclenumber			: String
+	Variable	: Download_TRANS_ordernumber			: String
+	Variable	: Download_TRANS_orderdate				: String
+	Variable	: Download_TRANS_modeofpayment			: String
+	Variable	: Download_TRANS_otherreference			: String
+	Variable	: Download_TRANS_termsofdelivery		: String
+	Variable	: Download_TRANS_buyername				: String
+	Variable	: Download_TRANS_buyeraddress			: String
+	Variable	: Download_TRANS_country				: String
+	Variable	: Download_TRANS_Byr_state				: String
+	Variable	: Download_TRANS_placeofsupply			: String
+	Variable	: Download_TRANS_Byr_gstinnumber		: String
+	Variable	: Download_TRANS_deliveryname			: String
+	Variable	: Download_TRANS_deliveryaddress		: String
+	Variable	: Download_TRANS_state					: String
+	Variable	: Download_TRANS_gstinnumber			: String
+	Variable	: Download_TRANS_invoicevalue			: String
+	Variable	: Download_TRANS_roundoffledger         : String
+	Variable	: Download_TRANS_roundoffled			: String
+	Variable	: Download_TRANS_roundoffamount         : String
+														
+	Variable	: Download_TRANS_invoicenumber 			: String
+	Variable	: Download_TRANS_product				: String
+	Variable	: Download_TRANS_productdescription		: String
+	Variable	: Download_TRANS_parent					: String
+	Variable	: Download_TRANS_partno					: String
+	Variable	: Download_TRANS_productgodown			: String
+	Variable	: Download_TRANS_unit					: String
+	Variable	: Download_TRANS_productqty				: String
+	Variable	: Download_TRANS_productrate			: String
+	Variable	: Download_TRANS_producthsn				: String
+	Variable	: Download_TRANS_productigstpercentage	: String
+	Variable	: Download_TRANS_productcgstpercentage	: String
+	Variable	: Download_TRANS_productsgstpercentage	: String
+	Variable	: Download_TRANS_taxamount				: String
+	Variable	: Download_TRANS_taxableamount			: String
+	Variable	: Download_TRANS_productvalue			: String
+	
+	Variable	: Download_TRANS_invoicenumber 			: String
+	Variable	: Download_TRANS_additionalledger		: String
+	Variable	: Download_TRANS_parent					: String
+	Variable	: Download_TRANS_rateofpercentage		: String
+	Variable	: Download_TRANS_additionalledgervalue	: String
+	
+	Variable	: Download_TRANS_party_name				: String
+	Variable	: CheckSalesVoucherNo					: String
+	Variable	: Download_TRANS_STK_product			: String
+	Variable	: Download_TRANS_ledger					: String
+	
+	50		: Walk Collection	: 	Download_TRANS_URL_Purchase
+		
+	60		: Set	: Download_TRANS_tallycode		: $$LocaleString:$tallycode		
+	70		: Set	: Download_TRANS_tallyname		: $$LocaleString:$tallyname		
+	80		: Set	: Download_TRANS_tallyserialno	: $$LocaleString:$tallyserialno		
+	90		: Set	: Download_TRANS_salesguid		: $$LocaleString:$salesguid		
+	100		: Set	: Download_TRANS_ipaddress		: $$LocaleString:$ipaddress		
+	110		: Set	: Download_TRANS_systemname    	: $$LocaleString:$systemname    
+	120		: Set	: Download_TRANS_createduser   	: $$LocaleString:$createduser   
+	130		: Set	: Download_TRANS_requesttype	: $$LocaleString:$requesttype	
+	
+	135		: If	: ##Download_TRANS_tallycode=$VIMCompanyCode:Company:##SVCurrentCompany
+	
+	140		: Walk Collection: purchaselist
+	
+145	: NEW OBJECT	: Voucher	
+	
+	150		: Set	: Download_TRANS_invoicenumber 		: $$LocaleString:$invoicenumber 			
+	160		: Set	: Download_TRANS_invoicedate		: $invoicedate;$$LocaleString:$$DDMMYYYYDateFormat:$invoicedate:"/"				
+	170		: Set	: Download_TRANS_customername		: $$LocaleString:$customername
+	171		: Set	: Download_TRANS_VchType			: $$LocaleString:$vchtype
+	172		: Set	: Download_TRANS_party_name			: $$LocaleString:$Name:Ledger:$customername
+	180		: Set	: Download_TRANS_invoicemode		: $$LocaleString:$invoicemode				
+	190		: Set	: Download_TRANS_reference			: $$LocaleString:$reference					
+	200		: Set	: Download_TRANS_salesledger		: $$LocaleString:$salesledger				
+	210		: Set	: Download_TRANS_deliverynoteno		: $$LocaleString:$deliverynoteno			
+	220		: Set	: Download_TRANS_deliverynotedate	: $$LocaleString:$deliverynotedate	
+	230		: Set	: Download_TRANS_dispatchdocno		: $$LocaleString:$dispatchdocno				
+	240		: Set	: Download_TRANS_dipatchthrough		: $$LocaleString:$dipatchthrough			
+	250		: Set	: Download_TRANS_destination		: $$LocaleString:$destination				
+	260		: Set	: Download_TRANS_lrrnumber			: $$LocaleString:$lrrnumber					
+	270		: Set	: Download_TRANS_lrrdate			: $$LocaleString:$lrrdate					
+	280		: Set	: Download_TRANS_vehiclenumber		: $$LocaleString:$vehiclenumber				
+	290		: Set	: Download_TRANS_ordernumber		: $$LocaleString:$ordernumber				
+	300		: Set	: Download_TRANS_orderdate			: $$LocaleString:$orderdate					
+	310		: Set	: Download_TRANS_modeofpayment		: $$LocaleString:$modeofpayment				
+	320		: Set	: Download_TRANS_otherreference		: $$LocaleString:$otherreference			
+	330		: Set	: Download_TRANS_termsofdelivery	: $$LocaleString:$termsofdelivery			
+	340		: Set	: Download_TRANS_buyername			: $$LocaleString:$buyername					
+	350		: Set	: Download_TRANS_buyeraddress		: $$LocaleString:$buyeraddress				
+	360		: Set	: Download_TRANS_country			: $$LocaleString:$country					
+	370		: Set	: Download_TRANS_Byr_state			: $$LocaleString:$buyerstate						
+	380		: Set	: Download_TRANS_placeofsupply		: $$LocaleString:$placeofsupply				
+	390		: Set	: Download_TRANS_Byr_gstinnumber	: $$LocaleString:$buyergstinnumber				
+	400		: Set	: Download_TRANS_deliveryname		: $$LocaleString:$deliveryname				
+	410		: Set	: Download_TRANS_deliveryaddress	: $$LocaleString:$deliveryaddress			
+	420		: Set	: Download_TRANS_state				: $$LocaleString:$consigneestate						
+	430		: Set	: Download_TRANS_gstinnumber		: $$LocaleString:$consigneegstinnumber				
+	435		: Set	: Download_TRANS_invoicevalue		: $$LocaleString:$invoicevalue	
+435a		: Set	: Download_TRANS_roundoffledger		: $$LocaleString:$roundoffledger
+;	281b		: Set	: Download_TRANS_roundoffled		: $$LocaleString:$Name:Ledger:$roundoffledger
+	435c		: Set	: Download_TRANS_roundoffamount		: $$LocaleString:$roundoffamount	
+	
+	436		: If: ($$IsEmpty:##Download_TRANS_party_name)
+	
+	437A	: Call	: PurchaseCustomerLedgerCreate
+
+	437B	: End If
+	
+	437C	: If: ($$IsEmpty:$Name:Ledger:##Download_TRANS_salesledger)
+	
+	437D	: Call	: PurchaseAccountLedgerCreate
+
+	437E	: End If
+	
+	438		: Set	: CheckSalesVoucherNo:($$CollectionFieldByKey:$VoucherNumber:($$String:##Download_TRANS_invoicenumber+$$String:##Download_TRANS_VchType):CheckSalesVchAvailabilitPurchase)
+;	438A	: Msg Box:##Download_TRANS_invoicenumber:##Download_TRANS_VchType
+	439		: If: ##CheckSalesVoucherNo=''
+	
+439A: SET           : SVViewName 		: $$SysName:InvVchView
+
+439B: 	Set Value	: VOUCHERNUMBER				: ##Download_TRANS_invoicenumber
+439C: 	Set Value	: DATE						: ##Download_TRANS_invoicedate
+439D: 	Set Value	: NARRATION					: $narration
+439E:	Set Value	: PARTYLEDGERNAME			: ##Download_TRANS_customername
+;439F:	Set Value	: VOUCHERTYPENAME			: $
+440E: 	Set Value	: PERSISTEDVIEW				: If ##Download_TRANS_invoicemode = "Inventory View" Then "Invoice Voucher View" Else "Accounting Voucher View"
+440F: 	Set Value	: REFERENCE					: ##Download_TRANS_reference
+440G: 	Set Value	: IsInvoice					: Yes
+440H: 	Set Value	: VOUCHERTYPENAME			: ##Download_TRANS_VchType;$vchtype
+
+440I:	Insert Collection Object:INVOICEDELNOTES
+440J: 	Set Value	: BASICSHIPDELIVERYNOTE		: ##Download_TRANS_deliverynoteno
+440K: 	Set Value	: BASICSHIPPINGDATE			: ##Download_TRANS_deliverynotedate
+440L:	Set Target:..
+
+440M: 	Set Value	: BASICSHIPDOCUMENTNO		: ##Download_TRANS_dispatchdocno
+440N: 	Set Value	: BASICSHIPPEDBY			: ##Download_TRANS_dipatchthrough
+440O: 	Set Value	: BASICFINALDESTINATION		: ##Download_TRANS_destination
+440P: 	Set Value	: BILLOFLADINGNO			: ##Download_TRANS_lrrnumber
+440Q: 	Set Value	: BILLOFLADINGDATE			: ##Download_TRANS_lrrdate
+440R: 	Set Value	: BASICSHIPVESSELNO			: ##Download_TRANS_vehiclenumber
+
+440S: 	Insert Collection Object:INVOICEORDERLIST
+440T:	Set Value	: BASICPURCHASEORDERNO		: ##Download_TRANS_ordernumber
+440U:	Set Value	: BASICORDERDATE			: ##Download_TRANS_orderdate
+440V:	Set Target:..
+
+440W: 	Set Value	: BASICDUEDATEOFPYMT		: ##Download_TRANS_modeofpayment
+440X: 	Set Value	: BASICORDERREF				: ##Download_TRANS_otherreference
+
+440Y:	Insert Collection Object:BASICORDERTERMS
+440Z:	Set Value	: BASICORDERTERMS			: ##Download_TRANS_termsofdelivery
+441A:	Set Target:..
+
+441B: 	Set Value	: BASICBUYERNAME			: ##Download_TRANS_buyername
+
+441C:	Insert Collection Object:BASICBUYERADDRESS
+441D:	Set Value	: BASICBUYERADDRESS			: ##Download_TRANS_buyeraddress
+441E:	Set Target:..
+
+441F: 	Set Value	: COUNTRYOFRESIDENCE		: ##Download_TRANS_country
+441G: 	Set Value	: STATENAME					: ##Download_TRANS_Byr_state
+441H: 	Set Value	: PLACEOFSUPPLY				: ##Download_TRANS_placeofsupply
+441I: 	Set Value	: PARTYGSTIN				: ##Download_TRANS_Byr_gstinnumber
+
+441J: INSERT COLLECTION OBJECT			: LEDGER ENTRIES
+441K: SET VALUE		: LedgerName		: ##Download_TRANS_customername
+441L: SET VALUE		: IsDeemedPositive	: No
+441M: SET VALUE		: Amount			: ##Download_TRANS_invoicevalue
+441N: SET TARGET	: ..
+
+450:	Insert Collection Object:EWAYBILLDETAILS
+451: 	Set Value	: BILLDATE				: $ewaybillnodate
+452: 	Set Value	: BILLNUMBER			: $ewaybillno
+453:	Set Target:..
+	
+	500		: Walk Collection: vchproductlist_pur
+	
+	510		: Set	: Download_TRANS_invoicenumber 			: $$LocaleString:$invoicenumber 		
+	520		: Set	: Download_TRANS_product				: $$LocaleString:$product				
+	525		: Set	: Download_TRANS_STK_product			: $$LocaleString:$Name:StockItem:$product				
+	530		: Set	: Download_TRANS_productdescription		: $$LocaleString:$productdescription	
+	540		: Set	: Download_TRANS_parent					: $$LocaleString:$parent				
+	550		: Set	: Download_TRANS_partno					: $$LocaleString:$partno				
+	560		: Set	: Download_TRANS_productgodown			: $$LocaleString:$productgodown			
+	570		: Set	: Download_TRANS_unit					: $$LocaleString:$unit					
+	580		: Set	: Download_TRANS_productqty				: $$LocaleString:$productqty			
+	590		: Set	: Download_TRANS_productrate			: $$LocaleString:$productrate			
+	600		: Set	: Download_TRANS_producthsn				: $$LocaleString:$producthsn			
+	610		: Set	: Download_TRANS_productigstpercentage	: $$LocaleString:$productigstpercentage	
+	620		: Set	: Download_TRANS_productcgstpercentage	: $$LocaleString:$productcgstpercentage	
+	630		: Set	: Download_TRANS_productsgstpercentage	: $$LocaleString:$productsgstpercentage	
+	640		: Set	: Download_TRANS_taxamount				: $$LocaleString:$taxamount				
+	650		: Set	: Download_TRANS_taxableamount			: $$LocaleString:$taxableamount			
+	655		: Set	: Download_TRANS_productvalue			: $$LocaleString:$productvalue			
+	
+	656		: If: ($$IsEmpty:##Download_TRANS_STK_product)
+	
+	656A	: Call	: PurchaseStockItemCreate
+	
+	656B	: End If
+
+	657: INSERT COLLECTION OBJECT			: INVENTORY ENTRIES
+	658: SET VALUE		: StockItemName		: ##Download_TRANS_product
+	659: SET VALUE		: IsDeemedPositive	: Yes
+	659a: SET VALUE		: ISLASTDEEMEDPOSITIVE	: Yes
+	660: SET VALUE		: ActualQty			: ($$TgtObject:($$AsQty:##Download_TRANS_productqty)) * 1
+	661: SET VALUE		: BilledQty			: ($$TgtObject:($$AsQty:##Download_TRANS_productqty)) * 1
+	662: SET VALUE		: Rate				: ($$TgtObject:($$AsRate:##Download_TRANS_productrate)) * 1
+	663: SET VALUE		: Amount			: ($$TgtObject:($$AsAmount:##Download_TRANS_productvalue)) * -1
+
+	664: INSERT COLLECTION OBJECT			: BATCH ALLOCATIONS
+	;600	: SET VALUE		: OrderDueDate		: $$DateRange:"10 Days":($$TgtObject:$Date):True
+	665: SET VALUE		: GodownName		: if $$IsEmpty:##Download_TRANS_productgodown then "Main Location" else ##Download_TRANS_productgodown
+	;	620	: SET VALUE		: BatchName			: "Test"
+;	666	: SET VALUE		: OrderNo			: ##Download_TRANS_ordernumber
+	667: SET VALUE		: ActualQty			: ($$TgtObject:($$AsQty:##Download_TRANS_productqty)) * 1
+	668: SET VALUE		: BilledQty			: ($$TgtObject:($$AsQty:##Download_TRANS_productqty)) * 1
+	669: SET VALUE		: Rate				: ($$TgtObject:($$AsRate:##Download_TRANS_productrate))
+	670: SET VALUE		: Amount			: ($$TgtObject:($$AsAmount:##Download_TRANS_productvalue)) * -1
+	671: SET TARGET	: ..
+	
+	672: INSERT COLLECTION OBJECT			: ACCOUNTING ALLOCATIONS
+	673: SET VALUE		: LedgerName		: ##Download_TRANS_salesledger
+	674: SET VALUE		: Amount			: "-"+##Download_TRANS_productvalue
+	675: SET TARGET	: ...
+
+;	676	:  Else
+;	
+;	677 : Set File Log On
+;	678 : OPEN FILE : @@currentdate_LogFile : Text : Write
+;	679 : Write File Line: "*****************"
+;	680 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: Sales, Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+', Status: "'+##Download_TRANS_product+'" Stock Item Not Found'
+;;	681 : Write File Line: "*****************"
+;	682 : Close Target File
+;	683 : Set File Log Off
+;	
+;683a : LIST ADD EX :  CommonVariableUpdate
+;683b :  Set : CommonVariableUpdate[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+;683c :  Set : CommonVariableUpdate[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+;683d :  Set : CommonVariableUpdate[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+;683e :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+;683f :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_Msg	: ##Download_TRANS_product+" Stock Item Not Found"
+;	684 : End If
+	
+	685		: End Walk
+	
+	700		: Walk Collection: vchledgerlist_pur
+	
+	710		: Set	: Download_TRANS_invoicenumber 			: $$LocaleString:$invoicenumber 		
+	720		: Set	: Download_TRANS_additionalledger		: $$LocaleString:$additionalledger		
+	721		: Set	: Download_TRANS_ledger					: $$LocaleString:$Name:Ledger:$additionalledger		
+	730		: Set	: Download_TRANS_parent					: $$LocaleString:$parent				
+	740		: Set	: Download_TRANS_rateofpercentage		: $$LocaleString:$rateofpercentage		
+	745		: Set	: Download_TRANS_additionalledgervalue	: $$LocaleString:$additionalledgervalue	
+	
+	746		: If: ($$IsEmpty:##Download_TRANS_ledger) ;AND (Not($$IsEmpty:##Download_TRANS_additionalledger))
+;	746A:Msg Box:##Download_TRANS_additionalledger:""
+	747		: Call	: 	SalesGSTLedgerCreate
+;	747A:Msg Box:##Download_TRANS_ledger:""
+	748		: End If
+
+	750A: INSERT COLLECTION OBJECT				: LEDGERENTRIES
+	750B: SET VALUE		: LedgerName			: ##Download_TRANS_additionalledger
+	750C: SET VALUE		: ISDEEMEDPOSITIVE		: Yes
+	750D: SET VALUE		: LEDGERFROMITEM		: No
+	750E: SET VALUE		: REMOVEZEROENTRIES		: No
+	750F: SET VALUE		: ISPARTYLEDGER			: No
+	750G: SET VALUE		: ISLASTDEEMEDPOSITIVE	: Yes
+	750H: SET VALUE		: ISCAPVATTAXALTERED	: No
+	750I: SET VALUE		: ISCAPVATNOTCLAIMED	: No
+	750J: SET VALUE		: Amount				: "-"+##Download_TRANS_additionalledgervalue
+	750K: SET TARGET	: ..
+	
+;	751	:  Else
+;	
+;	752 : Set File Log On
+;	753 : OPEN FILE : @@currentdate_LogFile : Text : Write
+;	754 : Write File Line: "*****************"
+;	755 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: Sales, Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+', Status: "'+##Download_TRANS_additionalledger+'" Ledger Not Found'
+;;	756 : Write File Line: "*****************"
+;	757 : Close Target File
+;	758 : Set File Log Off
+;
+;758a : LIST ADD EX :  CommonVariableUpdate
+;758b :  Set : CommonVariableUpdate[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+;758c :  Set : CommonVariableUpdate[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+;758d :  Set : CommonVariableUpdate[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+;758e :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+;758f :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_Msg	: ##Download_TRANS_additionalledger+" Ledger Not Found"
+;	
+;	759 : End If
+
+	760		: End Walk
+	
+770 : If: (Not($$IsEmpty:##Download_TRANS_roundoffledger))
+
+
+780: INSERT COLLECTION OBJECT				: LEDGERENTRIES
+790: SET VALUE		: LedgerName			: "Round Off";##Download_TRANS_roundoffledger
+800: SET VALUE		: ISDEEMEDPOSITIVE		: No
+810: SET VALUE		: LEDGERFROMITEM		: No
+820: SET VALUE		: REMOVEZEROENTRIES		: No
+830: SET VALUE		: ISPARTYLEDGER			: No
+840: SET VALUE		: ISLASTDEEMEDPOSITIVE	: No
+850: SET VALUE		: ISCAPVATTAXALTERED	: No
+860: SET VALUE		: ISCAPVATNOTCLAIMED	: No
+870: SET VALUE		: Amount				: ##Download_TRANS_roundoffamount
+880: SET TARGET	: ..
+	
+890	:  Else
+	
+900 : Set File Log On
+910 : OPEN FILE : @@currentdate_LogFile : Text : Write
+920 : Write File Line: "*****************"
+930 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: Credit Note, Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+', Status: "'+##Download_TRANS_roundoffledger+'" Ledger Not Found'
+;	756 : Write File Line: "*****************"
+940 : Close Target File
+950 : Set File Log Off
+
+960 : LIST ADD EX :  CommonVariableUpdate
+970 :  Set : CommonVariableUpdate[$$LOOPINDEX].VRNO    			: ##Download_TRANS_invoicenumber
+980 :  Set : CommonVariableUpdate[$$LOOPINDEX].INVOICETYPES 		: ##Download_TRANS_VchType;$INVOICETYPES;;
+990 :  Set : CommonVariableUpdate[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+1000:  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_STATUS	: "Error"
+1010:  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_Msg		: ##Download_TRANS_roundoffledger+" Ledger Not Found"
+	
+1020 : End If
+
+
+
+	1030	: Create TARGET
+	
+	List Variable:CommonVariableUpdate
+	
+;	770 : Call:UpdateStatus:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+	
+	5800	: If	: $$LastResult
+
+	5810 	: Set File Log On
+	5820 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5830 	: Write File Line: "*****************"
+	5840 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: No - Voucher Type: Sales, Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+", Status: Imported Successfully"
+	5860 	: Close Target File
+	5870 	: Set File Log Off
+	
+;	Action:3063:Set:LastResultVar:$$LocaleString:"Voucher Number :"+$$LocaleString:$VRNO+"~"+$$LocaleString:"Voucher Type :"+$$LocaleString:##VoucherTypVar+"~"/*+##VoucherNoVar+"~"*/+$$LocaleString:"Voucher Date :"+$$LocaleString:$VRDATE+"~"+$$LocaleString:"Success"
+
+5871 : LIST ADD EX :  CommonVariableUpdate
+5872 :  Set : CommonVariableUpdate[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+5873 :  Set : CommonVariableUpdate[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+5874 :  Set : CommonVariableUpdate[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+5875 :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_STATUS: "Success"
+5875f :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_Msg	: ""
+
+	5880	: Else
+
+	5910 	: Set File Log On
+	5920 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5930 	: Write File Line: "*****************"
+	5940 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: Sales, Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+", Status: "+$$LastError
+	5960 	: Close Target File
+	5970 	: Set File Log Off
+	
+5971 : LIST ADD EX :  CommonVariableUpdate
+5972 :  Set : CommonVariableUpdate[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+5973 :  Set : CommonVariableUpdate[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+5974 :  Set : CommonVariableUpdate[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+5975 :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+5975f :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_Msg	: $$LastError
+	
+	5980	: End if
+	
+	6001: Else
+
+	6002 : Set File Log On
+	6003 : OPEN FILE : @@currentdate_LogFile : Text : Write
+	6004 : Write File Line: "*****************"
+	6005 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: Sales, Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+", Status: Invoice Number Already Exist"
+	6006 : Close Target File
+	6007 : Set File Log Off
+	
+6007a : LIST ADD EX :  CommonVariableUpdate
+6007b :  Set : CommonVariableUpdate[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+6007c :  Set : CommonVariableUpdate[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+6007d :  Set : CommonVariableUpdate[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+6007e :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+6007f :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_Msg	: ##Download_TRANS_invoicenumber+" Invoice Number Already Exist"
+	  
+	6008 : End If
+	
+;	6081:  Else
+;	
+;	6082 : Set File Log On
+;	6083 : OPEN FILE : @@currentdate_LogFile : Text : Write
+;	6084 : Write File Line: "*****************"
+;	6085 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: Sales, Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+', Status: "'+##Download_TRANS_customername+'" Ledger Not Found'
+;;	6086 : Write File Line: "*****************"
+;	6087 : Close Target File
+;	6088 : Set File Log Off
+;	
+;6088a : LIST ADD EX :  CommonVariableUpdate
+;6088b :  Set : CommonVariableUpdate[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+;6088c :  Set : CommonVariableUpdate[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+;6088d :  Set : CommonVariableUpdate[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+;6088e :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+;6088f :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_Msg	: ##Download_TRANS_customername+" Ledger Not Found"
+;	
+;	6089 : End If
+	
+	7770		: End Walk
+	
+	7780:  Else
+	
+	7790 : Set File Log On
+	7800 : OPEN FILE : @@currentdate_LogFile : Text : Write
+	7810 : Write File Line: "*****************"
+	7820 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Voucher Type: Sales, Voucher Number: "+##Download_TRANS_invoicenumber+", Company Code: "+##Download_TRANS_tallycode+', Status: Company Code Not Found'
+;	7830 : Write File Line: "*****************"
+	7840 : Close Target File
+	7850 : Set File Log Off
+	
+7850a : LIST ADD EX :  CommonVariableUpdate
+7850b :  Set : CommonVariableUpdate[$$LOOPINDEX].VRNO    		: ##Download_TRANS_invoicenumber
+7850c :  Set : CommonVariableUpdate[$$LOOPINDEX].INVOICETYPES 	: ##Download_TRANS_VchType;$INVOICETYPES;;
+7850d :  Set : CommonVariableUpdate[$$LOOPINDEX].VRDATE    		: ##Download_TRANS_invoicedate;$VRDATE
+7850e :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_STATUS: "Error"
+7850f :  Set : CommonVariableUpdate[$$LOOPINDEX].APIRESULT_Msg	: "Company Code Not Found"
+	
+	7860 : End If
+	
+	7870		: End Walk
+
+	7900		: Call:UpdateStatusPurchase:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate
+;	Call	: SalesImportFunction:##Download_TRANS_invoicenumber:##Download_TRANS_invoicedate:##Download_TRANS_salesledger
+
+;[Variable:CommonVariableUpdate]
+;
+;Variables:VRNO    			:String
+;Variables:APIRESULT_Msg		:String
+;Variables:INVOICETYPES 		:String
+;Variables:VRDATE    		:String
+;Variables:APIRESULT_STATUS	:String
+
+
+[Function: PurchaseCustomerLedgerCreate]
+	
+	283		: NEW OBJECT	: Ledger	
+	
+	284		:	SET VALUE	: Name		: ##Download_TRANS_customername
+	285		:	SET VALUE	: Parent	: "Sundry Creditors"
+	
+
+
+	
+	290		:   Insert Collection Object: LEDMAILINGDETAILS
+	
+	291		:   Set Value:APPLICABLEFROM:@@BooksFromDate;"1-Apr-21"
+;
+	291a		: 	Set Value	: MAILINGNAME	: ##ledgermailing
+	291b		:   Set Value:PINCODE:##ledgerpincode
+	291c		: 	Set Value:STATE:##ledgerstate
+	291d	: 	Set Value:COUNTRY:##ledgercountry
+;;	
+;;	
+	291e		:   Insert Collection Object: ADDRESS
+	
+	291f		: 	Set Value	: ADDRESS	: ##ledgeraddress
+	
+	291g		: 	Set Target:..
+	
+	291h		: 	Set Target:..
+
+
+
+
+
+	
+	292	: 	Set Value	: CountryofResidence			: ##Download_TRANS_country
+	293	: 	Set Value	: PRIORSTATENAME			: ##Download_TRANS_Byr_state
+	294	: 	Set Value	: PINCODE				: ""
+	295	: 	Set Value	: LEDGERMOBILE			: ""
+	296	: 	Set Value	: EMAIL					: ""
+	297	: 	Set Value	: PARTYGSTIN			: ##Download_TRANS_Byr_gstinnumber
+	298	: 	Set Value	: INCOMETAXNUMBER		: ""
+	299	: 	Set Value	: PRIORSTATENAME		: ##Download_TRANS_Byr_state
+	300	: 	Set Value	: GSTREGISTRATIONTYPE	: ""
+	301	: 	Set Value	: VATDEALERTYPE			: ""
+	
+	302	:   Insert Collection Object: PAYMENTDETAILS
+	
+	303	: 	Set Value	: PAYMENTFAVOURING			: ""
+	304	: 	Set Value	: ACCOUNTNUMBER				: ""
+	305	: 	Set Value	: IFSCODE					: ""
+	306	: 	Set Value	: BANKNAME					: ""
+	307	: 	Set Value	: TRANSACTIONNAME			: ""
+	308	: 	Set Value	: TRANSACTIONNAME			: ""
+	309	: 	Set Value	: SETASDEFAULT				: ""
+	310	: 	Set Value	: DEFAULTTRANSACTIONTYPE	: ""
+
+	311		: 	Set Target:..
+	
+	
+	312	:   Insert Collection Object: LANGUAGENAME	
+
+	313	:	SET VALUE	: Name		: ""
+
+	314 	: Set Target:..
+
+	315 	: Set Target:..
+
+	316	: Accept Alter
+	
+
+[Function: PurchaseAccountLedgerCreate]
+	
+	100	: NEW OBJECT	: Ledger	
+	110		:	SET VALUE	: Name				: ##Download_TRANS_salesledger
+	120		:	SET VALUE	: Parent			: "Purchase Accounts"
+	130		:	SET VALUE	: GSTAPPLICABLE		: " Applicable"
+	140		:	SET VALUE	: GSTTYPEOFSUPPLY	: "Goods"
+	150		:	SET VALUE	: SERVICECATEGORY	: " Applicable"
+;	160		:   Insert Collection Object: MAILINGNAME
+;	170		: 	Set Value	: MAILINGNAME	: ##Download_TRANS_salesledger
+;	180		: 	Set Target:..
+	190		:   Insert Collection Object: LANGUAGENAME	
+	200		:	SET VALUE	: Name		: ""
+	210 	: Set Target:..
+	220 	: Set Target:..
+	230	: Create Target
+	
+[Function: PurchaseStockItemCreate]
+	
+3100	: NEW OBJECT	: Stock Item
+	
+	3110		:	SET VALUE	: Name		: ##Download_TRANS_product
+	3120		:	SET VALUE	: Parent	: if NOT $$IsEmpty:##Download_TRANS_parent Then ##Download_TRANS_parent Else " Primary"
+
+	3130	: Insert Collection Object: LANGUAGENAME	
+
+	3140		:	SET VALUE	: Name		: ""
+
+	3150  	: Set Target:..
+	
+	3160	: Insert Collection Object: MAILINGNAME	
+
+	3170		:	SET VALUE	: MAILINGNAME		: if NOT $$IsEmpty:##Download_TRANS_partno Then ##Download_TRANS_partno Else	""
+
+	3180  	: Set Target:..
+	
+	3190		:	SET VALUE	: BASEUNITS		: ##Download_TRANS_unit
+	3200		:	SET VALUE	: VATBASEUNIT	: ##Download_TRANS_unit
+	3210		:	SET VALUE	: GSTAPPLICABLE	: " Applicable";" Not Applicable"
+	
+	3220	: 	Insert Collection Object: GSTDETAILS
+	
+	3230		: 	Set Value	: HSN			: ##Download_TRANS_productdescription
+	3240		: 	Set Value	: ApplicableFrom: ##SVCurrentDate
+	3250		: 	Set Value	: TAXABILITY	: "Taxable";if Not $$IsEmpty:##STKITEMproducttaxable Then ##STKITEMproducttaxable Else " Unknown"
+	3260		: 	Set Value	: HSNCODE		: if Not $$IsEmpty:##Download_TRANS_producthsn Then ##Download_TRANS_producthsn Else ""
+	
+	3270	: 	Insert Collection Object: STATEWISEDETAILS
+	
+	3280		:	Set Value	: StateName	: $$SysName:Any
+	
+	3290	: 	Insert Collection Object: RATEDETAILS
+	
+	3300		: 	Set Value	: GSTRATEDUTYHEAD		: "Integrated Tax"
+    3310		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	3320		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##Download_TRANS_productigstpercentage Then ##Download_TRANS_productigstpercentage Else ""
+	
+	3330  	: Set Target:..
+		
+	3340	: 	Insert Collection Object: RATEDETAILS
+	
+	3350		: 	Set Value	: GSTRATEDUTYHEAD		: "Central Tax"
+    3360		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	3370		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##Download_TRANS_productcgstpercentage Then ##Download_TRANS_productcgstpercentage Else ""
+	
+	3380  	: Set Target:..
+	
+	3390	: 	Insert Collection Object: RATEDETAILS
+	
+	3400		: 	Set Value	: GSTRATEDUTYHEAD		: "State Tax"
+    3410		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	3420		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##Download_TRANS_productsgstpercentage Then ##Download_TRANS_productsgstpercentage Else ""
+	
+	3430  	: Set Target:..
+	
+	3440	: 	Insert Collection Object: RATEDETAILS
+	
+	3450		: 	Set Value	: GSTRATEDUTYHEAD		: "Cess"
+    3460		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	3470		: 	Set Value	: GSTRATE				: "";if Not $$IsEmpty:##STKITEMproductcess Then ##STKITEMproductcess Else ""
+	
+	3480  	: Set Target:..
+	
+;	4210	: Walk Collection	: 	productsellingdetails
+;	
+;	4220	: Set		: STKITEMsellingdate			: "";$$LocaleString:$sellingdate				
+;	4230	: Set		: STKITEMsellingrate			: "";$$LocaleString:$sellingrate				
+;	
+;	4240	: Insert Collection Object: STANDARDPRICELIST	
+;
+;	4250		:	SET VALUE	: Date		: "";##STKITEMsellingdate
+;;	4260		:	SET VALUE	: Rate		: $$TgtObject:$$AsRate:##STKITEMsellingrate
+;	
+;	4270  	: Set Target:..
+;
+;
+;	4280	: End Walk
+	
+;	4290	: Walk Collection	: 	productcostdetails
+;	
+;	4300	: Set		: STKITEMcostdate				: "";$$LocaleString:$costdate				
+;	4310	: Set		: STKITEMcostrate				: "";$$LocaleString:$costrate				
+;	
+;	4320	: Insert Collection Object: StandardCostList	
+;	
+;	4330		:	SET VALUE	: Date		: "";##STKITEMcostdate
+;;	4350		:	SET VALUE	: Rate		: ($$TgtObject:($$AsRate:##STKITEMcostrate))
+;
+;	4360  	: Set Target:..
+;	
+;	4370	: End Walk
+	
+	4380  	: Set Target:..
+	
+	5765	: Accept Alter
+	
+[Function: PurchaseGSTLedgerCreate]
+	
+	100	: NEW OBJECT	: Ledger	
+	110		:	SET VALUE	: Name				: ##Download_TRANS_additionalledger
+	120		:	SET VALUE	: Parent			: "Duties & Taxes"
+	130		:	SET VALUE	: TAXTYPE			: "GST"
+	140		:	SET VALUE	: GSTDUTYHEAD		: If ##Download_TRANS_additionalledger Contains "CGST" Then +
+											      "Central Tax" Else If ##Download_TRANS_additionalledger Contains "SGST" +
+												  Then "State Tax" Else If ##Download_TRANS_additionalledger Contains "IGST" +
+												  Then "Integrated Tax" Else ""
+	150		:	SET VALUE	: SERVICECATEGORY	: " Not Applicable"
+	160		:   Insert Collection Object: MAILINGNAME
+	170		: 	Set Value	: MAILINGNAME	: ##Download_TRANS_additionalledger
+	180		: 	Set Target:..
+	190		:   Insert Collection Object: LANGUAGENAME	
+	200		:	SET VALUE	: Name		: ""
+	210 	: Set Target:..
+	220 	: Set Target:..
+	230	: Create Target
+
+[Collection:CheckSalesVchAvailabilitPurchase]
+
+	Type			: Vouchers	: VoucherType
+	
+	Child Of		: ##Download_TRANS_VchType
+	Native Method	: VoucherNumber,VoucherTypeName,MasterID
+	Aggr Method		: LastVoucherNumber1  : Last : $VoucherNumber
+	Search Key		: $VoucherNumber+$$String:##Download_TRANS_VchType
+
+
+
+
+
+/*
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;  Receipt Note ;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[Function: ALter receipt Voucher]
+	Variable	: Receipt_company_code		: String
+	Variable	: Receipt_tally_serial		: String
+	Variable	: Receipt_date				: String
+	
+	Variable	: Receipt_Invoice_no		: String
+	Variable	: Receipt_Invoice_date		: String
+	Variable	: Receipt_voucher_type		: String
+	Variable	: Receipt_narration			: String	
+	Variable	: Receipt_party_code		: String
+	Variable	: Receipt_party_name		: String
+	Variable	: Receipt_country			: String
+	Variable	: Receipt_state				: String
+;    Variable	: Receipt_GSTIN_UIN			: String
+
+
+														
+	Variable	: Receipt_SEVANAME 			: String
+	Variable	: Receipt_CODE				: String
+	Variable	: Receipt_DRCR				: String
+	Variable	: Receipt_AMOUNT			: String
+	
+	Variable	: Receiptdr_PAYMENTMODE 			: String
+	Variable	: Receiptdr_CODE				: String
+	Variable	: Receiptdr_DRCR				: String
+	Variable	: Receiptdr_AMOUNT			: String
+	 
+
+Variable	: ProgressCount							: Number
+	Variable	: TotalSales 							: Number	: 1
+	
+	Variable	: PLMasterID,PLGUID,DateSys					: String
+	
+
+
+	
+	List Variable	: CommonVariableUpdate
+	
+	00	: SET	: DateSys	: $$DDMMYYYYDateFormat:##walkaroosales_date1:"/"
+;				05: Msg Box: hi:##DateSys
+
+	10	: SET	: ProgressCount	: 1
+							
+	20 	: If: (##TotalSales > 0)
+
+	30	: Query Box	: "Do you want to \n Download  [Counter - Receipts] ?": Yes: No	
+	
+	40	: If	: $$LastResult
+
+	50	: If	: ($$IsInternetActive)
+	
+	60	: If 	: NOT $$IsEmpty:$$LicenseInfo:SerialNumber
+	
+	
+;	70		: Call				: 	LedgerCreationFunction
+	
+	
+	
+	90		: Walk Collection	: 	Download_TRANS_URLReceipt
+	
+	92		: Set	: Receipt_Company_Code			: $$LocaleString:$company_code	
+	94		: Set	: Receipt_tally_serial			: $$LocaleString:$tally_serial	
+	98		: Set	: Receipt_date					: $$LocaleString:$date
+	
+	99		: If	: ##Receipt_Company_Code=$SaiCompanycode:Company:##SVCurrentCompany
+
+	
+	100: Walk Collection: invoice_info
+
+		
+	150		: Set	: Receipt_Invoice_no		: $$LocaleString:$Invoice_no	
+	160		: Set	: Receipt_Invoice_date		:$$LocaleString:$Invoice_date;$$StringFindAndReplace:$Invoice_date:"\":"";"10/07/2024";$invoicedate; $$LocaleString:$$LocaleString:$$DDMMYYYYDateFormat:$invoicedate:"/"	;$Invoice_date	
+	170		: Set	: Receipt_voucher_type		: $$LocaleString:$VIMTRANSValueRecVCHTypesai:Company:##SVCurrentCompany;$voucher_type	
+	180		: Set	: Receipt_narration			: $$LocaleString:$narration		
+	180a	: Set	: Receipt_party_code		: $$LocaleString:$party_code	
+	181		: Set	: Receipt_party_name		: $$LocaleString:$party_name	
+	182		: Set	: Receipt_country			: $$LocaleString:$country		
+	183		: Set	: Receipt_state				: $$LocaleString:$state			
+;	184		: Set	: Receipt_GSTIN_UIN			: $$LocaleString:$GSTIN_UIN		GSTIN_UIN
+	
+	
+	
+
+190 	: Delete File :@@Receiptalter
+200 	: Delete File :@@Receiptalter
+	
+210 	: Set File Log On
+	
+220 	: OPEN FILE : @@Receiptalter : Text : Write
+
+
+
+223 : Write File Line:"<ENVELOPE>"						
+223 : Write File Line:" <HEADER>"
+223 : Write File Line:"  <TALLYREQUEST>Import Data</TALLYREQUEST>"
+223 : Write File Line:" </HEADER>"
+223 : Write File Line:" <BODY>"
+223 : Write File Line:"  <IMPORTDATA>"
+223 : Write File Line:"   <REQUESTDESC>"
+223 : Write File Line:"    <REPORTNAME>Vouchers</REPORTNAME>"
+223 : Write File Line:"    <STATICVARIABLES>"
+223 : Write File Line:"     <SVCURRENTCOMPANY>South Shirdi Sai Pooja LLP</SVCURRENTCOMPANY>"
+223 : Write File Line:"    </STATICVARIABLES>"
+223 : Write File Line:"   </REQUESTDESC>"
+223 : Write File Line:"   <REQUESTDATA>"
+223 : Write File Line:"    <TALLYMESSAGE xmlns:UDF='TallyUDF'>"
+223 : Write File Line:"     <VOUCHER REMOTEID='8cb03d0d-efc9-48c7-a38a-662c6d8c1bf6-00016f52' VCHKEY='8cb03d0d-efc9-48c7-a38a-662c6d8c1bf6-0000b27c:00000010' VCHTYPE='Receipt' ACTION='Create' OBJVIEW='Accounting Voucher View'>"
+223 : Write File Line:"      <OLDAUDITENTRYIDS.LIST TYPE='Number'>"
+223 : Write File Line:"       <OLDAUDITENTRYIDS>-1</OLDAUDITENTRYIDS>"
+223 : Write File Line:"      </OLDAUDITENTRYIDS.LIST>"
+223 : Write File Line:"      <DATE>20250205</DATE>"
+223 : Write File Line:"      <VCHSTATUSDATE>20250205</VCHSTATUSDATE>"
+223 : Write File Line:"      <GUID>8cb03d0d-efc9-48c7-a38a-662c6d8c1bf6-00016f52</GUID>"
+223 : Write File Line:"      <NARRATION>Auto-Created against InvNo: SSSP/017510/S1 </NARRATION>"
+223 : Write File Line:"      <ENTEREDBY>amutha</ENTEREDBY>"
+223 : Write File Line:"      <OBJECTUPDATEACTION>Create</OBJECTUPDATEACTION>"
+223 : Write File Line:"      <GSTREGISTRATION TAXTYPE='GST' TAXREGISTRATION='33AFAFS9328A1ZA'>Tamil Nadu Registration</GSTREGISTRATION>"
+223 : Write File Line:"      <CMPGSTIN>33AFAFS9328A1ZA</CMPGSTIN>"
+223 : Write File Line:"      <VOUCHERTYPENAME>Receipt</VOUCHERTYPENAME>"
+223 : Write File Line:"      <PARTYLEDGERNAME>0B2C Sales</PARTYLEDGERNAME>"
+223 : Write File Line:"      <VOUCHERNUMBER>46379</VOUCHERNUMBER>"
+223 : Write File Line:"      <CMPGSTREGISTRATIONTYPE>Regular</CMPGSTREGISTRATIONTYPE>"
+223 : Write File Line:"      <CMPGSTSTATE>Tamil Nadu</CMPGSTSTATE>"
+223 : Write File Line:"      <NUMBERINGSTYLE>Auto Retain</NUMBERINGSTYLE>"
+223 : Write File Line:"      <CSTFORMISSUETYPE>&#4; Not Applicable</CSTFORMISSUETYPE>"
+223 : Write File Line:"      <CSTFORMRECVTYPE>&#4; Not Applicable</CSTFORMRECVTYPE>"
+223 : Write File Line:"      <FBTPAYMENTTYPE>Default</FBTPAYMENTTYPE>"
+223 : Write File Line:"      <PERSISTEDVIEW>Accounting Voucher View</PERSISTEDVIEW>"
+223 : Write File Line:"      <VCHSTATUSTAXADJUSTMENT>Default</VCHSTATUSTAXADJUSTMENT>"
+223 : Write File Line:"      <VCHSTATUSVOUCHERTYPE>Receipt</VCHSTATUSVOUCHERTYPE>"
+223 : Write File Line:"      <VCHSTATUSTAXUNIT>Tamil Nadu Registration</VCHSTATUSTAXUNIT>"
+223 : Write File Line:"      <VCHGSTCLASS>&#4; Not Applicable</VCHGSTCLASS>"
+223 : Write File Line:"      <VCHENTRYMODE>Double Entry</VCHENTRYMODE>"
+223 : Write File Line:"      <DIFFACTUALQTY>No</DIFFACTUALQTY>"
+223 : Write File Line:"      <ISMSTFROMSYNC>No</ISMSTFROMSYNC>"
+223 : Write File Line:"      <ISDELETED>No</ISDELETED>"
+223 : Write File Line:"      <ISSECURITYONWHENENTERED>Yes</ISSECURITYONWHENENTERED>"
+223 : Write File Line:"      <ASORIGINAL>No</ASORIGINAL>"
+223 : Write File Line:"      <AUDITED>No</AUDITED>"
+223 : Write File Line:"      <ISCOMMONPARTY>No</ISCOMMONPARTY>"
+223 : Write File Line:"      <FORJOBCOSTING>No</FORJOBCOSTING>"
+223 : Write File Line:"      <ISOPTIONAL>No</ISOPTIONAL>"
+223 : Write File Line:"      <EFFECTIVEDATE>20250205</EFFECTIVEDATE>"
+223 : Write File Line:"      <USEFOREXCISE>No</USEFOREXCISE>"
+223 : Write File Line:"      <ISFORJOBWORKIN>No</ISFORJOBWORKIN>"
+223 : Write File Line:"      <ALLOWCONSUMPTION>No</ALLOWCONSUMPTION>"
+223 : Write File Line:"      <USEFORINTEREST>No</USEFORINTEREST>"
+223 : Write File Line:"      <USEFORGAINLOSS>No</USEFORGAINLOSS>"
+223 : Write File Line:"      <USEFORGODOWNTRANSFER>No</USEFORGODOWNTRANSFER>"
+223 : Write File Line:"      <USEFORCOMPOUND>No</USEFORCOMPOUND>"
+223 : Write File Line:"      <USEFORSERVICETAX>No</USEFORSERVICETAX>"
+223 : Write File Line:"      <ISREVERSECHARGEAPPLICABLE>No</ISREVERSECHARGEAPPLICABLE>"
+223 : Write File Line:"      <ISSYSTEM>No</ISSYSTEM>"
+223 : Write File Line:"      <ISFETCHEDONLY>No</ISFETCHEDONLY>"
+223 : Write File Line:"      <ISGSTOVERRIDDEN>No</ISGSTOVERRIDDEN>"
+223 : Write File Line:"      <ISCANCELLED>No</ISCANCELLED>"
+223 : Write File Line:"      <ISONHOLD>No</ISONHOLD>"
+223 : Write File Line:"      <ISSUMMARY>No</ISSUMMARY>"
+223 : Write File Line:"      <ISECOMMERCESUPPLY>No</ISECOMMERCESUPPLY>"
+223 : Write File Line:"      <ISBOENOTAPPLICABLE>No</ISBOENOTAPPLICABLE>"
+223 : Write File Line:"      <ISGSTSECSEVENAPPLICABLE>No</ISGSTSECSEVENAPPLICABLE>"
+223 : Write File Line:"      <IGNOREEINVVALIDATION>No</IGNOREEINVVALIDATION>"
+223 : Write File Line:"      <CMPGSTISOTHTERRITORYASSESSEE>No</CMPGSTISOTHTERRITORYASSESSEE>"
+223 : Write File Line:"      <PARTYGSTISOTHTERRITORYASSESSEE>No</PARTYGSTISOTHTERRITORYASSESSEE>"
+223 : Write File Line:"      <IRNJSONEXPORTED>No</IRNJSONEXPORTED>"
+223 : Write File Line:"      <IRNCANCELLED>No</IRNCANCELLED>"
+223 : Write File Line:"      <IGNOREGSTCONFLICTINMIG>No</IGNOREGSTCONFLICTINMIG>"
+223 : Write File Line:"      <ISOPBALTRANSACTION>No</ISOPBALTRANSACTION>"
+223 : Write File Line:"      <IGNOREGSTFORMATVALIDATION>No</IGNOREGSTFORMATVALIDATION>"
+223 : Write File Line:"      <ISELIGIBLEFORITC>Yes</ISELIGIBLEFORITC>"
+223 : Write File Line:"      <IGNOREGSTOPTIONALUNCERTAIN>No</IGNOREGSTOPTIONALUNCERTAIN>"
+223 : Write File Line:"      <UPDATESUMMARYVALUES>No</UPDATESUMMARYVALUES>"
+223 : Write File Line:"      <ISEWAYBILLAPPLICABLE>No</ISEWAYBILLAPPLICABLE>"
+223 : Write File Line:"      <ISDELETEDRETAINED>No</ISDELETEDRETAINED>"
+223 : Write File Line:"      <ISNULL>No</ISNULL>"
+223 : Write File Line:"      <ISEXCISEVOUCHER>No</ISEXCISEVOUCHER>"
+223 : Write File Line:"      <EXCISETAXOVERRIDE>No</EXCISETAXOVERRIDE>"
+223 : Write File Line:"      <USEFORTAXUNITTRANSFER>No</USEFORTAXUNITTRANSFER>"
+223 : Write File Line:"      <ISEXER1NOPOVERWRITE>No</ISEXER1NOPOVERWRITE>"
+223 : Write File Line:"      <ISEXF2NOPOVERWRITE>No</ISEXF2NOPOVERWRITE>"
+223 : Write File Line:"      <ISEXER3NOPOVERWRITE>No</ISEXER3NOPOVERWRITE>"
+223 : Write File Line:"      <IGNOREPOSVALIDATION>No</IGNOREPOSVALIDATION>"
+223 : Write File Line:"      <EXCISEOPENING>No</EXCISEOPENING>"
+223 : Write File Line:"      <USEFORFINALPRODUCTION>No</USEFORFINALPRODUCTION>"
+223 : Write File Line:"      <ISTDSOVERRIDDEN>No</ISTDSOVERRIDDEN>"
+223 : Write File Line:"      <ISTCSOVERRIDDEN>No</ISTCSOVERRIDDEN>"
+223 : Write File Line:"      <ISTDSTCSCASHVCH>No</ISTDSTCSCASHVCH>"
+223 : Write File Line:"      <INCLUDEADVPYMTVCH>No</INCLUDEADVPYMTVCH>"
+223 : Write File Line:"      <ISSUBWORKSCONTRACT>No</ISSUBWORKSCONTRACT>"
+223 : Write File Line:"      <ISVATOVERRIDDEN>No</ISVATOVERRIDDEN>"
+223 : Write File Line:"      <IGNOREORIGVCHDATE>No</IGNOREORIGVCHDATE>"
+223 : Write File Line:"      <ISVATPAIDATCUSTOMS>No</ISVATPAIDATCUSTOMS>"
+223 : Write File Line:"      <ISDECLAREDTOCUSTOMS>No</ISDECLAREDTOCUSTOMS>"
+223 : Write File Line:"      <VATADVANCEPAYMENT>No</VATADVANCEPAYMENT>"
+223 : Write File Line:"      <VATADVPAY>No</VATADVPAY>"
+223 : Write File Line:"      <ISCSTDELCAREDGOODSSALES>No</ISCSTDELCAREDGOODSSALES>"
+223 : Write File Line:"      <ISVATRESTAXINV>No</ISVATRESTAXINV>"
+223 : Write File Line:"      <ISSERVICETAXOVERRIDDEN>No</ISSERVICETAXOVERRIDDEN>"
+223 : Write File Line:"      <ISISDVOUCHER>No</ISISDVOUCHER>"
+223 : Write File Line:"      <ISEXCISEOVERRIDDEN>No</ISEXCISEOVERRIDDEN>"
+223 : Write File Line:"      <ISEXCISESUPPLYVCH>No</ISEXCISESUPPLYVCH>"
+223 : Write File Line:"      <GSTNOTEXPORTED>No</GSTNOTEXPORTED>"
+223 : Write File Line:"      <IGNOREGSTINVALIDATION>No</IGNOREGSTINVALIDATION>"
+223 : Write File Line:"      <ISGSTREFUND>No</ISGSTREFUND>"
+223 : Write File Line:"      <OVRDNEWAYBILLAPPLICABILITY>No</OVRDNEWAYBILLAPPLICABILITY>"
+223 : Write File Line:"      <ISVATPRINCIPALACCOUNT>No</ISVATPRINCIPALACCOUNT>"
+223 : Write File Line:"      <VCHSTATUSISVCHNUMUSED>No</VCHSTATUSISVCHNUMUSED>"
+223 : Write File Line:"      <VCHGSTSTATUSISINCLUDED>No</VCHGSTSTATUSISINCLUDED>"
+223 : Write File Line:"      <VCHGSTSTATUSISUNCERTAIN>No</VCHGSTSTATUSISUNCERTAIN>"
+223 : Write File Line:"      <VCHGSTSTATUSISEXCLUDED>No</VCHGSTSTATUSISEXCLUDED>"
+223 : Write File Line:"      <VCHGSTSTATUSISAPPLICABLE>No</VCHGSTSTATUSISAPPLICABLE>"
+223 : Write File Line:"      <VCHGSTSTATUSISGSTR2BRECONCILED>No</VCHGSTSTATUSISGSTR2BRECONCILED>"
+223 : Write File Line:"      <VCHGSTSTATUSISGSTR2BONLYINPORTAL>No</VCHGSTSTATUSISGSTR2BONLYINPORTAL>"
+223 : Write File Line:"      <VCHGSTSTATUSISGSTR2BONLYINBOOKS>No</VCHGSTSTATUSISGSTR2BONLYINBOOKS>"
+223 : Write File Line:"      <VCHGSTSTATUSISGSTR2BMISMATCH>No</VCHGSTSTATUSISGSTR2BMISMATCH>"
+223 : Write File Line:"      <VCHGSTSTATUSISGSTR2BINDIFFPERIOD>No</VCHGSTSTATUSISGSTR2BINDIFFPERIOD>"
+223 : Write File Line:"      <VCHGSTSTATUSISRETEFFDATEOVERRDN>No</VCHGSTSTATUSISRETEFFDATEOVERRDN>"
+223 : Write File Line:"      <VCHGSTSTATUSISOVERRDN>No</VCHGSTSTATUSISOVERRDN>"
+223 : Write File Line:"      <VCHGSTSTATUSISSTATINDIFFDATE>No</VCHGSTSTATUSISSTATINDIFFDATE>"
+223 : Write File Line:"      <VCHGSTSTATUSISRETINDIFFDATE>No</VCHGSTSTATUSISRETINDIFFDATE>"
+223 : Write File Line:"      <VCHGSTSTATUSMAINSECTIONEXCLUDED>No</VCHGSTSTATUSMAINSECTIONEXCLUDED>"
+223 : Write File Line:"      <VCHGSTSTATUSISBRANCHTRANSFEROUT>No</VCHGSTSTATUSISBRANCHTRANSFEROUT>"
+223 : Write File Line:"      <VCHGSTSTATUSISSYSTEMSUMMARY>No</VCHGSTSTATUSISSYSTEMSUMMARY>"
+223 : Write File Line:"      <VCHSTATUSISUNREGISTEREDRCM>No</VCHSTATUSISUNREGISTEREDRCM>"
+223 : Write File Line:"      <VCHSTATUSISOPTIONAL>No</VCHSTATUSISOPTIONAL>"
+223 : Write File Line:"      <VCHSTATUSISCANCELLED>No</VCHSTATUSISCANCELLED>"
+223 : Write File Line:"      <VCHSTATUSISDELETED>No</VCHSTATUSISDELETED>"
+223 : Write File Line:"      <VCHSTATUSISOPENINGBALANCE>No</VCHSTATUSISOPENINGBALANCE>"
+223 : Write File Line:"      <VCHSTATUSISFETCHEDONLY>No</VCHSTATUSISFETCHEDONLY>"
+223 : Write File Line:"      <VCHGSTSTATUSISOPTIONALUNCERTAIN>No</VCHGSTSTATUSISOPTIONALUNCERTAIN>"
+223 : Write File Line:"      <PAYMENTLINKHASMULTIREF>No</PAYMENTLINKHASMULTIREF>"
+223 : Write File Line:"      <ISSHIPPINGWITHINSTATE>No</ISSHIPPINGWITHINSTATE>"
+223 : Write File Line:"      <ISOVERSEASTOURISTTRANS>No</ISOVERSEASTOURISTTRANS>"
+223 : Write File Line:"      <ISDESIGNATEDZONEPARTY>No</ISDESIGNATEDZONEPARTY>"
+223 : Write File Line:"      <HASCASHFLOW>Yes</HASCASHFLOW>"
+223 : Write File Line:"      <ISPOSTDATED>No</ISPOSTDATED>"
+223 : Write File Line:"      <USETRACKINGNUMBER>No</USETRACKINGNUMBER>"
+223 : Write File Line:"      <ISINVOICE>No</ISINVOICE>"
+223 : Write File Line:"      <MFGJOURNAL>No</MFGJOURNAL>"
+223 : Write File Line:"      <HASDISCOUNTS>No</HASDISCOUNTS>"
+223 : Write File Line:"      <ASPAYSLIP>No</ASPAYSLIP>"
+223 : Write File Line:"      <ISCOSTCENTRE>No</ISCOSTCENTRE>"
+223 : Write File Line:"      <ISSTXNONREALIZEDVCH>No</ISSTXNONREALIZEDVCH>"
+223 : Write File Line:"      <ISEXCISEMANUFACTURERON>No</ISEXCISEMANUFACTURERON>"
+223 : Write File Line:"      <ISBLANKCHEQUE>No</ISBLANKCHEQUE>"
+223 : Write File Line:"      <ISVOID>No</ISVOID>"
+223 : Write File Line:"      <ORDERLINESTATUS>No</ORDERLINESTATUS>"
+223 : Write File Line:"      <VATISAGNSTCANCSALES>No</VATISAGNSTCANCSALES>"
+223 : Write File Line:"      <VATISPURCEXEMPTED>No</VATISPURCEXEMPTED>"
+223 : Write File Line:"      <ISVATRESTAXINVOICE>No</ISVATRESTAXINVOICE>"
+223 : Write File Line:"      <VATISASSESABLECALCVCH>No</VATISASSESABLECALCVCH>"
+223 : Write File Line:"      <ISVATDUTYPAID>Yes</ISVATDUTYPAID>"
+223 : Write File Line:"      <ISDELIVERYSAMEASCONSIGNEE>No</ISDELIVERYSAMEASCONSIGNEE>"
+223 : Write File Line:"      <ISDISPATCHSAMEASCONSIGNOR>No</ISDISPATCHSAMEASCONSIGNOR>"
+223 : Write File Line:"      <ISDELETEDVCHRETAINED>No</ISDELETEDVCHRETAINED>"
+223 : Write File Line:"      <CHANGEVCHMODE>No</CHANGEVCHMODE>"
+223 : Write File Line:"      <RESETIRNQRCODE>No</RESETIRNQRCODE>"
+223 : Write File Line:"      <ALTERID> 97344</ALTERID>"
+223 : Write File Line:"      <MASTERID> 94034</MASTERID>"
+223 : Write File Line:"      <VOUCHERKEY>196245645688848</VOUCHERKEY>"
+223 : Write File Line:"      <VOUCHERRETAINKEY>185513</VOUCHERRETAINKEY>"
+223 : Write File Line:"      <VOUCHERNUMBERSERIES>Default</VOUCHERNUMBERSERIES>"
+223 : Write File Line:"      <UPDATEDDATETIME></UPDATEDDATETIME>"
+223 : Write File Line:"      <EWAYBILLDETAILS.LIST>      </EWAYBILLDETAILS.LIST>"
+223 : Write File Line:"      <EXCLUDEDTAXATIONS.LIST>      </EXCLUDEDTAXATIONS.LIST>"
+223 : Write File Line:"      <OLDAUDITENTRIES.LIST>      </OLDAUDITENTRIES.LIST>"
+223 : Write File Line:"      <ACCOUNTAUDITENTRIES.LIST>      </ACCOUNTAUDITENTRIES.LIST>"
+223 : Write File Line:"      <AUDITENTRIES.LIST>     </AUDITENTRIES.LIST>"
+223 : Write File Line:"      <DUTYHEADDETAILS.LIST>      </DUTYHEADDETAILS.LIST>"
+223 : Write File Line:"      <GSTADVADJDETAILS.LIST>      </GSTADVADJDETAILS.LIST>"
+223 : Write File Line:"      <CONTRITRANS.LIST>      </CONTRITRANS.LIST>"
+223 : Write File Line:"      <EWAYBILLERRORLIST.LIST>      </EWAYBILLERRORLIST.LIST>"
+223 : Write File Line:"      <IRNERRORLIST.LIST>      </IRNERRORLIST.LIST>"
+223 : Write File Line:"      <HARYANAVAT.LIST>      </HARYANAVAT.LIST>"
+223 : Write File Line:"      <SUPPLEMENTARYDUTYHEADDETAILS.LIST>      </SUPPLEMENTARYDUTYHEADDETAILS.LIST>"
+223 : Write File Line:"      <INVOICEDELNOTES.LIST>      </INVOICEDELNOTES.LIST>"
+223 : Write File Line:"      <INVOICEORDERLIST.LIST>      </INVOICEORDERLIST.LIST>"
+223 : Write File Line:"      <INVOICEINDENTLIST.LIST>      </INVOICEINDENTLIST.LIST>"
+223 : Write File Line:"      <ATTENDANCEENTRIES.LIST>      </ATTENDANCEENTRIES.LIST>"
+223 : Write File Line:"      <ORIGINVOICEDETAILS.LIST>      </ORIGINVOICEDETAILS.LIST>"
+223 : Write File Line:"      <INVOICEEXPORTLIST.LIST>      </INVOICEEXPORTLIST.LIST>"
+	  
+ 
+	1124a		: Walk Collection: receipts
+;	360a: Msg Box:hi:$invoicenumber 
+	
+
+;	370		: Call	: SalesLedgerMasterCreate
+	
+	1124b		: set	: Receipt_SEVANAME 				: $$LocaleString:$CODE+$$LocaleString:" "+$$LocaleString:"-"+$$LocaleString:" "+$$LocaleString:$SEVANAME
+	1124c		: set	: Receipt_CODE					: $$LocaleString:$CODE		
+	1124d		: set	: Receipt_DRCR					: $$LocaleString:$DRCR		
+	1124e		: set	: Receipt_AMOUNT				: $$LocaleString:$AMOUNT	
+;	1124e1:Msg Box:drcr:##Receipt_DRCR
+223 : Write File Line:"      <ALLLEDGERENTRIES.LIST>"
+223 : Write File Line:"       <OLDAUDITENTRYIDS.LIST TYPE='Number'>"
+223 : Write File Line:"        <OLDAUDITENTRYIDS>-1</OLDAUDITENTRYIDS>"
+223 : Write File Line:"       </OLDAUDITENTRYIDS.LIST>"
+223 : Write File Line:"       <LEDGERNAME>0B2C Sales</LEDGERNAME>"
+223 : Write File Line:"       <GSTCLASS>&#4; Not Applicable</GSTCLASS>"
+223 : Write File Line:"       <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>"
+223 : Write File Line:"       <LEDGERFROMITEM>No</LEDGERFROMITEM>"
+223 : Write File Line:"       <REMOVEZEROENTRIES>No</REMOVEZEROENTRIES>"
+223 : Write File Line:"       <ISPARTYLEDGER>Yes</ISPARTYLEDGER>"
+223 : Write File Line:"       <GSTOVERRIDDEN>No</GSTOVERRIDDEN>"
+223 : Write File Line:"       <ISGSTASSESSABLEVALUEOVERRIDDEN>No</ISGSTASSESSABLEVALUEOVERRIDDEN>"
+223 : Write File Line:"       <STRDISGSTAPPLICABLE>No</STRDISGSTAPPLICABLE>"
+223 : Write File Line:"       <STRDGSTISPARTYLEDGER>No</STRDGSTISPARTYLEDGER>"
+223 : Write File Line:"       <STRDGSTISDUTYLEDGER>No</STRDGSTISDUTYLEDGER>"
+223 : Write File Line:"       <CONTENTNEGISPOS>No</CONTENTNEGISPOS>"
+223 : Write File Line:"       <ISLASTDEEMEDPOSITIVE>No</ISLASTDEEMEDPOSITIVE>"
+223 : Write File Line:"       <ISCAPVATTAXALTERED>No</ISCAPVATTAXALTERED>"
+223 : Write File Line:"       <ISCAPVATNOTCLAIMED>No</ISCAPVATNOTCLAIMED>"
+223 : Write File Line:"       <AMOUNT>660.00</AMOUNT>"
+223 : Write File Line:"       <SERVICETAXDETAILS.LIST>       </SERVICETAXDETAILS.LIST>"
+223 : Write File Line:"       <BANKALLOCATIONS.LIST>       </BANKALLOCATIONS.LIST>"
+223 : Write File Line:"       <BILLALLOCATIONS.LIST>"
+223 : Write File Line:"        <NAME>   </NAME>"
+223 : Write File Line:"        <BILLTYPE>New Ref</BILLTYPE>"
+223 : Write File Line:"        <TDSDEDUCTEEISSPECIALRATE>No</TDSDEDUCTEEISSPECIALRATE>"
+223 : Write File Line:"        <AMOUNT>660.00</AMOUNT>"
+223 : Write File Line:"        <INTERESTCOLLECTION.LIST>        </INTERESTCOLLECTION.LIST>"
+223 : Write File Line:"        <STBILLCATEGORIES.LIST>        </STBILLCATEGORIES.LIST>"
+223 : Write File Line:"       </BILLALLOCATIONS.LIST>"
+223 : Write File Line:"       <INTERESTCOLLECTION.LIST>       </INTERESTCOLLECTION.LIST>"
+223 : Write File Line:"       <OLDAUDITENTRIES.LIST>       </OLDAUDITENTRIES.LIST>"
+223 : Write File Line:"       <ACCOUNTAUDITENTRIES.LIST>       </ACCOUNTAUDITENTRIES.LIST>"
+223 : Write File Line:"       <AUDITENTRIES.LIST>       </AUDITENTRIES.LIST>"
+223 : Write File Line:"       <INPUTCRALLOCS.LIST>       </INPUTCRALLOCS.LIST>"
+223 : Write File Line:"       <DUTYHEADDETAILS.LIST>       </DUTYHEADDETAILS.LIST>"
+223 : Write File Line:"       <EXCISEDUTYHEADDETAILS.LIST>       </EXCISEDUTYHEADDETAILS.LIST>"
+223 : Write File Line:"       <RATEDETAILS.LIST>       </RATEDETAILS.LIST>"
+223 : Write File Line:"       <SUMMARYALLOCS.LIST>       </SUMMARYALLOCS.LIST>"
+223 : Write File Line:"       <CENVATDUTYALLOCATIONS.LIST>       </CENVATDUTYALLOCATIONS.LIST>"
+223 : Write File Line:"       <STPYMTDETAILS.LIST>       </STPYMTDETAILS.LIST>"
+223 : Write File Line:"       <EXCISEPAYMENTALLOCATIONS.LIST>       </EXCISEPAYMENTALLOCATIONS.LIST>"
+223 : Write File Line:"       <TAXBILLALLOCATIONS.LIST>       </TAXBILLALLOCATIONS.LIST>"
+223 : Write File Line:"       <TAXOBJECTALLOCATIONS.LIST>       </TAXOBJECTALLOCATIONS.LIST>"
+223 : Write File Line:"       <TDSEXPENSEALLOCATIONS.LIST>       </TDSEXPENSEALLOCATIONS.LIST>"
+223 : Write File Line:"       <VATSTATUTORYDETAILS.LIST>       </VATSTATUTORYDETAILS.LIST>"
+223 : Write File Line:"       <COSTTRACKALLOCATIONS.LIST>       </COSTTRACKALLOCATIONS.LIST>"
+223 : Write File Line:"       <REFVOUCHERDETAILS.LIST>       </REFVOUCHERDETAILS.LIST>"
+223 : Write File Line:"       <INVOICEWISEDETAILS.LIST>       </INVOICEWISEDETAILS.LIST>"
+223 : Write File Line:"       <VATITCDETAILS.LIST>       </VATITCDETAILS.LIST>"
+223 : Write File Line:"       <ADVANCETAXDETAILS.LIST>       </ADVANCETAXDETAILS.LIST>"
+223 : Write File Line:"       <TAXTYPEALLOCATIONS.LIST>       </TAXTYPEALLOCATIONS.LIST>"
+223 : Write File Line:"      </ALLLEDGERENTRIES.LIST>"
+223 : Write File Line:"      <ALLLEDGERENTRIES.LIST>"
+223 : Write File Line:"       <OLDAUDITENTRYIDS.LIST TYPE='Number'>"
+223 : Write File Line:"        <OLDAUDITENTRYIDS>-1</OLDAUDITENTRYIDS>"
+223 : Write File Line:"       </OLDAUDITENTRYIDS.LIST>"
+223 : Write File Line:"       <LEDGERNAME>G Pay Shift 1</LEDGERNAME>"
+223 : Write File Line:"       <GSTCLASS>&#4; Not Applicable</GSTCLASS>"
+223 : Write File Line:"       <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>"
+223 : Write File Line:"       <LEDGERFROMITEM>No</LEDGERFROMITEM>"
+223 : Write File Line:"       <REMOVEZEROENTRIES>No</REMOVEZEROENTRIES>"
+223 : Write File Line:"       <ISPARTYLEDGER>Yes</ISPARTYLEDGER>"
+223 : Write File Line:"       <GSTOVERRIDDEN>No</GSTOVERRIDDEN>"
+223 : Write File Line:"       <ISGSTASSESSABLEVALUEOVERRIDDEN>No</ISGSTASSESSABLEVALUEOVERRIDDEN>"
+223 : Write File Line:"       <STRDISGSTAPPLICABLE>No</STRDISGSTAPPLICABLE>"
+223 : Write File Line:"       <STRDGSTISPARTYLEDGER>No</STRDGSTISPARTYLEDGER>"
+223 : Write File Line:"       <STRDGSTISDUTYLEDGER>No</STRDGSTISDUTYLEDGER>"
+223 : Write File Line:"       <CONTENTNEGISPOS>No</CONTENTNEGISPOS>"
+223 : Write File Line:"       <ISLASTDEEMEDPOSITIVE>Yes</ISLASTDEEMEDPOSITIVE>"
+223 : Write File Line:"       <ISCAPVATTAXALTERED>No</ISCAPVATTAXALTERED>"
+223 : Write File Line:"       <ISCAPVATNOTCLAIMED>No</ISCAPVATNOTCLAIMED>"
+223 : Write File Line:"       <AMOUNT>-660.00</AMOUNT>"
+223 : Write File Line:"       <SERVICETAXDETAILS.LIST>       </SERVICETAXDETAILS.LIST>"
+223 : Write File Line:"       <BANKALLOCATIONS.LIST>"
+223 : Write File Line:"        <DATE>20250205</DATE>"
+223 : Write File Line:"        <INSTRUMENTDATE>20250205</INSTRUMENTDATE>"
+223 : Write File Line:"        <NAME>9ac1ef9a-6b0a-4c13-bfc6-e15642b5ef86</NAME>"
+223 : Write File Line:"        <TRANSACTIONTYPE>Others</TRANSACTIONTYPE>"
+223 : Write File Line:"        <PAYMENTFAVOURING>0B2C Sales</PAYMENTFAVOURING>"
+223 : Write File Line:"        <UNIQUEREFERENCENUMBER>5AAf4DDZqRqweDev</UNIQUEREFERENCENUMBER>"
+223 : Write File Line:"        <STATUS>No</STATUS>"
+223 : Write File Line:"        <PAYMENTMODE>Transacted</PAYMENTMODE>"
+223 : Write File Line:"        <BANKPARTYNAME>0B2C Sales</BANKPARTYNAME>"
+223 : Write File Line:"        <ISCONNECTEDPAYMENT>No</ISCONNECTEDPAYMENT>"
+223 : Write File Line:"        <ISSPLIT>No</ISSPLIT>"
+223 : Write File Line:"        <ISCONTRACTUSED>No</ISCONTRACTUSED>"
+223 : Write File Line:"        <ISACCEPTEDWITHWARNING>No</ISACCEPTEDWITHWARNING>"
+223 : Write File Line:"        <ISTRANSFORCED>No</ISTRANSFORCED>"
+223 : Write File Line:"        <AMOUNT>-660.00</AMOUNT>"
+223 : Write File Line:"        <CONTRACTDETAILS.LIST>        </CONTRACTDETAILS.LIST>"
+223 : Write File Line:"        <BANKSTATUSINFO.LIST>        </BANKSTATUSINFO.LIST>"
+223 : Write File Line:"       </BANKALLOCATIONS.LIST>"
+223 : Write File Line:"       <BILLALLOCATIONS.LIST>       </BILLALLOCATIONS.LIST>"
+223 : Write File Line:"       <INTERESTCOLLECTION.LIST>       </INTERESTCOLLECTION.LIST>"
+223 : Write File Line:"       <OLDAUDITENTRIES.LIST>       </OLDAUDITENTRIES.LIST>"
+223 : Write File Line:"       <ACCOUNTAUDITENTRIES.LIST>       </ACCOUNTAUDITENTRIES.LIST>"
+223 : Write File Line:"       <AUDITENTRIES.LIST>       </AUDITENTRIES.LIST>"
+223 : Write File Line:"       <INPUTCRALLOCS.LIST>       </INPUTCRALLOCS.LIST>"
+223 : Write File Line:"       <DUTYHEADDETAILS.LIST>       </DUTYHEADDETAILS.LIST>"
+223 : Write File Line:"       <EXCISEDUTYHEADDETAILS.LIST>       </EXCISEDUTYHEADDETAILS.LIST>"
+223 : Write File Line:"       <RATEDETAILS.LIST>       </RATEDETAILS.LIST>"
+223 : Write File Line:"       <SUMMARYALLOCS.LIST>       </SUMMARYALLOCS.LIST>"
+223 : Write File Line:"       <CENVATDUTYALLOCATIONS.LIST>       </CENVATDUTYALLOCATIONS.LIST>"
+223 : Write File Line:"       <STPYMTDETAILS.LIST>       </STPYMTDETAILS.LIST>"
+223 : Write File Line:"       <EXCISEPAYMENTALLOCATIONS.LIST>       </EXCISEPAYMENTALLOCATIONS.LIST>"
+223 : Write File Line:"       <TAXBILLALLOCATIONS.LIST>       </TAXBILLALLOCATIONS.LIST>"
+223 : Write File Line:"       <TAXOBJECTALLOCATIONS.LIST>       </TAXOBJECTALLOCATIONS.LIST>"
+223 : Write File Line:"       <TDSEXPENSEALLOCATIONS.LIST>       </TDSEXPENSEALLOCATIONS.LIST>"
+223 : Write File Line:"       <VATSTATUTORYDETAILS.LIST>       </VATSTATUTORYDETAILS.LIST>"
+223 : Write File Line:"       <COSTTRACKALLOCATIONS.LIST>       </COSTTRACKALLOCATIONS.LIST>"
+223 : Write File Line:"       <REFVOUCHERDETAILS.LIST>      </REFVOUCHERDETAILS.LIST>"
+223 : Write File Line:"       <INVOICEWISEDETAILS.LIST>       </INVOICEWISEDETAILS.LIST>"
+223 : Write File Line:"       <VATITCDETAILS.LIST>    </VATITCDETAILS.LIST>"
+223 : Write File Line:"       <ADVANCETAXDETAILS.LIST>       </ADVANCETAXDETAILS.LIST>"
+223 : Write File Line:"       <TAXTYPEALLOCATIONS.LIST>       </TAXTYPEALLOCATIONS.LIST>"
+223 : Write File Line:"      </ALLLEDGERENTRIES.LIST>"
+223 : Write File Line:"      <GST.LIST>      </GST.LIST>"
+223 : Write File Line:"      <STKJRNLADDLCOSTDETAILS.LIST>      </STKJRNLADDLCOSTDETAILS.LIST>"
+223 : Write File Line:"      <PAYROLLMODEOFPAYMENT.LIST>     </PAYROLLMODEOFPAYMENT.LIST>"
+223 : Write File Line:"      <ATTDRECORDS.LIST>      </ATTDRECORDS.LIST>"
+223 : Write File Line:"      <GSTEWAYCONSIGNORADDRESS.LIST>      </GSTEWAYCONSIGNORADDRESS.LIST>"
+223 : Write File Line:"      <GSTEWAYCONSIGNEEADDRESS.LIST>      </GSTEWAYCONSIGNEEADDRESS.LIST>"
+223 : Write File Line:"      <TEMPGSTRATEDETAILS.LIST>      </TEMPGSTRATEDETAILS.LIST>"
+223 : Write File Line:"      <TEMPGSTADVADJUSTED.LIST>      </TEMPGSTADVADJUSTED.LIST>"
+223 : Write File Line:"      <GSTBUYERADDRESS.LIST>      </GSTBUYERADDRESS.LIST>"
+223 : Write File Line:"      <GSTCONSIGNEEADDRESS.LIST>     </GSTCONSIGNEEADDRESS.LIST>"
+223 : Write File Line:"     </VOUCHER>"
+223 : Write File Line:"    </TALLYMESSAGE>"
+223 : Write File Line:"    <TALLYMESSAGE xmlns:UDF='TallyUDF'>"
+223 : Write File Line:"     <COMPANY>"
+223 : Write File Line:"      <REMOTECMPINFO.LIST MERGE='Yes'>"
+223 : Write File Line:"       <NAME>8cb03d0d-efc9-48c7-a38a-662c6d8c1bf6</NAME>"
+223 : Write File Line:"       <REMOTECMPNAME>South Shirdi Sai Pooja LLP</REMOTECMPNAME>"
+223 : Write File Line:"       <REMOTECMPSTATE>Tamil Nadu</REMOTECMPSTATE>"
+223 : Write File Line:"      </REMOTECMPINFO.LIST>"
+223 : Write File Line:"      <REMOTECMPINFO.LIST MERGE='Yes'>"
+223 : Write File Line:"       <NAME>4ef1d962-f9de-4c87-b6b7-5de956331de9</NAME>"
+223 : Write File Line:"       <REMOTECMPNAME>SOUTH SHIRDI SAI POOJA LLP</REMOTECMPNAME>"
+223 : Write File Line:"       <REMOTECMPSTATE>Tamil Nadu</REMOTECMPSTATE>"
+223 : Write File Line:"      </REMOTECMPINFO.LIST>"
+223 : Write File Line:"     </COMPANY>"
+223 : Write File Line:"    </TALLYMESSAGE>"
+223 : Write File Line:"    <TALLYMESSAGE xmlns:UDF='TallyUDF'>"
+223 : Write File Line:"     <COMPANY>"
+223 : Write File Line:"      <REMOTECMPINFO.LIST MERGE='Yes'>"
+223 : Write File Line:"       <NAME>8cb03d0d-efc9-48c7-a38a-662c6d8c1bf6</NAME>"
+223 : Write File Line:"       <REMOTECMPNAME>South Shirdi Sai Pooja LLP</REMOTECMPNAME>"
+223 : Write File Line:"       <REMOTECMPSTATE>Tamil Nadu</REMOTECMPSTATE>"
+223 : Write File Line:"      </REMOTECMPINFO.LIST>"
+223 : Write File Line:"      <REMOTECMPINFO.LIST MERGE='Yes'>"
+223 : Write File Line:"       <NAME>4ef1d962-f9de-4c87-b6b7-5de956331de9</NAME>"
+223 : Write File Line:"       <REMOTECMPNAME>SOUTH SHIRDI SAI POOJA LLP</REMOTECMPNAME>"
+223 : Write File Line:"       <REMOTECMPSTATE>Tamil Nadu</REMOTECMPSTATE>"
+223 : Write File Line:"      </REMOTECMPINFO.LIST>"
+223 : Write File Line:"     </COMPANY>"
+223 : Write File Line:"    </TALLYMESSAGE>"
+223 : Write File Line:"   </REQUESTDATA>"
+223 : Write File Line:"  </IMPORTDATA>"
+223 : Write File Line:" </BODY>"
+223 : Write File Line:"</ENVELOPE>"
+
+
+
+
+
+
+

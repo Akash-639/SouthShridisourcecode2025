@@ -1,0 +1,800 @@
+
+
+[Object:returnCollection]
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Ledger Group alter and create
+/*
+[#Form: Group]
+	
+On:Form Accept:Yes:Call:VIMUploadLedgerGroupCreateFunction
+	Option:VIMLedgerGroupcreate:IF $$InCreateMode or $$inaltermode Then Yes else No
+	
+[!Form:VIMLedgerGroupcreate]
+	Use:Ledger
+	On:Form Accept:Yes:Call:VIMUploadLedgerGroupCreateFunction;:;#MSTName
+	
+Add : Part : At End : WebStatusLedgerGroup
+
+	[Part : WebStatusLedgerGroup]
+		
+		Add : Line : WebStatusLedgerGroup;, WebStatus_Message, WebStatus_DocName
+	
+
+	[Line : WebStatusLedgerGroup]
+		
+		Field : Short Prompt,WebStatusLedgerGroup ,WebStatusLedgerGroup1;,WebStatusId, WebStatus_Bill, WebStatus_BillX, WebStatus_Bill_Message, WebStatus_Bill_MessageX
+		Local : Field : ShortPrompt : Set as : "Web Status : "
+		
+		[Field : WebStatusLedgerGroup]
+			
+			Use : Number Field
+			Storage : WebStatusLedgerGroup
+			Set as : #WebStatusLedgerGroup1
+			;Set Always : YEs
+;			Read Only : Yes
+			;case : normal
+			
+		[Field : WebStatusLedgerGroup1]
+			
+			Use : Name Field
+			Set as : If $$InAlterMode or $$InDuplicateMode then "0" else if $$InCreateMode then "0" else $WebStatusLedgerGroup
+		;	Invisible : Yes
+
+;
+[Function:VIMUploadLedgerGroupCreateFunction]
+	Variable:Success:String
+	Variable:statuscreatealter:String
+	Variable:StatusledgerGroupname:String
+	;Variable:status:String
+	
+150	: Walk Collection	: 	Upload_Master_LedGroup
+
+
+551:Set:Success:$status
+	
+	552:If :##Success ="true"	
+	553: Walk Collection:returnCollection
+	
+	554:Set:statuscreatealter:$tally_upload_status
+	
+	555a:Set:StatusledgerGroupname:$Ledgergroup
+	
+	556	:IF:##statuscreatealter="1" or ##statuscreatealter="2"
+	557	:Modify Object: (Group, ##StatusledgerGroupname).WebStatusStkgroup[1].WebStatusStkgroup :##statuscreatealter
+	558	:End If
+	559	:End Walk
+	560	:End If
+
+
+	600	: End Walk
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock group
+
+
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Ledger alter and create
+
+[#Form:Ledger]
+	
+On:Form Accept:Yes:Call:VIMUploadLedgerCreateFunction
+	Option:VIMLedgercreate:IF $$InCreateMode or $$inaltermode Then Yes else No
+	
+[!Form:VIMLedgercreate]
+	Use:Ledger
+	On:Form Accept:Yes:Call:VIMUploadLedgerCreateFunction;:;#MSTName
+
+Add : Part : At End : WebStatusledgername
+
+	[Part : WebStatusledgername]
+		
+		Add : Line : WebStatusledgername;, WebStatus_Message, WebStatus_DocName
+	
+
+	[Line : WebStatusledgername]
+		
+		Field : Short Prompt,WebStatusledgername ,WebStatusledgername1;,WebStatusId, WebStatus_Bill, WebStatus_BillX, WebStatus_Bill_Message, WebStatus_Bill_MessageX
+		Local : Field : ShortPrompt : Set as : "Web Status : "
+	
+		[Field : WebStatusledgername]
+			
+			Use : Number Field
+			Storage : WebStatusledgername
+			Set as : #WebStatusledgername1
+			;Set Always : YEs
+;			Read Only : Yes
+			;case : normal
+			
+		[Field : WebStatusledgername1]
+			
+			Use : Name Field
+			Set as : If $$InAlterMode or $$InDuplicateMode then "0" else if $$InCreateMode then "0" else $WebStatusledgername
+		;	Invisible : Yes
+	
+[Function:VIMUploadLedgerCreateFunction]
+	Variable:Success:String
+	Variable:statuscreatealter:String
+	Variable:StatusLedger:String
+;	;Variable:status:String
+	100:Msg Box:"HI":"e"
+150	: Walk Collection	: 	Upload_Master_Ledger
+200:Msg Box:"HI":"3"
+551:Set:Success:$status
+
+	
+	552:If :##Success ="true"	
+	553: Walk Collection:returnCollection
+	
+	554:Set:statuscreatealter:$tally_upload_status
+	
+	555a:Set:StatusLedger:$LedgernameStatus
+	
+	556	:IF:##statuscreatealter="1" or ##statuscreatealter="2"
+	557	:Modify Object: (Ledger, ##StatusLedger).WebStatusledgername[1].WebStatusledgername :##statuscreatealter
+	558	:End If
+	559	:End Walk
+	560	:End If
+
+
+	600	: End Walk
+*/
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock group
+
+[#Form:Stock group]
+	Option:VIMUploadStockgroupcreate:If $$InCreateMode or $$inaltermode then yes else no
+
+[!Form:VIMUploadStockgroupcreate]
+		Use:Stock group
+		On :Form Accept:Yes:Call:Upload_Master_STK_GroupFunction
+		
+
+
+
+Add : Part : At End : WebStatusStkgroup
+
+	[Part : WebStatusStkgroup]
+		
+		Add : Line : WebStatusStkgroup;, WebStatus_Message, WebStatus_DocName
+	
+
+	[Line : WebStatusStkgroup]
+		
+		Field : Short Prompt,WebStatusStkgroup ,WebStatusStkgroup1;,WebStatusId, WebStatus_Bill, WebStatus_BillX, WebStatus_Bill_Message, WebStatus_Bill_MessageX
+		Local : Field : ShortPrompt : Set as : "Web Status : "
+		
+[Line:WebnameStkgroup]
+	Field:WebnameStkgroup
+		[Field:WebnameStkgroup]
+			Use:name field
+			on: Focus:yes:Set Field: $name+"-"+ @@EnableERPNextCmpAbbr ;else "";$$Value;if $$InCreateMode then " " else $WebStatus
+			Storage:WebnameStkgroup
+			
+		[Field : WebStatusStkgroup]
+			
+			Use : Number Field
+			Storage : WebStatusStkgroup
+			Set as : #WebStatusStkgroup1
+			;Set Always : YEs
+;			Read Only : Yes
+			;case : normal
+			
+		[Field : WebStatusStkgroup1]
+			
+			Use : Name Field
+			Set as : If $$InAlterMode or $$InDuplicateMode then "0" else if $$InCreateMode then "0" else $WebStatus
+		;	Invisible : Yes
+
+;		[Field: WebStatusId]
+;			
+;			Use: Short Name Field 
+;			Set as: "WebId : " + $$String:$WebID
+;			Skip: Yes
+;		;	Invisible: Not $$InDeveloperMode
+;			
+;		[Field: WebStatus_Bill]
+;			
+;			Use: Short Name Field 
+;			Storage: Bill_Status
+;			Set as : #WebStatus_BillX
+;			Set Always: Yes
+;			Case: Normal
+;			
+;		[Field: WebStatus_BillX]
+;			
+;			Use : Name Field
+;			Set as : If $$InAlterMode or $$InDuplicateMode then "0" else if $$InCreateMode then "0" else $Bill_Status
+;		;	Invisible : Yes
+;			
+;		[Field: WebStatus_Bill_Message]
+;			
+;			Use: Name Field 
+;			Storage: Bill_Message
+;			Set as: #WebStatus_Bill_MessageX
+;			Set Always: Yes
+;			
+;		[Field: WebStatus_Bill_MessageX]
+;			
+;			Use: Name Field 
+;			Set as: If $$InAlterMode or $$InDuplicateMode then "Altered in Tally" else if $$InCreateMode then "Altered in Tally" else $Bill_Message
+;			Set Always: Yes
+;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;stock function		
+;[Function:Upload_Master_STK_GroupFunction]
+;
+;	Variable:successgroup:String
+;	Variable:Stockitemgroupstatuscreatealter:String
+;	Variable:Stockitemgroupnamestatus:String
+;	
+;
+;	350	: Walk Collection	: 	Upload_Master_STK_Group
+;	390 : 	Set	:successgroup:$status
+;	400:If:##successgroup="true"
+;	500:Walk Collection:	returnCollection
+;	600:	Set:Stockitemgroupstatuscreatealter:$tally_upload_status
+;	700:	Set:Stockitemgroupnamestatus:$productgroupname
+;	720:	If:##Stockitemgroupstatuscreatealter = 1 or  ##Stockitemgroupstatuscreatealter = 2
+;	800:	Modify Object:(Stock Group,##Stockitemgroupnamestatus).WebStatusStkgroup[1].WebStatusStkgroup:##Stockitemgroupstatuscreatealter
+;	820:	End If
+;	900:End Walk
+;	910:End If
+;	920:End Walk
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+
+[Function:Upload_Master_STK_GroupFunction]
+	Variable:Success:String
+	Variable:statuscreatealter:String
+	Variable:Statusproductname:String
+	;Variable:status:String
+	
+	
+	550	: Walk Collection	: 	Upload_Master_STK_Group
+	551:Set:Success:$status
+	
+	552:If :##Success ="true"	
+	553: Walk Collection:returnCollection
+	
+	554:Set:statuscreatealter:$tally_upload_status
+	
+	555a:Set:Statusproductname:$productgroupname
+	
+	556	:IF:##statuscreatealter="1" or ##statuscreatealter="2"
+	557	:Modify Object: (StockGroup, ##Statusproductname).WebStatusStkgroup[1].WebStatusStkgroup :##statuscreatealter
+	558	:End If
+	559	:End Walk
+	560	:End If
+	600	: End Walk
+;	
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock item
+[#Form:Stock item]
+	Option:VimStockitemCreate:If $$InCreateMode or $$InAlterMode then yes else no
+
+[!Form:VimStockitemCreate]
+	
+Use:stock item
+On:Form Accept:Yes:Call:VimUploadStockitemCreateFunction;:;#MSTName
+
+Add : Part : At End : WebStatus
+
+	[Part : WebStatus]
+		
+		Add : Line : WebStatus;, WebStatus_Message, WebStatus_DocName
+	
+
+	[Line : WebStatus]
+		
+		Field : Short Prompt,WebStatus ,WebStatus1,WebStatusdaterate,WebStatusdaterate1;,WebStatusId, WebStatus_Bill, WebStatus_BillX, WebStatus_Bill_Message, WebStatus_Bill_MessageX
+		Local : Field : ShortPrompt : Set as : "Web Status : "
+		
+[Line:Webname]
+	Field:Webname
+		[Field:Webname]
+			Use:name field
+			on: Focus:yes:Set Field: $name+"-"+ @@EnableERPNextCmpAbbr ;else "";$$Value;if $$InCreateMode then " " else $WebStatus
+			Storage:Webname
+			
+		[Field : WebStatus]
+			
+			Use : Number Field
+			Storage : WebStatus
+			Set as : #WebStatus1
+			;Set Always : YEs
+;			Read Only : Yes
+			;case : normal
+			
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+		
+		[Field : WebStatusdaterate]
+;			Type:String
+;			Use : Name Field
+;			Storage : WebStatusdaterate
+;			Set as:$WebStatusdaterate
+			Use:Name Field
+			;Set as:"28-04-2025 - 16.00 No's"
+			Storage:WebStatusdaterate123
+			;Set as:#WebStatusdaterate1;"sdfsdf"
+			;Set as : $WebStatusdaterate;#WebStatus1
+			;Set Always : YEs
+;			Read Only : Yes
+			;case : normal
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+		[Field : WebStatusdaterate1]
+			
+			Use : Name Field
+			Set as : If $$InAlterMode or $$InDuplicateMode then "0" else if $$InCreateMode then "0" else $WebStatusdaterate
+		;	Invisible : Yes
+			
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+
+		[Field : WebStatus1]
+			
+			Use : Name Field
+			Set as : If $$InAlterMode or $$InDuplicateMode then "0" else if $$InCreateMode then "0" else $WebStatus
+		;	Invisible : Yes
+
+		[Field: WebStatusId]
+			
+			Use: Short Name Field 
+			Set as: "WebId : " + $$String:$WebID
+			Skip: Yes
+		;	Invisible: Not $$InDeveloperMode
+			
+		[Field: WebStatus_Bill]
+			
+			Use: Short Name Field 
+			Storage: Bill_Status
+			Set as : #WebStatus_BillX
+			Set Always: Yes
+			Case: Normal
+			
+		[Field: WebStatus_BillX]
+			
+			Use : Name Field
+			Set as : If $$InAlterMode or $$InDuplicateMode then "0" else if $$InCreateMode then "0" else $Bill_Status
+		;	Invisible : Yes
+			
+		[Field: WebStatus_Bill_Message]
+			
+			Use: Name Field 
+			Storage: Bill_Message
+			Set as: #WebStatus_Bill_MessageX
+			Set Always: Yes
+			
+		[Field: WebStatus_Bill_MessageX]
+			
+			Use: Name Field 
+			Set as: If $$InAlterMode or $$InDuplicateMode then "Altered in Tally" else if $$InCreateMode then "Altered in Tally" else $Bill_Message
+			Set Always: Yes
+		;	Invisible: Yes
+;
+;	[Line: WebStatus_Message]
+;		
+;		Field: WebStatus_Message, WebStatus_Message1
+;		
+;		[Field: WebStatus_Message]
+;			
+;			Use: Narration Field 
+;			Storage: WebStatus_Message
+;			Full Width: Yes
+;			Max: 500
+;			Set Always: Yes
+;			Set as: #WebStatus_Message1
+;			
+;		[Field: WebStatus_Message1]
+;			
+;			Use: Narration Field 
+;			Full Width: Yes
+;			Max: 500
+;			Set as: If $$InAlterMode or $$InDuplicateMode then "Altered in Tally" else if $$InCreateMode then "Altered in Tally" else $WebStatus_Message
+;			Invisible: Yes
+;
+;	[Line: WebStatus_DocName]
+;		
+;		Field: WebStatus_DocName
+;		
+;		[Field: WebStatus_DocName]
+;			
+;			Use: Narration Field 
+;			Type:String
+;			Storage: WebStatus_DocName 
+;			Full Width: Yes
+;			Max: 500
+;			Read Only:Yes
+
+[System:UDF]
+	Webname:String:4856
+	WebStatus:Number:5002
+	WebStatusdaterate123:String:9752
+	WebnameStkgroup:String:4857
+	WebStatusStkgroup:Number:4859
+	WebnameStkJrl	:String:4860
+	WebStatusStkJrl :Number:4861
+		WebnamePurchasetrans	:String:4960
+	WebStatusPurchasetrans :Number:4961
+
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+WebStatusledgername:Number:6078
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;web status
+
+
+[Function:VimUploadStockitemCreateFunction]
+	Variable:Success:String
+	Variable:statuscreatealter:String
+	Variable:Statusproductname:String
+	Variable:StatusWebStatusdaterate:String
+	;Variable:status:String
+	
+	
+	550	: Walk Collection	: 	Upload_Master_STOCKITEM
+	551:Set:Success:$status
+	
+	552:If :##Success ="true"	
+	553: Walk Collection:returnCollection
+	
+	554:Set:statuscreatealter:$tally_upload_status
+	
+	555a:Set:Statusproductname:$productname
+	555b:Set:StatusWebStatusdaterate:$WebStatusdaterate
+	
+	556	:IF:##statuscreatealter="1" or ##statuscreatealter="2"
+	557	:Modify Object: (StockItem, ##Statusproductname).WebStatus[1].WebStatus :##statuscreatealter
+	557a:Modify Object:(StockItem, ##Statusproductname).WebStatusdaterate123[1].WebStatusdaterate123 :##StatusWebStatusdaterate
+	558	:End If
+	559	:End Walk
+	560	:End If
+	600	: End Walk
+	
+[Function: VIMUploadMasterFunction]
+
+;	10		: If	: $$IsInternetActive
+;	
+;	20		: If 	: NOT $$IsEmpty:$$LicenseInfo:SerialNumber   
+	
+;	30		: Query Box	: "Do you want Master Upload ?": Yes: No
+	
+	50	: Walk Collection	: 	Upload_Master_LedGroup
+
+	100	: End Walk
+	
+	150	: Walk Collection	: 	Upload_Master_Ledger
+
+	200	: End Walk
+
+	250	: Walk Collection	: 	Upload_Master_STK_Godown
+
+	300	: End Walk
+
+	350	: Walk Collection	: 	Upload_Master_STK_Group
+
+	400	: End Walk
+	
+	450	: Walk Collection	: 	Upload_Master_STK_UOM
+
+	500	: End Walk
+
+	550	: Walk Collection	: 	Upload_Master_STOCKITEM
+	
+	600	: End Walk
+	
+;	650	: Walk Collection	: 	Upload_Master_STOCKITEM
+;	
+;	700	: End Walk
+	
+;	11420  	: Else
+;
+;	11430	: Msg Box	: "Error"	: "You are in \n Educational Mode"
+;	
+;	
+;	11440	: End If
+;		 
+;	11450  	: Else
+;			
+;	11460  	: Msg Box 	: "Error" 	: "No Internet Connection"	
+;		 
+;	11500  	: End If  
+	
+[system:Formulae]
+	
+	VIMMSTUploadURL						: $VIMMSTUploadURL:Company:##SVCurrentCompany
+	VIMMSTUploadProductgroupURL			: $VIMMSTStockgroupUploadURL:Company:##SVCurrentCompany
+	VIMMSTUploadLedgergroupURL			: $VIMMSTLedgergroupUploadURL:Company:##SVCurrentCompany
+	VIMMSTUploadLedgerURL				: $VIMMSTUploadLedgerURL:Company:##SVCurrentCompany	
+	VIMMSTUploadTransStkjournalURL		: $VIMMSTStockJournalUploadURL:Company:##SVCurrentCompany
+	VIMMSTUploadTranspurchaseURL		: $VIMMSTpurchaseUploadURL:Company:##SVCurrentCompany
+
+	VIMMSTUploadURLLEDGRP	: "http://localhost/Sandeep_Project/public/api/Tally/ledger_groups"
+	VIMMSTUploadURLLED		: "http://localhost/Sandeep_Project/public/api/Tally/ledgers"
+	VIMMSTUploadURLGodown	: "http://localhost/Sandeep_Project/public/api/Tally/godown"
+	VIMMSTUploadURLPROGRP	: "http://localhost/Sandeep_Project/public/api/Tally/product_groups"
+	VIMMSTUploadURLuom		: "http://localhost/Sandeep_Project/public/api/Tally/uom"
+	VIMMSTUploadURLproducts	: "http://localhost/Sandeep_Project/public/api/Tally/products"
+
+[Collection: Upload_Master_LedGroup]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadLedgergroupURL;@@VIMMSTUploadURLLEDGRP;@@VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_LedGroup : UTF8
+	
+	JSON Object		: Upload_Master_ResponseLedgergroupcreate
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Master_Ledger]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadLedgerURL;@@VIMMSTUploadURLLED;@@VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_Ledger : UTF8
+	
+	JSON Object		: Upload_Master_ResponseLedgercreate
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Master_STK_Godown]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadURL;@@VIMMSTUploadURLGodown;VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_STK_Godown : UTF8
+	
+;	JSON Object		: Upload_Master_Response
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Master_STK_Group]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadProductgroupURL;VIMMSTUploadURL;@@VIMMSTUploadURLPROGRP;VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_STK_Group : UTF8
+	
+	JSON Object		: Upload_Master_ResponseStockGroupcreate;Upload_Master_Response
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Master_STK_UOM]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadURL;@@VIMMSTUploadURLuom;VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_STK_UOM : UTF8
+	
+;	JSON Object		: Upload_Master_Response
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Master_STOCKITEM]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadURL;@@VIMMSTUploadURLproducts;VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_STOCKITEM : UTF8
+	
+	JSON Object		: Upload_Master_ResponseStockitemcreate
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Trans_Sales_ITEM_Wise]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Trans_Sales_ITEM_Wise : UTF8
+	
+;	JSON Object		: Upload_Master_Response
+	
+	Client Only		: Yes
+
+
+
+[Object:Upload_Master_ResponseStockitemcreate]
+	
+
+Storage:status:String
+Collection:returnCollection:returnCollection
+
+[#Object:returnCollection]
+	
+Storage:returnCollection:String
+Storage:productname:String
+Storage:tally_upload_status:String
+Storage:WebStatusdaterate:String
+Storage:tally_upload_message:String
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+
+
+[Object:Upload_Master_ResponseLedgergroupcreate]
+	
+
+Storage:status:String
+Collection:returnCollection:returnCollection
+
+[#Object:returnCollection]
+	
+Storage:returnCollection:String
+Storage:Ledgergroup:String
+Storage:tally_upload_status:String
+Storage:tally_upload_message:String
+
+	
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+
+
+[Object:Upload_Master_ResponseLedgercreate]
+	
+
+Storage:status:String
+Collection:returnCollection:returnCollection
+
+[#Object:returnCollection]
+	
+Storage:returnCollection:String
+Storage:LedgernameStatus:String
+Storage:tally_upload_status:String
+Storage:tally_upload_message:String
+
+	
+	
+
+	
+	
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;old
+
+
+/*
+
+[Function: VIMUploadMasterFunction]
+
+;	10		: If	: $$IsInternetActive
+;	
+;	20		: If 	: NOT $$IsEmpty:$$LicenseInfo:SerialNumber   
+	
+;	30		: Query Box	: "Do you want Master Upload ?": Yes: No
+	
+	50	: Walk Collection	: 	Upload_Master_LedGroup
+
+	100	: End Walk
+	
+	150	: Walk Collection	: 	Upload_Master_Ledger
+
+	200	: End Walk
+
+	250	: Walk Collection	: 	Upload_Master_STK_Godown
+
+	300	: End Walk
+
+	350	: Walk Collection	: 	Upload_Master_STK_Group
+
+	400	: End Walk
+	
+	450	: Walk Collection	: 	Upload_Master_STK_UOM
+
+	500	: End Walk
+
+	550	: Walk Collection	: 	Upload_Master_STOCKITEM
+	
+	600	: End Walk
+	
+;	650	: Walk Collection	: 	Upload_Master_STOCKITEM
+;	
+;	700	: End Walk
+	
+;	11420  	: Else
+;
+;	11430	: Msg Box	: "Error"	: "You are in \n Educational Mode"
+;	
+;	
+;	11440	: End If
+;		 
+;	11450  	: Else
+;			
+;	11460  	: Msg Box 	: "Error" 	: "No Internet Connection"	
+;		 
+;	11500  	: End If  
+	
+[system:Formulae]
+	
+	VIMMSTUploadURL			: $VIMMSTUploadURL:Company:##SVCurrentCompany
+	
+	VIMMSTUploadURLLEDGRP	: "http://localhost/Sandeep_Project/public/api/Tally/ledger_groups"
+	VIMMSTUploadURLLED		: "http://localhost/Sandeep_Project/public/api/Tally/ledgers"
+	VIMMSTUploadURLGodown	: "http://localhost/Sandeep_Project/public/api/Tally/godown"
+	VIMMSTUploadURLPROGRP	: "http://localhost/Sandeep_Project/public/api/Tally/product_groups"
+	VIMMSTUploadURLuom		: "http://localhost/Sandeep_Project/public/api/Tally/uom"
+	VIMMSTUploadURLproducts	: "http://localhost/Sandeep_Project/public/api/Tally/products"
+
+[Collection: Upload_Master_LedGroup]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadURL;@@VIMMSTUploadURLLEDGRP;@@VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_LedGroup : UTF8
+	
+;	JSON Object		: Upload_Master_Response
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Master_Ledger]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadURL;@@VIMMSTUploadURLLED;@@VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_Ledger : UTF8
+	
+;	JSON Object		: Upload_Master_Response
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Master_STK_Godown]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadURL;@@VIMMSTUploadURLGodown;VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_STK_Godown : UTF8
+	
+;	JSON Object		: Upload_Master_Response
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Master_STK_Group]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadURL;@@VIMMSTUploadURLPROGRP;VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_STK_Group : UTF8
+	
+;	JSON Object		: Upload_Master_Response
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Master_STK_UOM]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadURL;@@VIMMSTUploadURLuom;VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_STK_UOM : UTF8
+	
+;	JSON Object		: Upload_Master_Response
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Master_STOCKITEM]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadURL;@@VIMMSTUploadURLproducts;VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Master_STOCKITEM : UTF8
+	
+;	JSON Object		: Upload_Master_Response
+	
+	Client Only		: Yes
+	
+[Collection: Upload_Trans_Sales_ITEM_Wise]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Trans_Sales_ITEM_Wise : UTF8
+	
+;	JSON Object		: Upload_Master_Response
+	
+	Client Only		: Yes
+
+
+
+
+/*
+
+
+

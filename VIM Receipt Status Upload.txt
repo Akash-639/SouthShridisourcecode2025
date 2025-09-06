@@ -1,0 +1,201 @@
+[Function:UpdateStatus1]
+
+Parameter:Download_TRANS_invoicenumber:String
+Parameter:Download_TRANS_invoicedate:String
+
+
+200:Walk Collection:UpdateCollection_Main1
+
+210:Msg Box:##Download_TRANS_invoicenumber:##Download_TRANS_invoicenumber
+
+
+300:End Walk
+
+
+
+
+
+;
+;[Collection: Download_TRANS_URL_Paymentrcpt]
+;	;Data Source  		: File JSON :"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\kathir cmp\trial1.json";"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\kathir cmp\receipt trial.json"
+;	;Data Source  		: File JSON :"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\DownloadReceipt.json" ;@@VIMMVCHDownloadURL;"D:\Mazeworks ERPNxt\Zulu ERPNxt\Zulu payment\ERP Next\ERP Next\ZULU_Service_Invoice_Source_Code\Download Receipt new.json";
+;	Data Source  		: HTTP JSON : @@VIMTRANSDownloadURLReceipt
+;	;Data Source  		: HTTP JSON : @@VIMTRANSDownloadURLPur
+;		
+;	RemoteRequest		: HTTP_POST_Download_TRANSPayment : UTF8
+;		
+;	JSON Object			: Download_TRANS_Response_Paymentrcpt
+;		
+;	Client Only			: Yes
+;	
+;[Object: Download_TRANS_Response_Paymentrcpt]
+;	Use:Download_TRANS_Response_Payment
+
+
+[System: Formulae]
+	
+	VIMTRANSDownloadURLReceiptStatus	: $VIMTRANSDownloadURLReceiptStatus:Company:##SVCurrentCompany
+
+[Collection:UpdateCollection_Main1]
+
+Data Source:HTTP JSON : @@VIMTRANSDownloadURLReceiptStatus
+;"http://192.168.0.146/ntc_baba_temple/public/api/getstatus"
+;"http://mazedemo.3utilities.com:8080/texcel/public/api/getstatus"
+;					"http://localhost/texcel/public/api/getstatus"
+;"https://epic.talentproindia.com/INVOICEAPI/InvoiceStaffingAPI.svc/BULKINVOICEANDVOUCHER_STATUSLIST"
+;RemoteRequest		: HTTP_POST_Download_TRANSPayment : UTF8
+		
+;JSON Object: Download_TRANS_Response_Payment
+Remoterequest:UpdateApi_HTTPRequestResponseDataREC : UTF8
+;JSON Object			: Download_TRANS_Response_Payment
+SQLObject:"WebpostingResults:1"
+Client Only:Yes
+
+;
+;[Object:test]
+;	Collection:Testmessage:Testmessage
+;	
+;
+;[Object: Testmessage]
+;
+;	Storage				: tallycode		: String
+;	Storage				: tallyname		: String
+;	Storage				: tallyserialno	: String
+;	Storage				: Paymentguid	: String
+;	Storage				: ipaddress		: String
+
+
+[Report:UpdateApi_HTTPRequestResponseDataREC]
+
+Forms:UpdateApi_HTTPRequestResponseDataREC
+;Plain JSON 			: No
+;	
+;	Export Empty Fields	: Yes
+
+[Form:UpdateApi_HTTPRequestResponseDataREC]
+
+Top Parts:UpdateApi_StatusREC;UpdateApi_HTTPRequestResponseDataREC
+JSONTag:""
+
+[Part:UpdateApi_HTTPRequestResponseDataREC]
+
+Top Lines:UpdateApi_HTTPRequestData_distributor_codeREC
+Scrolled:Vertical
+
+[Line:UpdateApi_HTTPRequestData_distributor_codeREC]
+
+Left Fields:UpdateApi_ClientTypeREC,UpdateApi__APIClientNameREC,UpdateApi_InvoiceTypeREC,+
+			UpdateApi_InvoiceValueREC;,UpdateApi_APISessionID
+Explode:UpdateApi_StatusREC
+;Left Fields:STATUSRETURNSESSIONID
+
+[Field:UpdateApi_ClientTypeREC]
+	
+Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+
+[Field:UpdateApi__APIClientNameREC]
+
+Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+
+[Field:UpdateApi_InvoiceTypeREC]
+
+Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+
+[Field:UpdateApi_InvoiceValueREC]
+
+Set As 				:  "Receipt"
+				
+	JSONTag				: 	"requesttype"
+
+;[Field:UpdateApi_APISessionID]
+;
+;Set:$$String:##APISessionIDVar
+;XMLTag:"APISessionID"
+;
+;[Field:STATUSRETURNSESSIONID]
+;Set:$$String:##APISessionIDVar
+;XMLTag:"STATUSRETURNSESSIONID"
+
+[Part:UpdateApi_StatusREC]
+
+ Lines:APIRESULT_STATUSLineREC
+Repeat:APIRESULT_STATUSLineREC:ReadVoucherUpdateFile1REC
+Scrolled:Vertical
+;Float:no
+
+[Collection:ReadVoucherUpdateFileMainREC]
+	
+Data Source:Variable : CommonVariableUpdate1
+
+[Collection:ReadVoucherUpdateFile1REC]
+	;Parm Var: VRNO : String: $VRNo
+
+ Source Collection	: ReadVoucherUpdateFileMainREC
+ 
+
+;By:invoicenumber:##Download_TRANS_invoicenumber;$invoicenumber
+;Method:APIRESULT_STATUS2:$APIRESULT_STATUS2
+;Method:VRDATE2:$VRDATE2
+;Method:INVOICETYPES2:$INVOICETYPES2
+;Aggr Method:INVOICETYPES3:Sum:if $APIRESULT_STATUS2="Success" then 1 else 0
+;Aggr Method:INVOICETYPES5:Sum:if $APIRESULT_STATUS2!="Success" then 1 else 0
+By	:	VRNO				:$VRNo
+Compute	: 	APIRESULT_Msg		:$APIRESULT_Msg
+Compute	:	INVOICETYPES		:$INVOICETYPES
+Compute	:	VRDATE				:$VRDATE
+Compute	:	APIRESULT_STATUS	:$APIRESULT_STATUS	
+
+
+Sort:@@InvoiceNumberIncr : $VRNo2,$INVOICETYPES2
+
+
+[Line:APIRESULT_STATUSLineREC]
+
+Left Fields:APIRESULT_STATUSREC,APIRESULT_MsgREC,S_INVOICETYPES2NewREC,VRDATE,VRNOFieldREC
+JSONTag:"STATUSREPORTS"
+
+;VRNo
+;INVOICETYPES
+;VRDATE
+;APIRESULT_STATUS	
+
+[Field:APIRESULT_STATUSREC]
+
+Set As:$APIRESULT_STATUS;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_STATUS"
+
+[Field:APIRESULT_MsgREC]
+
+Set As:$APIRESULT_Msg;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2NewREC]
+
+Set As:$INVOICETYPES;"Sales"
+JSONTag:"INVOICETYPES"
+
+[Field:VRDATEREC]
+
+Set as:$VRDATE;##Download_TRANS_invoicedate
+JSONTag:"VRDATE"
+
+[Field:VRNOFieldREC]
+
+Set as:$VRNo;##Download_TRANS_invoicenumber
+JSONTag:"VRNO"
+
+
+
+
+
+
+
+
+
+

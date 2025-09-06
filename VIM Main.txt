@@ -1,0 +1,60 @@
+
+
+[#Field: Default]
+	
+		Tooltip: $$DescName
+[Include: VIM Upload Stock journal.txt]
+[Include: VIM CMP Cust.txt]
+[Include: VIM Config Cust.txt]
+[Include: VIM Tally Utilities Menu.txt]
+[Include: VIM System UDF.txt]
+[Include: VIM Download Master Function.txt]
+[Include: VIM Download Master JSON Led Group.txt]
+[Include: VIM Download Master JSON Ledger.txt]
+[Include: VIM Download Master JSON STK Godown.txt]
+[Include: VIM Download Master JSON STK Group.txt]
+[Include: VIM Download Master JSON STK UOM.txt]
+[Include: VIM Download Master JSON STOCK Item.txt]
+[Include: VIM Upload Master Function.txt]
+[Include: VIM Upload Master JSON Led Group.txt]
+[Include: VIM Upload Master JSON Ledger.txt]
+[Include: VIM Upload Master JSON STK Godown.txt]
+[Include: VIM Upload Master JSON STK Group.txt]
+[Include: VIM Upload Master JSON STK UOM.txt]
+[Include: VIM Upload Master JSON STOCK ITEM.txt]
+[Include: VIM Upload Trans Function.txt]
+[Include: VIM Upload Trans JSON Sales ITEM Wise.txt]
+[Include: VIM Sales Status Upload.txt]
+[Include: VIM Purchase Status Upload.txt]
+
+[Include: VIM Download Sales Trans Function.txt]
+[Include: VIM Download Purchase Trans Function.txt]
+[Include: VIM Download Trans JSON Sales ITEM Wise.txt]
+[Include: VIM Download Trans JSON Purchase ITEM Wise.txt]
+
+
+[Include: VIM Download Credit Note Trans Function.txt]	
+[Include: VIM Download Debit Note Trans Function.txt]
+[Include: VIM Download Trans JSON Credit Note ITEM Wise.txt]
+[Include: VIM Download Trans JSON Debit Note ITEM Wise.txt]
+
+[Include: VIM Credit Note Status Upload.txt]
+[Include: VIM Debit Note Status Upload.txt]
+
+
+[Include: VIM Download Receipt Trans Function.txt]
+[Include: VIM Download Receipt JSON.txt]
+[Include: VIM Receipt Status Upload.txt]
+[Include: VIM Auto Schedule.txt]
+[Include: VIM Upload Trans JSON Purchase Invoice.txt]
+
+
+[System: Formulae]
+
+	VIMEnableintegration		:	$VIMEnableintegration:Company:##SVCurrentCompany
+
+
+
+
+
+

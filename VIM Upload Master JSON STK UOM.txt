@@ -1,0 +1,120 @@
+
+
+[Report: HTTP_POST_Upload_Master_STK_UOM]
+  
+	Form  				: HTTP_POST_Upload_Master_STK_UOM
+	Plain JSON 			: No
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Upload_Master_STK_UOM]
+	
+    Parts 				: HTTP_POST_Upload_Master_STK_UOM
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Upload_Master_STK_UOM]
+
+    Lines				: HTTP_POST_Upload_Master_STK_UOM
+	
+	Scroll				: Vertical
+	
+
+[Line: HTTP_POST_Upload_Master_STK_UOM]
+
+	Fields 				: JSONUploadCMPTallyCode_STK_UOM,JSONUploadCMPTallyName_STK_UOM,JSONUploadCMPTallySerial_STK_UOM,+
+						  JSONUploadCMPTallyrequesttype_STK_UOM
+	Explode				: JSONUpload_STK_UOM	: yes
+
+[Field: JSONUploadCMPTallyCode_STK_UOM]
+		
+	Set As 				: $VIMCompanyCode:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallycode"
+	
+[Field: JSONUploadCMPTallyName_STK_UOM]
+		
+	Set As 				: $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: "tallyname"
+	
+[Field: JSONUploadCMPTallySerial_STK_UOM]
+		
+	Set As 				: $$LicenseInfo:SerialNumber
+				
+	JSONTag				: "tallyserialno"
+	
+[Field: JSONUploadCMPTallyrequesttype_STK_UOM]
+		
+	Set As 				: "UOM"
+				
+	JSONTag				: "requesttype"
+	
+[Part: JSONUpload_STK_UOM]
+	
+	Lines				: JSONUpload_STK_UOM
+
+	Repeat				: JSONUpload_STK_UOM	: Unit
+
+	Scroll				: Vertical
+	
+[Line: JSONUpload_STK_UOM]
+	
+	Field				: JSONUploaduomname,JSONUploaduomcode,JSONUploaduomshortcode,JSONUploaduomdecimals,JSONUploaduomguid,+
+						  JSONUploadSTKUOMipaddress,JSONUploadSTKUOMsystemname,JSONUploadSTKUOMcreateduser
+	
+	JSONTag				: "uomlist"
+
+[Field: JSONUploaduomname]
+		
+	Set As 				: if NOT $$IsEmpty:$NAME	Then $NAME Else "Null" 
+				
+	JSONTag				: "uomname"
+	
+[Field: JSONUploaduomcode]
+		
+	Set As 				: if NOT $$IsEmpty:$GSTRepUoM	Then $GSTRepUoM Else "Null" 
+					
+	JSONTag				: "uomcode"
+	
+[Field: JSONUploaduomshortcode]
+		
+	Set As 				: if NOT $$IsEmpty:$ORIGINALNAME	Then $ORIGINALNAME Else "Null" 
+				
+	JSONTag				: "uomshortcode"
+	
+[Field: JSONUploaduomdecimals]
+		
+	Set As 				: if NOT $$IsEmpty:$DecimalPlaces	Then $DecimalPlaces Else "Null" 
+				
+	JSONTag				: "uomdecimals"
+	
+	
+[Field: JSONUploaduomguid]
+		
+	Set As 				: if NOT $$IsEmpty:$GUID	Then $GUID Else "Null" 
+				
+	JSONTag				: "uomguid"
+	
+	
+[Field: JSONUploadSTKUOMipaddress]
+		
+	Set As 				: $$SysInfo:IPAddress
+				
+	JSONTag				: "ipaddress"
+	
+[Field: JSONUploadSTKUOMsystemname]
+		
+	Set As 				: $$SysInfo:SystemName
+				
+	JSONTag				: "systemname"
+	
+[Field: JSONUploadSTKUOMcreateduser]
+		
+	Set As 				: $$SysInfo:WindowsUser
+				
+	JSONTag				: "createduser"
+
+
+
+
+
+

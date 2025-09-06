@@ -1,0 +1,499 @@
+
+
+[Report: HTTP_POST_Upload_Trans_Sales_ITEM_Wise]
+
+	Set		: SVExportFormat    : $$SysName:Utf8JSON
+	Set		: SVExportLanguage	: $$SysName:UTF8JSON
+
+	Form  				: HTTP_POST_Upload_Trans_Sales_ITEM_Wise
+	Object		    	: Voucher	:	($$LocaleString:"ID :"+$$LocaleString:##MasterID)
+	
+	Plain JSON 			: No
+	Export Empty Fields	: Yes
+	
+		
+[Form: HTTP_POST_Upload_Trans_Sales_ITEM_Wise]
+	
+    Parts 				: HTTP_POST_Upload_Trans_Sales_ITEM_Wise
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Upload_Trans_Sales_ITEM_Wise]
+
+    Lines				: HTTP_POST_Upload_Trans_Sales_ITEM_Wise
+	
+	Scroll				: Vertical
+	
+
+[Line: HTTP_POST_Upload_Trans_Sales_ITEM_Wise]
+
+	Fields 				: JSONUploadtallycode_Sales_ITEM_Wise,JSONUploadtallyname_Sales_ITEM_Wise,JSONUploadtallyserialno_Sales_ITEM_Wise,+
+						  JSONUploadsalesguid_Sales_ITEM_Wise,JSONUploadipaddress_Sales_ITEM_Wise,JSONUploadsystemname_Sales_ITEM_Wise,+
+						  JSONUploadcreateduser_Sales_ITEM_Wise,JSONUploadrequesttype_Sales_ITEM_Wise
+						  
+	Explode				: UploadTransSalesITEMWiseVoucher	: Yes
+						  
+[Field: JSONUploadtallycode_Sales_ITEM_Wise]
+	
+	Set as				: $VIMCompanyCode:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallycode"
+	
+[Field: JSONUploadtallyname_Sales_ITEM_Wise]
+	
+	Set as				: $Name:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallyname"
+	
+[Field: JSONUploadtallyserialno_Sales_ITEM_Wise]
+	
+	Set as				: $$LicenseInfo:SerialNumber
+	
+	JSONTag				: "tallyserialno"
+	
+[Field: JSONUploadsalesguid_Sales_ITEM_Wise]
+	
+	Set as				: if NOT $$IsEmpty:$GUID Then $GUID Else ""
+	
+	JSONTag				: "salesguid"
+	
+[Field: JSONUploadipaddress_Sales_ITEM_Wise]
+	
+	Set as				: $$SysInfo:IPAddress
+	
+	JSONTag				: "ipaddress"
+	
+[Field: JSONUploadsystemname_Sales_ITEM_Wise]
+	
+	Set as				: $$SysInfo:SystemName
+	
+	JSONTag				: "systemname"
+	
+[Field: JSONUploadcreateduser_Sales_ITEM_Wise]
+	
+	Set as				: $$SysInfo:WindowsUser
+	
+	JSONTag				: "createduser"
+	
+[Field: JSONUploadrequesttype_Sales_ITEM_Wise]
+	
+	Set as				: "SALES"
+	
+	JSONTag				: "requesttype"
+	
+[Part: UploadTransSalesITEMWiseVoucher]
+	
+	Line				: UploadTransSalesITEMWiseVoucher
+	
+;	Repeat				: UploadTransSalesITEMWiseVoucher	: AllLedgerEntries
+	
+[Line: UploadTransSalesITEMWiseVoucher]
+	
+	Field				: UploadTransSalesITEMWiseinvoicenumber,UploadTransSalesITEMWiseinvoicedate,UploadTransSalesITEMWisecustomername,+
+						  UploadTransSalesITEMWiseinvoicemode,UploadTransSalesITEMWisereference,UploadTransSalesITEMWisesalesledger,+
+						  UploadTransSalesITEMWisedeliverynoteno,UploadTransSalesITEMWisedeliverynotedate,UploadTransSalesITEMWisedispatchdocno,+
+						  UploadTransSalesITEMWisedipatchthrough,UploadTransSalesITEMWisedestination,UploadTransSalesITEMWiselrrnumber,+
+						  UploadTransSalesITEMWiselrrdate,UploadTransSalesITEMWisevehiclenumber,UploadTransSalesITEMWiseordernumber,+
+						  UploadTransSalesITEMWiseorderdate,UploadTransSalesITEMWisemodeofpayment,UploadTransSalesITEMWiseotherreference,+
+						  UploadTransSalesITEMWisetermsofdelivery,UploadTransSalesITEMWisebuyername,UploadTransSalesITEMWisebuyeraddress,+
+						  UploadTransSalesITEMWisecountry,UploadTransSalesITEMWisebuyerstate,UploadTransSalesITEMWiseplaceofsupply,+
+						  UploadTransSalesITEMWisebuyergstinnumber,UploadTransSalesITEMWisedeliveryname,UploadTransSalesITEMWisedeliveryaddress,+
+						  UploadTransSalesITEMWisedeliverystate,UploadTransSalesITEMWisedeliverygstinnumber,UploadTransSalesITEMWiseinvoicevalue
+						  
+	Explode				: UploadTransSalesITEM		: Yes
+	Explode				: UploadTransSalesLedger	: Yes;if @SalesAsService!= " End of List" and @SalesAsService!= "" Then "Yes" Else "NO"
+	
+	JSONTag				: "saleslist"
+	
+[Field: UploadTransSalesITEMWiseinvoicenumber]
+	
+	Set as				: if NOT $$IsEmpty:$VoucherNumber	Then $VoucherNumber Else "Null"
+	
+	JSONTag				: "invoicenumber"
+	
+[Field: UploadTransSalesITEMWiseinvoicedate]
+	
+	Set as				: if NOT $$IsEmpty:$DATE	Then $$DDMMYYYYDateFormat:$Date:"-" Else "Null"
+	
+	JSONTag				: "invoicedate"
+	
+[Field: UploadTransSalesITEMWisecustomername]
+	
+	Set as				: if NOT $$IsEmpty:$PARTYLEDGERNAME	Then $PARTYLEDGERNAME Else "Null"
+	
+	JSONTag				: "customername"
+	
+[Field: UploadTransSalesITEMWiseinvoicemode]
+	
+	Set as				: $PERSISTEDVIEW;"Inventory View";if NOT $$IsEmpty:$PARTYLEDGERNAME	Then $PARTYLEDGERNAME Else "Null"
+	
+	JSONTag				: "invoicemode"
+
+[Field: UploadTransSalesITEMWisereference]
+	
+	Set as				: if NOT $$IsEmpty:$REFERENCE	Then $REFERENCE Else "Null"
+	
+	JSONTag				: "reference"
+	
+[Field: UploadTransSalesITEMWisesalesledger]
+	
+	Set as				: if NOT $$IsEmpty:@LedgerName	Then @LedgerName Else "Null"
+
+	LedgerName			: $$CollectionField:$LedgerAlloc:1:InventoryEntries
+
+	JSONTag				: "salesledger"
+	
+[Field: UploadTransSalesITEMWisedeliverynoteno]
+	
+	Set as				: if NOT $$IsEmpty:$BasicShipDeliveryNote	Then $BasicShipDeliveryNote Else "Null"
+	
+	JSONTag				: "deliverynoteno"
+	
+[Field: UploadTransSalesITEMWisedeliverynotedate]
+	
+	Set as				: if NOT $$IsEmpty:$BASICSHIPPINGDATE	Then $$DDMMYYYYDateFormat:$BASICSHIPPINGDATE:"-" Else "Null"
+	
+	JSONTag				: "deliverynotedate"
+	
+[Field: UploadTransSalesITEMWisedispatchdocno]
+	
+	Set as				: if NOT $$IsEmpty:$BASICSHIPDOCUMENTNO	Then $BASICSHIPDOCUMENTNO Else "Null"
+	
+	JSONTag				: "dispatchdocno"
+	
+[Field: UploadTransSalesITEMWisedipatchthrough]
+	
+	Set as				: if NOT $$IsEmpty:$BASICSHIPPEDBY	Then $BASICSHIPPEDBY Else "Null"
+	
+	JSONTag				: "dipatchthrough"
+	
+[Field: UploadTransSalesITEMWisedestination]
+	
+	Set as				: if NOT $$IsEmpty:$BASICFINALDESTINATION	Then $BASICFINALDESTINATION Else "Null"
+	
+	JSONTag				: "destination"
+	
+[Field: UploadTransSalesITEMWiselrrnumber]
+	
+	Set as				: if NOT $$IsEmpty:$BILLOFLADINGNO	Then $BILLOFLADINGNO Else "Null"
+	
+	JSONTag				: "lrrnumber"
+	
+[Field: UploadTransSalesITEMWiselrrdate]
+	
+	Set as				: if NOT $$IsEmpty:$BillofLadingDate	Then $$DDMMYYYYDateFormat:$BillofLadingDate:"-" Else "Null"
+	
+	JSONTag				: "lrrdate"
+	
+[Field: UploadTransSalesITEMWisevehiclenumber]
+	
+	Set as				: if NOT $$IsEmpty:$BASICSHIPVESSELNO	Then $BASICSHIPVESSELNO Else "Null"
+	
+	JSONTag				: "vehiclenumber"
+	
+[Field: UploadTransSalesITEMWiseordernumber]
+	
+	Set as				: if NOT $$IsEmpty:$BASICPURCHASEORDERNO	Then $BASICPURCHASEORDERNO Else "Null"
+	
+	JSONTag				: "ordernumber"
+	
+[Field: UploadTransSalesITEMWiseorderdate]
+	
+	Set as				: if NOT $$IsEmpty:$BASICORDERDATE	Then $$DDMMYYYYDateFormat:$BASICORDERDATE:"-" Else "Null"
+	
+	JSONTag				: "orderdate"
+	
+[Field: UploadTransSalesITEMWisemodeofpayment]
+	
+	Set as				: if NOT $$IsEmpty:$BASICDUEDATEOFPYMT	Then $BASICDUEDATEOFPYMT Else "Null"
+	
+	JSONTag				: "modeofpayment"
+	
+[Field: UploadTransSalesITEMWiseotherreference]
+	
+	Set as				: if NOT $$IsEmpty:$BASICORDERREF	Then $BASICORDERREF Else "Null"
+	
+	JSONTag				: "otherreference"
+	
+[Field: UploadTransSalesITEMWisetermsofdelivery]
+	
+	Set as				: if NOT $$IsEmpty:$BASICORDERTERMS	Then $BASICORDERTERMS Else "Null"
+	
+	JSONTag				: "termsofdelivery"
+	
+[Field: UploadTransSalesITEMWisebuyername]
+	
+	Set as				: if NOT $$IsEmpty:$PARTYNAME	Then $PARTYNAME Else "Null"
+	
+	JSONTag				: "buyername"
+	
+[Field: UploadTransSalesITEMWisebuyeraddress]
+	
+	Set as				: if NOT $$IsEmpty:@Address	Then @Address Else "Null" 
+
+	Address1			: $$CollectionField:$ADDRESS:1:ADDRESS
+	Address2			: $$CollectionField:$ADDRESS:2:ADDRESS
+	Address3			: $$CollectionField:$ADDRESS:3:ADDRESS
+	
+	Address				: $$LocaleString:@Address1+$$LocaleString:" , "+$$LocaleString:@Address2+$$LocaleString:" , "++
+						  $$LocaleString:@Address3
+						  
+	JSONTag				: "buyeraddress"
+	
+[Field: UploadTransSalesITEMWisecountry]
+	
+	Set as				: if NOT $$IsEmpty:$COUNTRYOFRESIDENCE	Then $COUNTRYOFRESIDENCE Else "Null"
+	
+	JSONTag				: "country"
+
+[Field: UploadTransSalesITEMWisebuyerstate]
+	
+	Set as				: if NOT $$IsEmpty:$STATENAME	Then $STATENAME Else "Null"
+	
+	JSONTag				: "buyerstate"
+	
+[Field: UploadTransSalesITEMWiseplaceofsupply]
+	
+	Set as				: if NOT $$IsEmpty:$PLACEOFSUPPLY	Then $PLACEOFSUPPLY Else "Null"
+	
+	JSONTag				: "placeofsupply"
+	
+[Field: UploadTransSalesITEMWisebuyergstinnumber]
+	
+	Set as				: if NOT $$IsEmpty:$PARTYGSTIN	Then $PARTYGSTIN Else "Null"
+	
+	JSONTag				: "buyergstinnumber"
+	
+[Field: UploadTransSalesITEMWisedeliveryname]
+	
+	Set as				: if NOT $$IsEmpty:$BASICBUYERNAME	Then $BASICBUYERNAME Else "Null"
+	
+	JSONTag				: "deliveryname"
+	
+[Field: UploadTransSalesITEMWisedeliveryaddress]
+	
+	Set as				: if NOT $$IsEmpty:@Address	Then @Address Else "Null" 
+
+	Address1			: $$CollectionField:$BASICBUYERADDRESS:1:BASICBUYERADDRESS
+	Address2			: $$CollectionField:$BASICBUYERADDRESS:2:BASICBUYERADDRESS
+	Address3			: $$CollectionField:$BASICBUYERADDRESS:3:BASICBUYERADDRESS
+	
+	Address				: $$LocaleString:@Address1+$$LocaleString:" , "+$$LocaleString:@Address2+$$LocaleString:" , "++
+						  $$LocaleString:@Address3
+						  
+	JSONTag				: "deliveryaddress"
+	
+[Field: UploadTransSalesITEMWisedeliverystate]
+	
+	Set as				: if NOT $$IsEmpty:$CONSIGNEESTATENAME	Then $CONSIGNEESTATENAME Else "Null"
+	
+	JSONTag				: "consigneestate"
+	
+[Field: UploadTransSalesITEMWisedeliverygstinnumber]
+	
+	Set as				: if NOT $$IsEmpty:$CONSIGNEEGSTIN	Then $CONSIGNEEGSTIN Else "Null"
+	
+	JSONTag				: "consigneegstinnumber"
+	
+[Field: UploadTransSalesITEMWiseinvoicevalue]
+			
+	Set as				: if NOT $$IsEmpty:$$AsAmount:$AMOUNT	Then $$String:$AMOUNT:"NoComma" Else "Null"
+
+	JSONTag				: "invoicevalue"
+	
+[Part: UploadTransSalesITEM]
+	
+	Line				: UploadTransSalesITEM
+
+	Repeat				: UploadTransSalesITEM : InventoryEntries
+	
+[Line: UploadTransSalesITEM]
+	
+	Field				: /*UploadTransSalesITEMinvoicenumber,*/UploadTransSalesITEMproduct,UploadTransSalesITEMproductdescription,+
+						  UploadTransSalesITEMparent,UploadTransSalesITEMpartno,UploadTransSalesITEMproductgodown,+
+						  UploadTransSalesITEMunit,UploadTransSalesITEMproductqty,UploadTransSalesITEMproductrate,+
+						  UploadTransSalesITEMproducthsn,UploadTransSalesITEMproductigstpercentage,UploadTransSalesITEMproductcgstpercentage,+
+						  UploadTransSalesITEMproductsgstpercentage,UploadTransSalesITEMtaxamount,UploadTransSalesITEMtaxableamount,+
+						  UploadTransSalesITEMproductvalue
+						  
+	JSONTag				: "vchproductlist"
+	
+[Field: UploadTransSalesITEMinvoicenumber]
+			
+	Set as				: if NOT $$IsEmpty:$VoucherNumber	Then $VoucherNumber Else "Null"
+
+	JSONTag				: "invoicenumber"
+	
+[Field: UploadTransSalesITEMproduct]
+			
+	Set as				: if NOT $$IsEmpty:$StockItemName	Then $StockItemName Else "Null"
+
+	JSONTag				: "product"
+	
+[Field: UploadTransSalesITEMproductdescription]
+			
+	Set as				: if NOT $$IsEmpty:@desc	Then @desc Else "Null"
+
+	desc				: $$LocaleString:$$GetInfoFromHierarchy:$StockItemName:"StockItem":"HSN":@@VchDate:"GST"
+	
+	JSONTag				: "productdescription"
+	
+[Field: UploadTransSalesITEMparent]
+			
+	Set as				: if NOT $$IsEmpty:$Parent:StockItem:$StockItemName	Then $Parent:StockItem:$StockItemName Else "Null"
+
+	JSONTag				: "parent"
+	
+[Field: UploadTransSalesITEMpartno]
+			
+	Set as				: if NOT $$IsEmpty:$PartNo:StockItem:$StockItemName	Then $PartNo:StockItem:$StockItemName Else "Null"
+
+	JSONTag				: "partno"
+	
+[Field: UploadTransSalesITEMproductgodown]
+			
+	Set as				: if NOT $$IsEmpty:$GODOWNNAME	Then $GODOWNNAME Else "Null"
+
+	JSONTag				: "productgodown"
+	
+[Field: UploadTransSalesITEMunit]
+
+	Use					: Rate Units Field
+	
+	Set as				: if NOT $$IsEmpty:$Rate	Then $Rate Else "Null"
+
+	JSONTag				: "unit"
+	
+[Field: UploadTransSalesITEMproductqty]
+			
+	Set as				: if NOT $$IsEmpty:$$Number:$ActualQty	Then $$Number:$ActualQty Else "Null"
+
+	JSONTag				: "productqty"
+	
+[Field: UploadTransSalesITEMproductrate]
+			
+	Set as				: if NOT $$IsEmpty:$$Number:$Rate	Then $$Number:$Rate Else "Null"
+
+	JSONTag				: "productrate"
+	
+[Field: UploadTransSalesITEMproducthsn]
+			
+	Set as				: if NOT $$IsEmpty:@HsnCd	Then @HsnCd Else "Null"
+
+	HsnCd				: $$StringFindAndReplace:($(StockItem, $StockItemName).GSTDetails[Last].HSNCODE):".":"";$$LocaleString:$$GetInfoFromHierarchy:$StockItemName:"StockItem":"HSNCode":@@VchDate:"GST"
+	
+	JSONTag				: "producthsn"
+	
+[Field: UploadTransSalesITEMproductigstpercentage]
+			
+	Set as				: if NOT $$IsEmpty:@GstIGSTRt	Then @GstIGSTRt Else "Null"
+
+	GstIGSTRt			: $GSTClsfnIGSTRateEx;$$GetInfoFromHierarchy:$StockItemName:"StockItem":"GSTRate":@@VchDate:"GST":0:@@IGSTDutyHead
+
+	JSONTag				: "productigstpercentage"
+
+[Field: UploadTransSalesITEMproductcgstpercentage]
+			
+	Set as				: if NOT $$IsEmpty:@GstCGSTRt	Then @GstCGSTRt Else "Null"
+
+	GstCGSTRt			: $GSTClsfnCGSTRateEx;$$GetInfoFromHierarchy:$StockItemName:"StockItem":"GSTRate":@@VchDate:"GST":0:@@CGSTDutyHead
+
+	JSONTag				: "productcgstpercentage"
+	
+[Field: UploadTransSalesITEMproductsgstpercentage]
+			
+	Set as				: if NOT $$IsEmpty:@GstSGSTRt	Then @GstSGSTRt Else "Null"
+
+	GstSGSTRt			: $GSTClsfnSGSTRateEx;$$GetInfoFromHierarchy:$StockItemName:"StockItem":"GSTRate":@@VchDate:"GST":0:@@SGSTDutyHead
+
+	JSONTag				: "productsgstpercentage"
+	
+[Field: UploadTransSalesITEMtaxamount]
+			
+	Set as				: if NOT $$IsEmpty:@taxamount	Then $$String:@taxamount:"NoComma" Else "Null"
+
+	GstIGSTRt			: $$GetInfoFromHierarchy:$StockItemName:"StockItem":"GSTRate":@@VchDate:"GST":0:@@IGSTDutyHead
+	
+	taxamount			: $$Number:$AMOUNT*$$Number:$GSTClsfnIGSTRateEx%
+
+	JSONTag				: "taxamount"
+	
+[Field: UploadTransSalesITEMtaxableamount]
+			
+	Set as				: if NOT $$IsEmpty:@taxableamount	Then $$String:@taxableamount:"NoComma" Else "Null"
+
+;	GstIGSTRt			: $$GetInfoFromHierarchy:$StockItemName:"StockItem":"GSTRate":@@VchDate:"GST":0:@@IGSTDutyHead
+	
+	taxamount			: $$Number:$AMOUNT*$$Number:$GSTClsfnIGSTRateEx%
+	
+	taxableamount		: $$Number:$AMOUNT+$$Number:@taxamount
+
+	JSONTag				: "taxableamount"
+
+[Field: UploadTransSalesITEMproductvalue]
+			
+	Set as				: if NOT $$IsEmpty:$$AsAmount:$AMOUNT	Then $$String:$AMOUNT:"NoComma" Else "Null"
+
+	JSONTag				: "productvalue"
+	
+[Part: UploadTransSalesLedger]
+	
+	Line				: UploadTransSalesLedger
+	
+	Repeat				: UploadTransSalesLedger	: UploadTransSalesLedger
+	
+[Collection:UploadTransSalesLedger]
+	
+	Source Collection 	: .
+	Walk	: LEDGERENTRIES
+	
+	Fetch	: VoucherNumber,LEDGERNAME,BasicRateOfInvoiceTax,AMOUNT
+	
+	Filter	: UploadTransSalesLedger
+	
+[System: Formulae]
+	
+	UploadTransSalesLedger	: $LedgerName!=$PARTYLEDGERNAME
+	
+	
+[Line: UploadTransSalesLedger]
+	
+	Field				: /*UploadTransSalesLedgerinvoicenumber,*/UploadTransSalesLedgeradditionalledger,UploadTransSalesLedgerparent,+
+						  UploadTransSalesLedgerrateofpercentage,UploadTransSalesLedgeradditionalledgervalue
+						  
+	JSONTag				: "vchledgerlist"
+						  
+[Field: UploadTransSalesLedgerinvoicenumber]
+			
+	Set as				: If NOT $$IsEmpty:$VoucherNumber	Then $VoucherNumber Else "Null"
+
+	JSONTag				: "invoicenumber"
+	
+[Field: UploadTransSalesLedgeradditionalledger]
+			
+	Set as				: if NOT $$IsEmpty:$LEDGERNAME	Then $LEDGERNAME Else "Null"
+
+	JSONTag				: "additionalledger"
+	
+[Field: UploadTransSalesLedgerparent]
+			
+	Set as				: if NOT $$IsEmpty:$Parent:LEDGER:$LEDGERNAME	Then $Parent:LEDGER:$LEDGERNAME Else "Null"
+
+	JSONTag				: "parent"
+	
+[Field: UploadTransSalesLedgerrateofpercentage]
+			
+	Set as				: if NOT $$IsEmpty:$BasicRateOfInvoiceTax	Then $BasicRateOfInvoiceTax Else "Null"
+
+	JSONTag				: "rateofpercentage"
+	
+[Field: UploadTransSalesLedgeradditionalledgervalue]
+			
+	Set as				: if NOT $$IsEmpty:$$AsAmount:$AMOUNT	Then $$String:$AMOUNT:"NoComma" Else "Null"
+
+	JSONTag				: "additionalledgervalue"
+
+
+
+
+
+

@@ -1,0 +1,775 @@
+;
+;
+;[#Menu: Configuration]
+;  
+;		Add : Indent 	: after : @@locLicensing    : " "
+;		Add : Key Item 	: after : " "       		: Integration Config Setup : S : +
+;								 Alter : DownLoadUploadSetup : $$IsCmpOwner or @@VIMEnableintegration
+
+;	
+;[Report: DownLoadUploadSetup]
+;	
+;	Form   : DownLoadUploadSetup
+;	Object : Company
+;	
+;[Form: DownLoadUploadSetup]
+;	
+;	Part : VIMCMPOperName,DownLoadUploadSetup
+;
+;	Background				: White
+;
+;;	Height                  : 45% Screen
+;	Width                   : 70% Screen
+;	HorizontalAlign 		: Centre
+;	VerticalAlign   		: Centre
+;	
+;;
+;[Part: VIMCMPOperName]
+;
+;    Line            : VIMCMPOperName
+;    Horizontal Align: Centre
+
+[Line: VIMCMPOperName]
+
+        Field       : Medium Prompt,Uploadsetupintegration
+
+        Local       : Field : Medium Prompt : Info   : $$LocaleString:"Enable upload Integration ?"
+		Local       : Field : Medium Prompt : Color	: Blue
+		;Local		: Field	:Uploadsetupintegration:Use:Logical field
+		Local      	 	: 	Field : Medium Prompt : Color	  : Royal Blue
+	Local 			: 	Field : Default 	  : Style     : Normal Bold
+	Space Top		: 	0.25
+
+	Explode:DownLoadUploadSetup:$VIMEnableintegrationUpload
+	
+[Field:Uploadsetupintegration]
+	Use:Logical field
+	 Storage     	: 	VIMEnableintegrationUpload
+	
+[Part: DownLoadUploadSetup]
+	
+	Space Top 		: 1.5
+	Line 			: VIMDownSubTitile1,/*VIMMSTUploadLedgergroupURL,VIMMSTUploadLedgerURL,*/VIMMSTStockgroupUploadURL,VIMMSTUploadURL, VIMMSTStockJournalUploadURL,VIMMSTPurchaseUploadURL;,VIMMSTDownloadURL;,VIMDownSubTitile2;,VIMTRANSUploadURL,VIMTRANSDownloadURL/*,+
+					  ;VIMDownSubTitile3,VIMTimeHrs,VIMDownSubTitile4,VIMTruncateStatusFile,VIMTruncateStatusLogFile*/
+					
+
+	Local       	: Field : Medium Prompt : Space Left	: 3
+	Local       	: Field : Medium Prompt : Width			: @@MediumWidth+7
+	
+[Line: VIMDownSubTitile1]
+	
+	Fields      	: Medium Prompt
+	Local       	: Field : Medium Prompt : Info    	: $$LocaleString:"Masters URL :"
+	Local       	: Field : Medium Prompt	: Color		: Blue
+	Local       	: Field : Medium Prompt	: Border	: Double Bottom
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Normal Bold
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+[Line: VIMMSTUploadLedgergroupURL]
+	
+	Fields      	: Medium Prompt, VIMMSTUploadLedgergroupURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Ledger Group Master Upload URL :"
+	Space Top   	: 1
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMMSTUploadLedgergroupURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMMSTUploadLedgergroupURL
+	 Full Width 	: Yes
+	 Max			: 1000
+	 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+[Line: VIMMSTUploadLedgerURL]
+	
+	Fields      	: Medium Prompt, VIMMSTUploadLedgerURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Ledger Master Upload URL :"
+	Space Top   	: 1
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMMSTUploadLedgerURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMMSTUploadLedgerURL
+	 Full Width 	: Yes
+	 Max			: 1000
+	 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+[Line: VIMMSTStockgroupUploadURL]
+	
+	Fields      	: Medium Prompt, VIMMSTStockgroupUploadURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Product Group Master Upload URL :"
+	Space Top   	: 1
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMMSTStockgroupUploadURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMMSTStockgroupUploadURL
+	 Full Width 	: Yes
+	 Max			: 1000
+	 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[Line: VIMMSTUploadURL]
+	
+	Fields      	: Medium Prompt, VIMMSTUploadURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Product Master Upload URL :"
+	Space Top   	: 1
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMMSTUploadURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMMSTUploadURL
+	 Full Width 	: Yes
+	 Max			: 1000
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[Line: VIMMSTStockJournalUploadURL]
+	
+	Fields      	: Medium Prompt, VIMMSTStockJournalUploadURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Stock Journal Transation Upload URL :"
+	Space Top   	: 1
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMMSTStockJournalUploadURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMMSTStockJournalUploadURL
+	 Full Width 	: Yes
+	 Max			: 1000
+	 
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[Line: VIMMSTPurchaseUploadURL]
+	
+	Fields      	: Medium Prompt, VIMMSTPurchaseUploadURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Purchase Transation Upload URL :"
+	Space Top   	: 1
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMMSTPurchaseUploadURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMMSTPurchaseUploadURL
+	 Full Width 	: Yes
+	 Max			: 1000
+	 
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+[Line: VIMMSTDownloadURL]
+	
+	Fields      	: Medium Prompt, VIMMSTDownloadURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Masters Download URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMMSTDownloadURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMMSTDownloadURL
+	 Full Width 	: Yes	 
+	 Max			: 1000
+
+[Line: VIMDownSubTitile2]
+	
+	Fields      	: Medium Prompt
+	Local       	: Field : Medium Prompt : Info    	: $$LocaleString:"Transactions URL :"
+	Local       	: Field : Medium Prompt	: Color		: Blue
+	Local       	: Field : Medium Prompt	: Border	: Double Bottom
+	Space Top   	: 1
+	Local 			: Field : Default : Style  : Normal Bold
+
+
+[Line: VIMTRANSUploadURL]
+	
+	Fields      	: Medium Prompt, VIMTRANSUploadURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Transactions Upload URL :"
+	Space Top   	: 1
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSUploadURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSUploadURL
+	 Full Width 	: Yes
+	 Max			: 1000
+	 
+[Line: VIMTRANSDownloadURL]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Sales Download URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURL
+	 Full Width 	: Yes	
+	 Max			: 1000
+	 
+[Line: VIMTRANSDownloadURLStatus]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURLStatus
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Sales Status URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadURLStatus]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURLStatus
+	 Full Width 	: Yes	
+	 Max			: 1000
+	 
+[Line: VIMTRANSDownloadURLPur]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURLPur
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Purchase Download URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadURLPur]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURLPur
+	 Full Width 	: Yes	
+	 Max			: 1000
+	 
+[Line: VIMTRANSDownloadURLPurStatus]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURLPurStatus
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Purchase Status URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadURLPurStatus]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURLPurStatus
+	 Full Width 	: Yes	
+	 Max			: 1000
+
+[Line: VIMDownSubTitile3]
+	
+	Fields      	: Medium Prompt
+	Local       	: Field : Medium Prompt : Info    	: $$LocaleString:"Auto Schedule :"
+	Local       	: Field : Medium Prompt	: Color		: Blue
+	Local       	: Field : Medium Prompt	: Border	: Double Bottom
+	Space Top   	: 1
+	Local 			: Field : Default : Style  : Normal Bold
+
+
+[Line: VIMTimeHrs]
+	
+	Fields      	: Medium Prompt, VIMTimeHrs
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Time :"
+	Space Top   	: 1
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTimeHrs]
+	
+     Use        	: Name Field
+     Storage    	: VIMTimeHrs
+	 
+[Line: VIMDownSubTitile4]
+	
+	Fields      	: Medium Prompt
+	Local       	: Field : Medium Prompt : Info    	: $$LocaleString:"Other Config:"
+	Local       	: Field : Medium Prompt	: Color		: Blue
+	Local       	: Field : Medium Prompt	: Border	: Double Bottom
+	Space Top   	: 1
+	Local 			: Field : Default : Style  : Normal Bold
+
+
+[Line :VIMTruncateStatusFile]
+	
+	Fields 			: Medium Prompt,Logical Field
+	
+	Local 			: Field	: Medium Prompt : Info 			: "Clear data download/Upload log ?"
+	Local 			: Field	: Logical Field : Storage 		: VIMTruncateStatusFile	 
+	Local 			: Field	: Logical Field : Show Table 	: Always	
+    Local 			: Field	: Medium Prompt : Style  		: Small Bold	
+    Local 			: Field	: Logical Field : Style  		: Small Bold
+	
+	Space Top 		: 1
+
+[Line: VIMTruncateStatusLogFile]
+     
+    Fields 			: Medium Prompt,VIMTruncateStatusLogFile
+	
+	Local 			: Field : Medium Prompt : Info 			: "Frequency (Day of every month) "		
+    Local 			: Field : Medium Prompt : Style  		: Small Bold
+
+	Space Top 		: 1
+	Space Bottom	: 3
+
+[Field: VIMTruncateStatusLogFile]
+
+	Use     		: Name Field
+	Table   		: VIMTruncateStatusLogFile
+	Storage 		: VIMTruncateStatusLogFile
+	Show Table 		: Always
+	Set As 			: "10"
+	Width       	: @@NumberWidth
+	Skip  			: $VIMTruncateStatusFile=No
+	Set Always 		: Yes
+	Style 			: Small Bold
+	
+
+[Collection: VIMTruncateStatusLogFile]
+
+	Title			: "Days"			
+
+    List 			:  "1","2","3","4","5","6","7"
+	List 			:  "8","9","10","11","12","13","14"
+	List 			:  "15","16","17","18","19","20","21"
+	List 			:  "22","23","24","25","26","27","28"
+
+
+
+
+
+
+
+;[Line : VIMDownLoadDate]
+;	
+;	Fields          : Medium Prompt, VIMDownLoadDate
+;	Local       	: Field : Medium Prompt : Info    : $$LocaleString:"Last Downloaded Date :"
+;	Local 			: Field : Default : Style  : Small Bold
+;	Space Top   	: 1
+;	
+;[Field : VIMDownLoadDate]
+;	
+;   Use   : Name Field
+;   Set As : $$String:##LastDownLoadDate+" at "+$$String:##LastDownLoadTime
+;   skip : yes
+;;   Read Only 
+;
+;[Line : VIMUploadDate]
+;	
+;	Fields          : Medium Prompt, VIMUploadDate
+;	Local       : Field : Medium Prompt : Info    : $$LocaleString:"Last Uploaded Date :"
+;	;Invisible   : NOT $IsAccountingOn OR NOT $IsInventoryOn
+;	Local : Field : Default : Style  : Small Bold
+;	Space Top   : 1
+;	Space Bottom   : 1
+;	
+;[Field : VIMUploadDate]
+;	
+;   Use   : Name Field
+;   Set As : $$String:##LastUploadDate+" at "+$$String:##LastUploadTime
+;   skip : yes
+;
+;
+;
+;[System : Variable]
+;	
+;	Variable : Last DownLoad Date
+;	
+;    Variable : Last DownLoad Time
+;	
+;	Variable : Last Upload Date
+;	
+;    Variable : Last Upload Time
+;	
+;
+;[Variable : Last DownLoad Date]
+;	
+;	Type : Date
+;	Persistent : Yes
+;
+;[Variable : Last DownLoad Time]
+;	
+;	Type : String
+;	Persistent : Yes
+;
+;[Variable : Last Upload Date]
+;	
+;	Type : Date
+;	Persistent : Yes
+;
+;
+;[Variable : Last Upload Time]
+;	
+;	Type : String
+;	Persistent : Yes
+;
+;
+;
+;[System : Variable]
+;	
+;     Variable : Status Variable
+;
+;[Variable : Status Variable]
+;	
+;	Type : String
+;  
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;old
+;
+;[#Menu: Configuration]
+;  
+;		Add : Indent 	: after : @@locLicensing    : " "
+;		Add : Key Item 	: after : " "       		: Integration Config Setup : S : +
+;								 Alter : DownLoadUploadSetup : $$IsCmpOwner or @@VIMEnableintegration
+;
+;	
+;[Report: DownLoadUploadSetup]
+;	
+;	Form   : DownLoadUploadSetup
+;	Object : Company
+;	
+;[Form: DownLoadUploadSetup]
+;	
+;	Part : VIMCMPOperName,DownLoadUploadSetup
+;
+;	Background				: White
+;
+;;	Height                  : 45% Screen
+;	Width                   : 70% Screen
+;	HorizontalAlign 		: Centre
+;	VerticalAlign   		: Centre
+;	
+;
+;[Part: VIMCMPOperName]
+;
+;    Line            : VIMCMPOperName
+;    Horizontal Align: Centre
+;
+;[Line: VIMCMPOperName]
+;
+;        Field       : FormSubTitle
+;
+;        Local       : Field : FormSubTitle : Info   : $$LocaleString:"Integration Configuration"
+;		Local       : Field : FormSubTitle : Color	: Blue
+;		
+;[Part: DownLoadUploadSetup]
+;	
+;	Space Top 		: 1.5
+;	Line 			: VIMDownSubTitile1,VIMMSTUploadURL,VIMMSTDownloadURL,VIMDownSubTitile2,VIMTRANSUploadURL,VIMTRANSDownloadURL/*,+
+;					  VIMDownSubTitile3,VIMTimeHrs,VIMDownSubTitile4,VIMTruncateStatusFile,VIMTruncateStatusLogFile*/
+;					
+;
+;	Local       	: Field : Medium Prompt : Space Left	: 3
+;	Local       	: Field : Medium Prompt : Width			: @@MediumWidth+7
+;	
+;[Line: VIMDownSubTitile1]
+;	
+;	Fields      	: Medium Prompt
+;	Local       	: Field : Medium Prompt : Info    	: $$LocaleString:"Masters URL :"
+;	Local       	: Field : Medium Prompt	: Color		: Blue
+;	Local       	: Field : Medium Prompt	: Border	: Double Bottom
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Normal Bold
+;
+;
+;[Line: VIMMSTUploadURL]
+;	
+;	Fields      	: Medium Prompt, VIMMSTUploadURL
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Masters Upload URL :"
+;	Space Top   	: 1
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;[Field: VIMMSTUploadURL]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMMSTUploadURL
+;	 Full Width 	: Yes
+;	 Max			: 1000
+;
+;[Line: VIMMSTDownloadURL]
+;	
+;	Fields      	: Medium Prompt, VIMMSTDownloadURL
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Masters Download URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;[Field: VIMMSTDownloadURL]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMMSTDownloadURL
+;	 Full Width 	: Yes	 
+;	 Max			: 1000
+;
+;[Line: VIMDownSubTitile2]
+;	
+;	Fields      	: Medium Prompt
+;	Local       	: Field : Medium Prompt : Info    	: $$LocaleString:"Transactions URL :"
+;	Local       	: Field : Medium Prompt	: Color		: Blue
+;	Local       	: Field : Medium Prompt	: Border	: Double Bottom
+;	Space Top   	: 1
+;	Local 			: Field : Default : Style  : Normal Bold
+;
+;
+;[Line: VIMTRANSUploadURL]
+;	
+;	Fields      	: Medium Prompt, VIMTRANSUploadURL
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Transactions Upload URL :"
+;	Space Top   	: 1
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;[Field: VIMTRANSUploadURL]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTRANSUploadURL
+;	 Full Width 	: Yes
+;	 Max			: 1000
+;	 
+;[Line: VIMTRANSDownloadURL]
+;	
+;	Fields      	: Medium Prompt, VIMTRANSDownloadURL
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Sales Download URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;[Field: VIMTRANSDownloadURL]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTRANSDownloadURL
+;	 Full Width 	: Yes	
+;	 Max			: 1000
+;	 
+;[Line: VIMTRANSDownloadURLStatus]
+;	
+;	Fields      	: Medium Prompt, VIMTRANSDownloadURLStatus
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Sales Status URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;[Field: VIMTRANSDownloadURLStatus]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTRANSDownloadURLStatus
+;	 Full Width 	: Yes	
+;	 Max			: 1000
+;	 
+;[Line: VIMTRANSDownloadURLPur]
+;	
+;	Fields      	: Medium Prompt, VIMTRANSDownloadURLPur
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Purchase Download URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;[Field: VIMTRANSDownloadURLPur]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTRANSDownloadURLPur
+;	 Full Width 	: Yes	
+;	 Max			: 1000
+;	 
+;[Line: VIMTRANSDownloadURLPurStatus]
+;	
+;	Fields      	: Medium Prompt, VIMTRANSDownloadURLPurStatus
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Purchase Status URL :"
+;	Local       	: Field : Medium Prompt : Color			: Royal Blue
+;	Space Top   	: 0.5
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;[Field: VIMTRANSDownloadURLPurStatus]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTRANSDownloadURLPurStatus
+;	 Full Width 	: Yes	
+;	 Max			: 1000
+;
+;[Line: VIMDownSubTitile3]
+;	
+;	Fields      	: Medium Prompt
+;	Local       	: Field : Medium Prompt : Info    	: $$LocaleString:"Auto Schedule :"
+;	Local       	: Field : Medium Prompt	: Color		: Blue
+;	Local       	: Field : Medium Prompt	: Border	: Double Bottom
+;	Space Top   	: 1
+;	Local 			: Field : Default : Style  : Normal Bold
+;
+;
+;[Line: VIMTimeHrs]
+;	
+;	Fields      	: Medium Prompt, VIMTimeHrs
+;	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Time :"
+;	Space Top   	: 1
+;	Local 			: Field : Default : Style  : Small Bold
+;	
+;[Field: VIMTimeHrs]
+;	
+;     Use        	: Name Field
+;     Storage    	: VIMTimeHrs
+;	 
+;[Line: VIMDownSubTitile4]
+;	
+;	Fields      	: Medium Prompt
+;	Local       	: Field : Medium Prompt : Info    	: $$LocaleString:"Other Config:"
+;	Local       	: Field : Medium Prompt	: Color		: Blue
+;	Local       	: Field : Medium Prompt	: Border	: Double Bottom
+;	Space Top   	: 1
+;	Local 			: Field : Default : Style  : Normal Bold
+;
+;
+;[Line :VIMTruncateStatusFile]
+;	
+;	Fields 			: Medium Prompt,Logical Field
+;	
+;	Local 			: Field	: Medium Prompt : Info 			: "Clear data download/Upload log ?"
+;	Local 			: Field	: Logical Field : Storage 		: VIMTruncateStatusFile	 
+;	Local 			: Field	: Logical Field : Show Table 	: Always	
+;    Local 			: Field	: Medium Prompt : Style  		: Small Bold	
+;    Local 			: Field	: Logical Field : Style  		: Small Bold
+;	
+;	Space Top 		: 1
+;
+;[Line: VIMTruncateStatusLogFile]
+;     
+;    Fields 			: Medium Prompt,VIMTruncateStatusLogFile
+;	
+;	Local 			: Field : Medium Prompt : Info 			: "Frequency (Day of every month) "		
+;    Local 			: Field : Medium Prompt : Style  		: Small Bold
+;
+;	Space Top 		: 1
+;	Space Bottom	: 3
+;
+;[Field: VIMTruncateStatusLogFile]
+;
+;	Use     		: Name Field
+;	Table   		: VIMTruncateStatusLogFile
+;	Storage 		: VIMTruncateStatusLogFile
+;	Show Table 		: Always
+;	Set As 			: "10"
+;	Width       	: @@NumberWidth
+;	Skip  			: $VIMTruncateStatusFile=No
+;	Set Always 		: Yes
+;	Style 			: Small Bold
+;	
+;
+;[Collection: VIMTruncateStatusLogFile]
+;
+;	Title			: "Days"			
+;
+;    List 			:  "1","2","3","4","5","6","7"
+;	List 			:  "8","9","10","11","12","13","14"
+;	List 			:  "15","16","17","18","19","20","21"
+;	List 			:  "22","23","24","25","26","27","28"
+;
+;
+;
+;
+;
+;
+;
+;;[Line : VIMDownLoadDate]
+;;	
+;;	Fields          : Medium Prompt, VIMDownLoadDate
+;;	Local       	: Field : Medium Prompt : Info    : $$LocaleString:"Last Downloaded Date :"
+;;	Local 			: Field : Default : Style  : Small Bold
+;;	Space Top   	: 1
+;;	
+;;[Field : VIMDownLoadDate]
+;;	
+;;   Use   : Name Field
+;;   Set As : $$String:##LastDownLoadDate+" at "+$$String:##LastDownLoadTime
+;;   skip : yes
+;;;   Read Only 
+;;
+;;[Line : VIMUploadDate]
+;;	
+;;	Fields          : Medium Prompt, VIMUploadDate
+;;	Local       : Field : Medium Prompt : Info    : $$LocaleString:"Last Uploaded Date :"
+;;	;Invisible   : NOT $IsAccountingOn OR NOT $IsInventoryOn
+;;	Local : Field : Default : Style  : Small Bold
+;;	Space Top   : 1
+;;	Space Bottom   : 1
+;;	
+;;[Field : VIMUploadDate]
+;;	
+;;   Use   : Name Field
+;;   Set As : $$String:##LastUploadDate+" at "+$$String:##LastUploadTime
+;;   skip : yes
+;;
+;;
+;;
+;;[System : Variable]
+;;	
+;;	Variable : Last DownLoad Date
+;;	
+;;    Variable : Last DownLoad Time
+;;	
+;;	Variable : Last Upload Date
+;;	
+;;    Variable : Last Upload Time
+;;	
+;;
+;;[Variable : Last DownLoad Date]
+;;	
+;;	Type : Date
+;;	Persistent : Yes
+;;
+;;[Variable : Last DownLoad Time]
+;;	
+;;	Type : String
+;;	Persistent : Yes
+;;
+;;[Variable : Last Upload Date]
+;;	
+;;	Type : Date
+;;	Persistent : Yes
+;;
+;;
+;;[Variable : Last Upload Time]
+;;	
+;;	Type : String
+;;	Persistent : Yes
+;;
+;;
+;;
+;;[System : Variable]
+;;	
+;;     Variable : Status Variable
+;;
+;;[Variable : Status Variable]
+;;	
+;;	Type : String
+;;  
+;
+;
+
+
+
+

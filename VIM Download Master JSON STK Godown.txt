@@ -1,0 +1,299 @@
+
+
+[Collection: Download_Master_Stock_Godown]
+	
+;	Data Source  		: File JSON : @@VIMMSTGodownDownloadURL
+	Data Source  		: HTTP JSON : @@VIMMSTDownloadURL
+		
+	RemoteRequest		: HTTP_POST_Download_Master_Stock_Godown : UTF8
+		
+	JSON Object			: Download_Master_Stock_Godown_Response
+		
+	Client Only			: Yes
+
+[Object: Download_Master_Stock_Godown_Response]
+
+	Storage				: tallycode		: String
+	Storage				: tallyname		: String
+	Storage				: tallyserialno	: String
+	Storage				: requesttype	: String
+	
+	Collection			: godownlist	: godownlist
+		
+[Object: godownlist]
+
+	Storage				: godownname 	: String
+	Storage				: godowncode	: String
+	Storage				: godownparent	: String
+	Storage				: godownguid	: String
+	Storage				: ipaddress		: String
+	Storage				: systemname	: String
+	Storage				: createduser	: String
+
+
+[Report: HTTP_POST_Download_Master_Stock_Godown]
+  
+	Form  				:  HTTP_POST_Download_Master_Stock_Godown
+	
+	Plain JSON 			: No
+	
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Download_Master_Stock_Godown]
+	
+    Parts 				:  HTTP_POST_Download_Master_Stock_Godown
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Download_Master_Stock_Godown]
+
+    Lines				:  HTTP_POST_Download_Master_Stock_Godown
+				
+	Scroll				:  Vertical
+	
+[Line: HTTP_POST_Download_Master_Stock_Godown]
+
+	Fields 				:  JSONCMPTallyCode_Stock_Godown,JSONCMPTallyName_Stock_Godown,JSONCMPTallySerial_Stock_Godown,+
+						   JSONCMPTallyrequesttype_Stock_Godown
+	
+[Field: JSONCMPTallyCode_Stock_Godown]
+		
+	Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+	
+[Field: JSONCMPTallyName_Stock_Godown]
+		
+	Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+	
+[Field: JSONCMPTallySerial_Stock_Godown]
+		
+	Set As 				:  "796530204";$$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+	
+[Field:  JSONCMPTallyrequesttype_Stock_Godown]
+		
+	Set As 				:  "GODOWN"
+				
+	JSONTag				: 	"requesttype"
+
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock Godown Import
+	
+[Function: PGroupFunction]
+	
+	Variable	: 	godowntallycode		: String
+	Variable	: 	godowntallyname		: String
+	Variable	: 	godowntallyserialno	: String
+	Variable	: 	godownrequesttype	: String
+
+	Variable	: 	godownname1			: String
+	Variable	:   godowncode			: String
+	Variable	:   godownparent		: String
+	Variable	:   godownguid			: String
+	Variable	:   godownipaddress		: String
+	Variable	:   godownsystemname	: String
+	Variable	:   godowncreateduser	: String
+
+	02		: Walk Collection	: 	Download_Master_Stock_Godown
+	
+	04		: if 		: "success" = "success"
+	
+	06		: Set		: godowntallycode		: $$LocaleString:$tallycode
+	08		: Set		: godowntallyname		: $$LocaleString:$tallyname
+	10		: Set		: godowntallyserialno	: $$LocaleString:$tallyserialno
+	12		: Set		: godownrequesttype		: $$LocaleString:$requesttype
+	
+	14		: Walk Collection	: 	godownlist
+		
+	16		: Set		: godownname1		: $$LocaleString:$godownname
+	18		: Set		: godowncode		: $$LocaleString:$godowncode
+	20		: Set		: godownparent		: $$LocaleString:$godownparent
+	22		: Set		: godownguid		: $$LocaleString:$godownguid
+	24		: Set		: godownipaddress	: $$LocaleString:$ipaddress
+	26		: Set		: godownsystemname	: $$LocaleString:$systemname
+	28		: Set		: godowncreateduser	: $$LocaleString:$createduser
+
+	100		: NEW OBJECT	: Godown	
+	
+	105		:	SET VALUE	: Name		: ##godownname1
+	110		:	SET VALUE	: Parent	: if NOT $$IsEmpty:##godownparent Then ##godownparent Else " Primary"
+
+	115		:   Insert Collection Object: LANGUAGENAME	
+
+	130		:	SET VALUE	: Name		: if NOT $$IsEmpty:##godowncode Then ##godowncode Else	""
+
+	135  	: Set Target:..
+
+	5765	: Accept Alter
+	
+	List Variable:CommonVariableUpdateSTKGodown
+	
+	5800	: If	: $$LastResult
+
+	5810 	: Set File Log On
+	5820 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5830 	: Write File Line: "*****************"
+	5840 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: No - Type: Master - Godown : "+##godownname1+" - Status: Imported Successfully"
+	5860 	: Close Target File
+	5870 	: Set File Log Off
+	
+5870a : LIST ADD EX :  CommonVariableUpdateSTKGodown
+5870d :  Set : CommonVariableUpdateSTKGodown[$$LOOPINDEX].LEDGER_NAME  		: ##godownname1;$VRDATE
+5870e :  Set : CommonVariableUpdateSTKGodown[$$LOOPINDEX].APIRESULT_STATUS	: "Success"
+5870f :  Set : CommonVariableUpdateSTKGodown[$$LOOPINDEX].APIRESULT_Msg		: ""
+
+	5880	: Else
+
+	5910 	: Set File Log On
+	5920 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5930 	: Write File Line: "*****************"
+	5940 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Type: Master - Godown : "+##godownname1++" - Status: "+$$LastError
+	5960 	: Close Target File
+	5970 	: Set File Log Off
+	
+5970a : LIST ADD EX :  CommonVariableUpdateSTKGodown
+5970d :  Set : CommonVariableUpdateSTKGodown[$$LOOPINDEX].LEDGER_NAME  		: ##godownname1;$VRDATE
+5970e :  Set : CommonVariableUpdateSTKGodown[$$LOOPINDEX].APIRESULT_STATUS		: "Error"
+5970f :  Set : CommonVariableUpdateSTKGodown[$$LOOPINDEX].APIRESULT_Msg		: $$LastError
+	
+	5980	: End if
+
+	6260	: End Walk
+	
+	6270	: Else	
+	
+	6280	: Msg Box	: "Out" : "Error"
+	
+	6290	: End If
+	
+	6300 	: End Walk
+	
+	7900	: Call	: UpdateStatusSTKGodown
+	
+	
+[Variable: CommonVariableUpdateSTKGodown]
+	
+	Variable	: LEDGER_NAME		: String
+	Variable	: APIRESULT_STATUS	: String
+	Variable	: APIRESULT_Msg		: String
+	
+[Collection:StatusMain_STKGodown]
+	
+Data Source:Variable : CommonVariableUpdateSTKGodown
+
+[Collection:StatusSub_STKGodown]
+
+ Source Collection	: StatusMain_STKGodown
+
+By		:	LEDGER_NAME			:$LEDGER_NAME
+Compute	: 	APIRESULT_Msg		:$APIRESULT_Msg
+Compute	:	APIRESULT_STATUS	:$APIRESULT_STATUS	
+
+
+;Sort:@@InvoiceNumberIncr : $VRNO2,$INVOICETYPES2
+	
+[Function:UpdateStatusSTKGodown]
+
+200:Walk Collection:UpdateCollection_STKGodown
+
+300:End Walk
+
+
+;[System: Formulae]
+;	
+;	VIMMSTDownloadURLStatus	: $VIMMSTDownloadURLStatus:Company:##SVCurrentCompany
+
+[Collection: UpdateCollection_STKGodown]
+
+Data Source:HTTP JSON : @@VIMMSTDownloadURLStatus
+RemoteRequest:UpdateApi_HTTPStatusSTKGodown : UTF8
+SQLObject:"WebpostingResults:1"
+Client Only:Yes
+
+[Report:UpdateApi_HTTPStatusSTKGodown]
+
+Forms:UpdateApi_HTTPStatusSTKGodown
+
+[Form:UpdateApi_HTTPStatusSTKGodown]
+
+Top Parts:UpdateApi_HTTPStatusSTKGodown
+JSONTag:""
+
+[Part:UpdateApi_HTTPStatusSTKGodown]
+
+Top Lines:UpdateApi_HTTPStatusSTKGodown
+Scrolled:Vertical
+
+[Line:UpdateApi_HTTPStatusSTKGodown]
+
+Left Fields:UpdateApi_ClientTypeSTKGodown,UpdateApi__APIClientNameSTKGodown,UpdateApi_InvoiceTypeSTKGodown,+
+			UpdateApi_InvoiceValueSTKGodown
+Explode:UpdateApi_StatusSTKGodown
+
+[Field:UpdateApi_ClientTypeSTKGodown]
+	
+Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+
+[Field:UpdateApi__APIClientNameSTKGodown]
+
+Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+
+[Field:UpdateApi_InvoiceTypeSTKGodown]
+
+Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+
+[Field:UpdateApi_InvoiceValueSTKGodown]
+
+Set As 				:  "GODOWN"
+				
+	JSONTag				: 	"requesttype"
+	
+
+
+[Part:UpdateApi_StatusSTKGodown]
+
+Top Lines:APIRESULT_STATUSLineSTKGodown
+Repeat:APIRESULT_STATUSLineSTKGodown:StatusSub_STKGodown
+Scrolled:Vertical
+	
+
+[Line:APIRESULT_STATUSLineSTKGodown]
+
+Left Fields:APIRESULT_STATUSSTKGodown,APIRESULT_MsgSTKGodown,S_INVOICETYPES2NewSTKGodown,InvstkGODOWN
+JSONTag:"STATUSREPORTS"
+	
+
+[Field:APIRESULT_STATUSSTKGodown]
+
+Set As:$APIRESULT_STATUS
+JSONTag:"APIRESULT_STATUS"
+
+[Field:APIRESULT_MsgSTKGodown]
+
+Set As:$APIRESULT_Msg;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2NewSTKGodown]
+
+Set As:$LEDGER_NAME;"Sales"
+JSONTag:"GODOWN_NAME"
+
+[Field:InvstkGODOWN]
+
+Set As:$Parent:Ledger:$LEDGER_NAME;"Sales"
+JSONTag:"GODOWN_PARENT"
+
+
+
+
+
+

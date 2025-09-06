@@ -1,0 +1,974 @@
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[!Form:VCHPurchaseTransaction]
+	
+	Use:Voucher
+	on:Form Accept:Yes:Form Accept
+	on:Form Accept:Yes:call:VIMUploadPurchasetransCreateFunction
+	Add : Bottom Part : At End : WebStatusPurchasetrans
+
+	[Part : WebStatusPurchasetrans]
+		
+		Add : Line : WebStatusPurchasetrans
+	
+
+	[Line : WebStatusPurchasetrans]
+		
+		Field : Short Prompt,WebStatusPurchasetrans ,WebStatusPurchasetrans1;,WebStatusId, WebStatus_Bill, WebStatus_BillX, WebStatus_Bill_Message, WebStatus_Bill_MessageX
+		Local : Field : ShortPrompt : Set as : "Web Status : "
+		
+		[Field : WebStatusPurchasetrans]
+			
+			Use : Number Field
+			Storage : WebStatusPurchasetrans
+			Set as : #WebStatusPurchasetrans1
+			
+		[Field : WebStatusPurchasetrans1]
+			
+			Use : Name Field
+			Set as : If $$InAlterMode or $$InDuplicateMode then "0" else if $$InCreateMode then "0" else $WebStatusPurchasetrans
+		
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	[Function:VIMUploadPurchasetransCreateFunction]
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	      Variable:Success:String
+	      Variable:statuscreatealter:String
+		  Variable:statusmasterid:String
+	      Variable :StatusVouchernumber:String
+	      Variable :StatusVouchertype  :String;Variable:status:String
+	100:Msg Box:"hi":"e"
+	550		: Walk Collection	: 	Upload_Trans_Purchasetrans
+	551		: Set				:	Success:$status
+	551a:Msg Box:"hi2":"e"
+	552		: If				:	##Success ="true"	
+	553		: Walk Collection	:	returnCollectionPurchasetrans
+	553a:Msg Box:"hi3":"e"
+	;553b	:			Set		: statusmasterid	: $$Sprintf:@@VCHMasterID:$MasterID	
+	554		: Set				:	statuscreatealter:$tally_upload_status
+	554a	: Set				:   statusmasterid:$MasterId;$$Sprintf:@@VCHMasterID:$MasterId;$MasterId;$$Sprintf:@@VCHMasterID:$MasterId;$$Sprintf:@@VCHMasterID:##pCurrentVchId   ;$$Sprintf:@@VCHMasterID:$MasterId;$masterid
+	555a	: Set				:	StatusVouchernumber:$Vouchernumber
+	555b	: Set				:	StatusVouchertype:$Vouchertype
+	556		: IF				:	##statuscreatealter="1" or ##statuscreatealter="2"
+	557		: Modify Object		:  (Voucher, ##statusmasterid).WebStatusPurchasetrans[1].WebStatusPurchasetrans :##statuscreatealter
+	;557a	: Modify Object		:  (Voucher, ##StatusVouchertype).WebStatusPurchasetrans[1].WebStatusPurchasetrans :##statuscreatealter
+	558		: End If
+	559		: End Walk
+	560		: End If
+	600		: End Walk
+;	
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+
+[Collection: Upload_Trans_Purchasetrans]
+	
+	Data Source  	: HTTP JSON : @@VIMMSTUploadTranspurchaseURL;@@VIMMSTUploadURLLED;@@VIMMSTUploadURL
+	
+	RemoteRequest	: HTTP_POST_Upload_Trans_Purchasetrans : UTF8
+	
+	JSON Object		: Upload_Master_ResponsePurchasetransVouchercreate
+	
+	Client Only		: Yes
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+;;;;;;;;;;;;;;;;;;;;
+
+[Report: HTTP_POST_Upload_Trans_Purchasetrans]
+
+	Set		: SVExportFormat    : $$SysName:Utf8JSON
+	Set		: SVExportLanguage	: $$SysName:UTF8JSON
+
+	Form  				: HTTP_POST_Upload_Trans_Purchase_ITEM_Wise
+	Object		    	: Voucher	:	($$LocaleString:"ID :"+$$LocaleString:##MasterID)
+	
+	Plain JSON 			: No
+	Export Empty Fields	: Yes
+
+;;;;;;;;;;;;;;;;;;;;	
+		
+[Form: HTTP_POST_Upload_Trans_Purchase_ITEM_Wise]
+	
+    Parts 				: HTTP_POST_Upload_Trans_Purchase_ITEM_Wise
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Upload_Trans_Purchase_ITEM_Wise]
+
+    Lines				: HTTP_POST_Upload_Trans_Purchase_ITEM_Wise
+	
+	Scroll				: Vertical
+	
+
+[Line: HTTP_POST_Upload_Trans_Purchase_ITEM_Wise]
+
+	Fields 				: JSONUploadtallycode_Purchase_ITEM_Wise,JSONUploadtallyname_Purchase_ITEM_Wise,JSONUploadtallyserialno_Purchase_ITEM_Wise,+
+						  JSONUploadPurchasesguid_Purchase_ITEM_Wise,JSONUploadipaddress_Purchase_ITEM_Wise,JSONUploadsystemname_Purchase_ITEM_Wise,+
+						  JSONUploadcreateduser_Purchase_ITEM_Wise,JSONUploadrequesttype_Purchase_ITEM_Wise
+						  
+	Explode				: UploadTransPurchasesITEMWiseVoucher	: Yes
+						  
+[Field: JSONUploadtallycode_Purchase_ITEM_Wise]
+	
+	Set as				: $VIMCompanyCode:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallycode"
+	
+[Field: JSONUploadtallyname_Purchase_ITEM_Wise]
+	
+	Set as				: $Name:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallyname"
+	
+[Field: JSONUploadtallyserialno_Purchase_ITEM_Wise]
+	
+	Set as				: $$LicenseInfo:SerialNumber
+	
+	JSONTag				: "tallyserialno"
+	
+[Field: JSONUploadPurchasesguid_Purchase_ITEM_Wise]
+	
+	Set as				: if NOT $$IsEmpty:$GUID Then $GUID Else ""
+	
+	JSONTag				: "purchaseguid"
+	
+[Field: JSONUploadipaddress_Purchase_ITEM_Wise]
+	
+	Set as				: $$SysInfo:IPAddress
+	
+	JSONTag				: "ipaddress"
+	
+[Field: JSONUploadsystemname_Purchase_ITEM_Wise]
+	
+	Set as				: $$SysInfo:SystemName
+	
+	JSONTag				: "systemname"
+	
+[Field: JSONUploadcreateduser_Purchase_ITEM_Wise]
+	
+	Set as				: $$SysInfo:WindowsUser
+	
+	JSONTag				: "createduser"
+	
+[Field: JSONUploadrequesttype_Purchase_ITEM_Wise]
+	
+	Set as				: "Purchase"
+	
+	JSONTag				: "requesttype"
+	
+[Part: UploadTransPurchasesITEMWiseVoucher]
+	
+	Line				: UploadTransPurchasesITEMWiseVoucher
+	
+;	Repeat				: UploadTransPurchasesITEMWiseVoucher	: AllLedgerEntries
+	
+[Line: UploadTransPurchasesITEMWiseVoucher]
+	
+	Field				: UploadTransPurchasesITEMWisemasterid,UploadTransPurchasesITEMWiseinvoicenumber,UploadTransPurchasesITEMWiseinvoicedate,UploadTransPurchasesITEMWisecustomername,+
+						  UploadTransPurchasesITEMWiseinvoicemode,UploadTransPurchasesITEMWisereference,UploadTransPurchasesITEMWisereferencedate,UploadTransPurchasesITEMWisePurchasesledger,+
+						  UploadTransPurchasesITEMWiseinvoicevalue
+	Explode				: UploadtransReceiptnote:Yes
+	Explode				: UploadtranspurchaseBuying		:Yes
+	Explode				: UploadtranspurchaseConsignee:Yes
+	Explode				: UploadTransPurchasesITEM		: Yes
+	Explode				: UploadTransPurchasesLedger	: Yes;if @PurchasesAsService!= " End of List" and @PurchasesAsService!= "" Then "Yes" Else "NO"
+	
+	JSONTag				: "Purchaseslist"
+	
+[Field:UploadTransPurchasesITEMWisemasterid]
+;Use:number Field
+ Set as:#VCHMasterID;#vchmasterid;#vchmasterid;$$Sprintf:@@VCHMasterID:$MasterId;#vchmasterid
+ JSONTag:"masterid"
+ 
+[Field: UploadTransPurchasesITEMWiseinvoicenumber]
+	
+	Set as				: #VchNumber;;if NOT $$IsEmpty:$VoucherNumber	Then $VoucherNumber Else "Null"
+	
+	JSONTag				: "invoicenumber"
+	
+[Field: UploadTransPurchasesITEMWiseinvoicedate]
+	
+	Set as				: #PlainVCHDate;if NOT $$IsEmpty:$DATE	Then $$DDMMYYYYDateFormat:$Date:"-" Else "Null"
+	
+	JSONTag				: "invoicedate"
+	
+[Field: UploadTransPurchasesITEMWisecustomername]
+	
+	Set as				: #EIConsignee;#VCHPartyLedger;if NOT $$IsEmpty:$PARTYLEDGERNAME	Then $PARTYLEDGERNAME Else "Null"
+	
+	JSONTag				: "customername"
+	
+[Field: UploadTransPurchasesITEMWiseinvoicemode]
+	
+	Set as				:  #VCHEntryMode;$PERSISTEDVIEW;"Inventory View";if NOT $$IsEmpty:$PARTYLEDGERNAME	Then $PARTYLEDGERNAME Else "Null"
+	
+	JSONTag				: "invoicemode"
+
+[Field: UploadTransPurchasesITEMWisereference]
+	
+	Set as				: #VCHRef;if NOT $$IsEmpty:$REFERENCE	Then $REFERENCE Else "Null"
+	
+	JSONTag				: "reference"
+	
+
+
+[Field: UploadTransPurchasesITEMWisereferencedate]
+	
+	Set as				: #VCHINARef;if NOT $$IsEmpty:$REFERENCE	Then $REFERENCE Else "Null"
+	
+	JSONTag				: "referencedate"
+	
+
+[Field: UploadTransPurchasesITEMWisePurchasesledger]
+	
+	Set as				: #EICommonLED;if NOT $$IsEmpty:@LedgerName	Then @LedgerName Else "Null"
+
+	LedgerName			: $$CollectionField:$LedgerAlloc:1:InventoryEntries
+
+	JSONTag				: "Purchasesledger"
+	
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;receipt note
+[Part:UploadtransReceiptnote]
+	Line:UploadtransReceiptnote
+;Repeat:UploadtransReceiptnote:UploadtransReceiptnoteColl
+[Line:UploadtransReceiptnote]
+	
+Field:UploadTransPurchasesITEMWisedeliverynoteno,UploadTransPurchasesITEMWisedeliverynotedate,UploadTransPurchasesITEMWisedispatchdocno,+
+						  UploadTransPurchasesITEMWisedipatchthrough,UploadTransPurchasesITEMWisedestination,UploadTransPurchasesITEMWiselrrnumber,+
+						  UploadTransPurchasesITEMWiselrrdate,UploadTransPurchasesITEMWisevehiclenumber,UploadTransPurchasesITEMWiseordernumber,+
+						  UploadTransPurchasesITEMWiseorderdate,UploadTransPurchasesITEMWisemodeofpayment,UploadTransPurchasesITEMWiseotherreference,+
+						  UploadTransPurchasesITEMWisetermsofdelivery,
+	JSONTag:"receiptnotedetails"
+[Field: UploadTransPurchasesITEMWisedeliverynoteno]
+	
+	Set as				: "ee";if NOT $$IsEmpty:$BasicShipDeliveryNote	Then $BasicShipDeliveryNote Else "Null"
+	
+	JSONTag				: "receiptnoteno"
+	
+[Field: UploadTransPurchasesITEMWisedeliverynotedate]
+	
+	Set as				:"ee";;#EIShipDate; if NOT $$IsEmpty:$BASICSHIPPINGDATE	Then $$DDMMYYYYDateFormat:$BASICSHIPPINGDATE:"-" Else "Null"
+	
+	JSONTag				: "receiptnotedate"
+	
+[Field: UploadTransPurchasesITEMWisedispatchdocno]
+	
+	Set as				: "ee";;if NOT $$IsEmpty:$BASICSHIPDOCUMENTNO	Then $BASICSHIPDOCUMENTNO Else "Null"
+	
+	JSONTag				: "dispatchdocno"
+	
+[Field: UploadTransPurchasesITEMWisedipatchthrough]
+	
+	Set as				: "ee";if NOT $$IsEmpty:$BASICSHIPPEDBY	Then $BASICSHIPPEDBY Else "Null"
+	
+	JSONTag				: "dipatchthrough"
+	
+[Field: UploadTransPurchasesITEMWisedestination]
+	
+	Set as				: "ee";if NOT $$IsEmpty:$BASICFINALDESTINATION	Then $BASICFINALDESTINATION Else "Null"
+	
+	JSONTag				: "destination"
+	
+[Field: UploadTransPurchasesITEMWiselrrnumber]
+	
+	Set as				: "ee";if NOT $$IsEmpty:$BILLOFLADINGNO	Then $BILLOFLADINGNO Else "Null"
+	
+	JSONTag				: "lrrnumber"
+	
+[Field: UploadTransPurchasesITEMWiselrrdate]
+	
+	Set as				: "ee";if NOT $$IsEmpty:$BillofLadingDate	Then $$DDMMYYYYDateFormat:$BillofLadingDate:"-" Else "Null"
+	
+	JSONTag				: "lrrdate"
+	
+[Field: UploadTransPurchasesITEMWisevehiclenumber]
+	
+	Set as				: "ee";if NOT $$IsEmpty:$BASICSHIPVESSELNO	Then $BASICSHIPVESSELNO Else "Null"
+	
+	JSONTag				: "vehiclenumber"
+	
+[Field: UploadTransPurchasesITEMWiseordernumber]
+	
+	Set as				: "ee";#EIOrder;if NOT $$IsEmpty:$BASICPURCHASEORDERNO	Then $BASICPURCHASEORDERNO Else "Null"
+	
+	JSONTag				: "ordernumber"
+	
+[Field: UploadTransPurchasesITEMWiseorderdate]
+	
+	Set as				: "ee";if NOT $$IsEmpty:$BASICORDERDATE	Then $$DDMMYYYYDateFormat:$BASICORDERDATE:"-" Else "Null"
+	
+	JSONTag				: "orderdate"
+	
+[Field: UploadTransPurchasesITEMWisemodeofpayment]
+	
+	Set as				: "ee";if NOT $$IsEmpty:$BASICDUEDATEOFPYMT	Then $BASICDUEDATEOFPYMT Else "Null"
+	
+	JSONTag				: "modeofpayment"
+	
+[Field: UploadTransPurchasesITEMWiseotherreference]
+	
+	Set as				: "ee";if NOT $$IsEmpty:$BASICORDERREF	Then $BASICORDERREF Else "Null"
+	
+	JSONTag				: "otherreference"
+	
+[Field: UploadTransPurchasesITEMWisetermsofdelivery]
+	
+	Set as				: "ee";if NOT $$IsEmpty:$BASICORDERTERMS	Then $BASICORDERTERMS Else "Null"
+	
+	JSONTag				: "termsofdelivery"
+	
+[Field: UploadTransPurchasesITEMWiseinvoicevalue]
+			
+	Set as				: "23";if NOT $$IsEmpty:$$AsAmount:$AMOUNT	Then $$String:$AMOUNT:"NoComma" Else "Null"
+
+	JSONTag				: "invoicevalue"
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; Buyer
+[Part:UploadtranspurchaseBuying]
+	
+Line:UploadtranspurchaseBuying
+Repeat:UploadtranspurchaseBuying:VchPurchasetransbuyerrepeat
+
+[Line:UploadtranspurchaseBuying]
+
+Field:					  UploadTransPurchasesITEMWisebuyername,UploadTransPurchasesITEMWisebuyeraddress,+
+						  UploadTransPurchasesITEMWisecountry,UploadTransPurchasesITEMWisebuyerstate,UploadTransPurchasesITEMWiseplaceofsupply,+
+						  UploadTransPurchasesITEMWisebuyergstinnumber
+
+JSONTag:"buyerdetails"
+
+
+
+[Field: UploadTransPurchasesITEMWisebuyername]
+	
+	Set as				: $Vchbuyername;"32";#EIPartyLedger;if NOT $$IsEmpty:$PARTYNAME	Then $PARTYNAME Else "Null"
+	
+	JSONTag				: "buyername"
+	
+[Field: UploadTransPurchasesITEMWisebuyeraddress]
+	
+	Set as				: $Vchbuyeraddress;"32";#EIPartyAddress;if NOT $$IsEmpty:@Address	Then @Address Else "Null" 
+
+	Address1			: $$CollectionField:$ADDRESS:1:ADDRESS
+	Address2			: $$CollectionField:$ADDRESS:2:ADDRESS
+	Address3			: $$CollectionField:$ADDRESS:3:ADDRESS
+	
+	Address				: $$LocaleString:@Address1+$$LocaleString:" , "+$$LocaleString:@Address2+$$LocaleString:" , "++
+						  $$LocaleString:@Address3
+						  
+	JSONTag				: "buyeraddress"
+	
+[Field: UploadTransPurchasesITEMWisecountry]
+	
+	Set as				: $Vchbuyercountry;"32";#VchCountryofResidence;if NOT $$IsEmpty:$COUNTRYOFRESIDENCE	Then $COUNTRYOFRESIDENCE Else "Null"
+	
+	JSONTag				: "country"
+
+[Field: UploadTransPurchasesITEMWisebuyerstate]
+	
+	Set as				: $Vchbuyerstate;"32";#VchStateName;if NOT $$IsEmpty:$STATENAME	Then $STATENAME Else "Null"
+	
+	JSONTag				: "buyerstate"
+	
+[Field: UploadTransPurchasesITEMWiseplaceofsupply]
+	
+	Set as				: $Vchplaceofsupply;"33";if NOT $$IsEmpty:$PLACEOFSUPPLY	Then $PLACEOFSUPPLY Else "Null"
+	
+	JSONTag				: "placeofsupply"
+	
+[Field: UploadTransPurchasesITEMWisebuyergstinnumber]
+	
+	Set as				: $Vchbuyergstin;"32";#EIBuyerGSTIN;if NOT $$IsEmpty:$PARTYGSTIN	Then $PARTYGSTIN Else "Null"
+	
+	JSONTag				: "buyergstinnumber"
+	
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;buyer coll
+
+[Collection:VCHStkPurchaseSource]
+
+	
+	
+;	Type:voucher
+	Type		: Vouchers	: VoucherType
+	Child Of	: $$VchTypePurchase
+	Belongs To	: Yes
+	Fetch:vouchernumber,PARTYNAME,COUNTRYOFRESIDENCE,STATENAME,PLACEOFSUPPLY,PARTYGSTIN,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid ,BASICBUYERNAME,BASICBUYERADDRESS,CONSIGNEESTATENAME,CONSIGNEEPINCODE,CONSIGNEEGSTIN,CONSIGNEECOUNTRYNAME,stockitemname,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid 
+	Fetch:*.*
+	Filter:VchPurchasenumber
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;;;;;;;;;;;;;;;
+[Collection:VchPurchasetransbuyerrepeat]
+	Source Collection:VCHStkPurchaseSource
+	Walk		:AllLedgerEntries
+	By		:Vchstkvouchernumber	:$Vouchernumber	
+	;Compute:VchPARTYLEDGERNAME:$PARTYLEDGERNAME
+	by		:Vchbuyername			:$PARTYLEDGERNAME;$PARTYNAME
+	Compute		:Vchbuyeraddress		:$address
+	Compute		:Vchbuyercountry		:$COUNTRYOFRESIDENCE
+	Compute		:Vchbuyerstate			:$STATENAME
+	Compute		:Vchplaceofsupply		:$PLACEOFSUPPLY
+	Compute		:Vchbuyergstin			:$PARTYGSTIN
+	
+	Fetch:PARTYNAME,address,COUNTRYOFRESIDENCE,STATENAME,PLACEOFSUPPLY,stockitemname,PARTYGSTIN,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid    
+
+;Filter:Vchdoublefilter
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+[System: Formula]
+	VchPurchasenumber:$vouchernumber=#UploadTransPurchasesITEMWiseinvoicenumber
+	;Vchpurchasefilter:$PARTYNAME=#UploadTransPurchasesITEMWisecustomername
+
+Vchdoublefilter:@@VchPurchasenumber and @@Vchpurchasefilter
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Consignee	
+
+
+[Part:UploadtranspurchaseConsignee]
+	
+Line:UploadtranspurchaseConsignee
+Repeat:UploadtranspurchaseConsignee:VchPurchasetransconsigneerepeat
+
+[Line:UploadtranspurchaseConsignee]
+Field:UploadTransPurchasesITEMWisedeliveryname,UploadTransPurchasesITEMWisedeliveryaddress,UploadTransPurchasesITEMWisedeliverycountry,+
+						  UploadTransPurchasesITEMWisedeliverystate,UploadTransPurchasesITEMWisedeliverygstinnumber,UploadTransPurchasesITEMWisedeliveryPincode
+						  
+
+JSONTag:"consigneedetails"
+
+[Field: UploadTransPurchasesITEMWisedeliveryname]
+	
+	Set as				: $Vchconsigneename;"23";if NOT $$IsEmpty:$BASICBUYERNAME	Then $BASICBUYERNAME Else "Null"
+	
+	JSONTag				: "deliveryname"
+	
+[Field: UploadTransPurchasesITEMWisedeliveryaddress]
+	
+	Set as				: $Vchconsigneeaddress;"33";if NOT $$IsEmpty:@Address	Then @Address Else "Null" 
+
+	Address1			: $$CollectionField:$BASICBUYERADDRESS:1:BASICBUYERADDRESS
+	Address2			: $$CollectionField:$BASICBUYERADDRESS:2:BASICBUYERADDRESS
+	Address3			: $$CollectionField:$BASICBUYERADDRESS:3:BASICBUYERADDRESS
+	
+	Address				: $$LocaleString:@Address1+$$LocaleString:" , "+$$LocaleString:@Address2+$$LocaleString:" , "++
+						  $$LocaleString:@Address3
+						  
+	JSONTag				: "deliveryaddress"
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+[Field: UploadTransPurchasesITEMWisedeliverycountry]
+	
+	Set as				: $Vchconsigneecountry;"45";if NOT $$IsEmpty:$CONSIGNEESTATENAME	Then $CONSIGNEESTATENAME Else "Null"
+	
+	JSONTag				: "consigneecountry"
+	
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+[Field: UploadTransPurchasesITEMWisedeliverystate]
+	
+	Set as				: $Vchconsigneestate;"45";if NOT $$IsEmpty:$CONSIGNEESTATENAME	Then $CONSIGNEESTATENAME Else "Null"
+	
+	JSONTag				: "consigneestate"
+	
+[Field: UploadTransPurchasesITEMWisedeliverygstinnumber]
+	
+	Set as				: $Vchconsigneegstin;"56";if NOT $$IsEmpty:$CONSIGNEEGSTIN	Then $CONSIGNEEGSTIN Else "Null"
+	
+	JSONTag				: "consigneegstinnumber"
+	
+
+
+[Field: UploadTransPurchasesITEMWisedeliveryPincode]
+	
+	Set as				: $VchCONSIGNEEPINCODE;"56";if NOT $$IsEmpty:$CONSIGNEEGSTIN	Then $CONSIGNEEGSTIN Else "Null"
+	
+	JSONTag				: "consigneePincode"
+	
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+
+;;;;;;;;;;;;;;;;
+[Collection:VchPurchasetransconsigneerepeat]
+	
+	Source Collection:VCHStkPurchaseSource
+	Walk		:AllLedgerEntries
+	By		:Vchstkvouchernumber	:$Vouchernumber	
+	;Compute:VchPARTYLEDGERNAME:$PARTYLEDGERNAME
+	by		:Vchconsigneename			:$CONSIGNEEMAILINGNAME;$PARTYNAME
+	Compute		:Vchconsigneeaddress		:$BASICBUYERADDRESS
+	Compute		:Vchconsigneecountry		:$CONSIGNEECOUNTRYNAME
+	Compute		:Vchconsigneestate			:$CONSIGNEESTATENAME
+	Compute		:Vchconsigneegstin			:$CONSIGNEEGSTIN
+	Compute		:VchCONSIGNEEPINCODE		:$CONSIGNEEPINCODE
+	
+	Fetch:BASICBUYERNAME,BASICBUYERADDRESS,CONSIGNEEMAILINGNAME,CONSIGNEESTATENAME,CONSIGNEEPINCODE,CONSIGNEEGSTIN,CONSIGNEECOUNTRYNAME,PARTYNAME,address,COUNTRYOFRESIDENCE,STATENAME,PLACEOFSUPPLY,stockitemname,PARTYGSTIN,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid    
+
+	;Filter:Vchdoublefilter
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[Part: UploadTransPurchasesITEM]
+	
+	Line				: UploadTransPurchasesITEM
+
+	Repeat				: UploadTransPurchasesITEM : VchPurchasetransstockrepeat;InventoryEntries
+	
+[Line: UploadTransPurchasesITEM]
+	
+	Field				: /*UploadTransPurchasesITEMinvoicenumber,*/UploadTransPurchasesITEMproduct,UploadTransPurchasesITEMproductdescription,UploadTransPurchasesITEMproducthsndesc,+
+						  UploadTransPurchasesITEMparent,UploadTransPurchasesITEMpartno,UploadTransPurchasesITEMproductgodown,+
+						  Puroutrate,Puroutamount,Puroutactualqty,Puroutbilledqty,UploadTransPurchasesITEMproducthsn,UploadTransPurchasesITEMproductuom,UploadTransPurchasesITEMproductigstpercentage,UploadTransPurchasesITEMproductcgstpercentage,+
+						  UploadTransPurchasesITEMproductsgstpercentage
+						  /*
+						  UploadTransPurchasesITEMunit,UploadTransPurchasesITEMproductqty,UploadTransPurchasesITEMproductrate,+
+						  UploadTransPurchasesITEMproducthsn,UploadTransPurchasesITEMproductigstpercentage,UploadTransPurchasesITEMproductcgstpercentage,+
+						  UploadTransPurchasesITEMproductsgstpercentage,UploadTransPurchasesITEMtaxamount,UploadTransPurchasesITEMtaxableamount,+
+						  UploadTransPurchasesITEMproductvalue
+						  */
+	JSONTag				: "vchproductlist"
+	
+
+Explode:PurchasetransuploadBatchallocation:Yes
+
+[Field: UploadTransPurchasesITEMinvoicenumber]
+			
+	Set as				:$Vchpurstkvouchernumber; "e3";if NOT $$IsEmpty:$VoucherNumber	Then $VoucherNumber Else "Null"
+
+	JSONTag				: "invoicenumber"
+	
+[Field: UploadTransPurchasesITEMproduct]
+			
+	Set as				: $Vchpurstockitemname;"32";if NOT $$IsEmpty:$StockItemName	Then $StockItemName Else "Null"
+
+	JSONTag				: "product"
+
+	
+[Field: UploadTransPurchasesITEMproductdescription]
+			
+	Set as				: $Vchproductdescription;"32";if NOT $$IsEmpty:@desc	Then @desc Else "Null"
+
+	;desc				: $$LocaleString:$$GetInfoFromHierarchy:$StockItemName:"StockItem":"HSN":@@VchDate:"GST"
+	
+	JSONTag				: "productdescription"
+	
+[Field: UploadTransPurchasesITEMparent]
+			
+	Set as				: $vchparent;"32";if NOT $$IsEmpty:$Parent:StockItem:$StockItemName	Then $Parent:StockItem:$StockItemName Else "Null"
+
+	JSONTag				: "parent"
+	
+[Field: UploadTransPurchasesITEMpartno]
+			
+	Set as				: $Vchpartno;"32";if NOT $$IsEmpty:$PartNo:StockItem:$StockItemName	Then $PartNo:StockItem:$StockItemName Else "Null"
+
+	JSONTag				: "partno"
+	
+[Field: UploadTransPurchasesITEMproductgodown]
+			
+	Set as				: $Vchproductgodown;"32";if NOT $$IsEmpty:$GODOWNNAME	Then $GODOWNNAME Else "Null"
+
+	JSONTag				: "productgodown"
+	
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;
+;[Field: StkJrloutstockitemname]
+;			
+;	Set as				: $Vchoutstockitemname
+;
+;	JSONTag				: "stockitemname"
+;	
+[Field: Puroutrate]
+	Use:Number Field		
+	Set as				: $Vchpurstkjrlrate
+	
+	JSONTag				: "rate"
+	Format:"No Symbol"
+[Field: Puroutamount]
+			
+	Set as				: $Vchpurstkjrlkamount
+
+	JSONTag				: "amount"
+	
+[Field: Puroutactualqty]
+		Use:Number Field			
+	Set as				: $Vchpurstkjrlactualqty
+
+	JSONTag				: "actualqty"
+	Format:"No Symbol"
+[Field: Puroutbilledqty]
+Use:Number Field		
+	Set as				: $Vchpurstkjrlbilledqty
+
+	JSONTag				: "billedqty"
+	Format:"No Symbol ,decimal:2"
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;	
+;[Field: UploadTransPurchasesITEMunit]
+;
+;	Use					: Rate Units Field
+;	
+;	Set as				: "32";if NOT $$IsEmpty:$Rate	Then $Rate Else "Null"
+;
+;	JSONTag				: "unit"
+;	
+;[Field: UploadTransPurchasesITEMproductqty]
+;			
+;	Set as				: "32";if NOT $$IsEmpty:$$Number:$ActualQty	Then $$Number:$ActualQty Else "Null"
+;
+;	JSONTag				: "productqty"
+;	
+;[Field: UploadTransPurchasesITEMproductrate]
+;			
+;	Set as				: $Vchpurstkjrlrate;"32";if NOT $$IsEmpty:$$Number:$Rate	Then $$Number:$Rate Else "Null"
+;
+;	JSONTag				: "productrate"
+;	
+[Field: UploadTransPurchasesITEMproducthsn]
+			
+	Set as				: $Vchproducthsn;"32";if NOT $$IsEmpty:@HsnCd	Then @HsnCd Else "Null"
+
+	;HsnCd				: $$StringFindAndReplace:($(StockItem, $StockItemName).GSTDetails[Last].HSNCODE):".":"";$$LocaleString:$$GetInfoFromHierarchy:$StockItemName:"StockItem":"HSNCode":@@VchDate:"GST"
+	
+	JSONTag				: "producthsn"
+	
+
+[Field: UploadTransPurchasesITEMproductuom]
+			
+	Set as				: $Vchproductuom;"32";if NOT $$IsEmpty:@HsnCd	Then @HsnCd Else "Null"
+
+	;HsnCd				: $$StringFindAndReplace:($(StockItem, $StockItemName).GSTDetails[Last].HSNCODE):".":"";$$LocaleString:$$GetInfoFromHierarchy:$StockItemName:"StockItem":"HSNCode":@@VchDate:"GST"
+	
+	JSONTag				: "productuom"
+	
+
+
+[Field: UploadTransPurchasesITEMproducthsndesc]
+			
+	Set as				: $VchProduchsndesc;$GSTMstHSNDesc:StockItem:#MSTname;$Vchproducthsn;"32";if NOT $$IsEmpty:@HsnCd	Then @HsnCd Else "Null"
+
+	;HsnCd				: $$StringFindAndReplace:($(StockItem, $StockItemName).GSTDetails[Last].HSNCODE):".":"";$$LocaleString:$$GetInfoFromHierarchy:$StockItemName:"StockItem":"HSNCode":@@VchDate:"GST"
+	
+	JSONTag				: "producthsndescription"
+	
+
+	
+[Field: UploadTransPurchasesITEMproductigstpercentage]
+			
+	Set as				: $Vchproductigstpercentage;"32";if NOT $$IsEmpty:@GstIGSTRt	Then @GstIGSTRt Else "Null"
+
+	;GstIGSTRt			: $GSTClsfnIGSTRateEx;$$GetInfoFromHierarchy:$StockItemName:"StockItem":"GSTRate":@@VchDate:"GST":0:@@IGSTDutyHead
+
+	JSONTag				: "productigstpercentage"
+
+[Field: UploadTransPurchasesITEMproductcgstpercentage]
+			
+	Set as				: $Vchproductcgstpercentage;"32";if NOT $$IsEmpty:@GstCGSTRt	Then @GstCGSTRt Else "Null"
+
+	;GstCGSTRt			: $GSTClsfnCGSTRateEx;$$GetInfoFromHierarchy:$StockItemName:"StockItem":"GSTRate":@@VchDate:"GST":0:@@CGSTDutyHead
+
+	JSONTag				: "productcgstpercentage"
+	
+[Field: UploadTransPurchasesITEMproductsgstpercentage]
+			
+	Set as				: $Vchproductsgstpercentage;"32";if NOT $$IsEmpty:@GstSGSTRt	Then @GstSGSTRt Else "Null"
+
+	;GstSGSTRt			: $GSTClsfnSGSTRateEx;$$GetInfoFromHierarchy:$StockItemName:"StockItem":"GSTRate":@@VchDate:"GST":0:@@SGSTDutyHead
+
+	JSONTag				: "productsgstpercentage"
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;batch
+	
+[Part:PurchasetransuploadBatchallocation]
+
+
+	Line				: purchaseinventoryentriesinbatch
+
+	Repeat				: purchaseinventoryentriesinbatch : Vchpurchasebatchrepeat
+	
+
+
+[Line: purchaseinventoryentriesinbatch]
+	
+	Field				:purchasetransgodownname,purchasetransbatchname,purchasetransdestinationgodownname,purchasetransindentno,purchasetransorderno,purchasetranstrackingnumber,purchasetransamount1,purchasetransactualqty1,purchasetransbilledqty1 
+	JSONTag				: "Batch Allocation"
+						  
+[Field: purchasetransgodownname]
+			
+	Set as				: $Vchpurbatchgodownname
+
+	JSONTag				: "godownname"
+	
+[Field: purchasetransbatchname]
+			
+	Set as				: $Vchpurbatchbatchname
+
+	JSONTag				: "batchname"
+	
+[Field: purchasetransdestinationgodownname]
+			
+	Set as				: $Vchpurbatchdestinationgodownname
+
+	JSONTag				: "destinationgodownname"
+	
+[Field: purchasetransindentno]
+			
+	Set as				: $Vchpurbatchindentno
+
+	JSONTag				: "indentno"
+	
+[Field: purchasetransorderno]
+			
+	Set as				: $Vchpurbatchorderno
+
+	JSONTag				: "orderno"
+
+
+[Field: purchasetranstrackingnumber]
+			
+	Set as				: $Vchpurbatchtrackingnumber
+
+	JSONTag				: "trackingnumber"
+
+[Field: purchasetransamount1]
+			
+	Set as				: $Vchpurbathchamount
+
+	JSONTag				: "amount"
+
+[Field: purchasetransactualqty1]
+		Use:Number Field			
+	Set as				: $Vchpurbathchactualqty
+
+	JSONTag				: "actualqty"
+Format:"No Symbol ,decimal:2"
+[Field: purchasetransbilledqty1]
+			Use:number field
+	Set as				: $Vchpurbathchbilledqty
+
+	JSONTag				: "billedqty"
+Format:"No Symbol ,decimal:2"
+
+
+
+
+	
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;stock item
+
+
+;;;;;;;;;;;;;;;;
+[Collection:VchPurchasetransstockrepeat]
+	Source Collection:VCHStkPurchaseSource
+	Walk		:InventoryEntriesIn
+	Compute		:Vchpurstkvouchernumber		:$Vouchernumber	
+	Compute		:Vchpurstockitemname		:$stockitemname
+	Compute		:Vchproductdescription:$productdescription
+	Compute		:vchparent:$Parent:StockItem:$StockItemName;$parent
+	Compute		:Vchpartno:$PartNo:StockItem:$StockItemName
+	Compute		:Vchproductgodown:$godown
+;	Compute		:Vchunit:$unit
+;	Compute		:Vchproductqty:$productqty
+	Compute		:Vchproducthsn:$GSTMstHSNCode:StockItem:$StockItemName;$producthsn
+	Compute		:Vchproductuom:$BASEUNITS:stockitem:$StockItemName
+	Compute		:VchProduchsndesc:$GSTMstHSNDesc:StockItem:$StockItemName
+	Compute		:Vchproductigstpercentage:$GSTMstIGSTRate:stockitem:$StockItemName 
+	Compute		:Vchproductcgstpercentage:$GSTMstCGSTRate:stockitem:$StockItemName
+	Compute		:Vchproductsgstpercentage:$GSTMstSGSTRate:stockitem:$StockItemName
+;	Compute		:Vchtaxamount
+;	Compute		:Vchtaxableamount
+;	Compute		:productvalue
+	Compute		:Vchpurstkjrlrate			:$rate
+	Compute		:Vchpurstkjrlkamount		:$amount
+	Compute		:Vchpurstkjrlactualqty		:$actualqty
+	Compute		:Vchpurstkjrlbilledqty		:$billedqty
+	
+	Fetch:stockitemname,rate,amount,actualqty,BASEUNITS,billedqty ,Vouchernumber, Masterid ,parent,GSTMstHSNCode,GSTMstHSNDesc,GSTMstIGSTRate,GSTMstCGSTRate,GSTMstSGSTRate
+	Fetch:*.*
+
+;Filter:Vchstkjrnlnumber
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;batch in
+
+
+;;;;;;;;;;;;;;;;
+[Collection:Vchpurchasebatchrepeat]
+	
+	Source Collection:VCHStkPurchaseSource
+	Walk:AllInventoryEntries, Batch Allocations
+
+	Compute		:Vchpurbatchvouchernumber			:$Vouchernumber	
+	Compute		:Vchpurbatchstockitemname			:$stockitemname
+	Compute		:Vchpurbatchgodownname				:$godownname
+	Compute		:Vchpurbatchdestinationgodownname	:$destinationgodownname
+	;Comput		e:Vchbathchrate:$rate
+	Compute		:Vchpurbathchamount					:$amount
+	Compute		:Vchpurbathchactualqty				:$actualqty
+	Compute		:Vchpurbathchbilledqty				:$billedqty
+	Compute		:Vchpurbatchindentno				:$indentno
+	Compute		:Vchpurbatchbatchname				:$batchname
+	Compute		:Vchpurbatchorderno					:$orderno
+	Compute		:Vchpurbatchtrackingnumber			:$trackingnumber
+	
+	
+	
+	Fetch:stockitemname,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid  ,  
+	Fetch:godownname,batchname,destinationgodownname,indentno,orderno,trackingnumber,amount,actualqty,billedqty ,Masterid                   
+	
+	
+
+Filter:Vchpurbatchstkitemfilter
+
+
+[System: Formula]
+	;Vchstkjrnlnumber:$vouchernumber=#StkJrlinvoicenumber
+	Vchpurbatchstkitemfilter:$Stockitemname=#UploadTransPurchasesITEMproduct
+
+
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+[Part: UploadTransPurchasesLedger]
+	
+	Line				: UploadTransPurchasesLedger
+	
+	Repeat				: UploadTransPurchasesLedger	: VchPurchasetransAdditional
+	
+[Collection:UploadTransPurchasesLedger]
+	
+	Source Collection 	: .
+	Walk	: LEDGERENTRIES
+	
+	Fetch	: VoucherNumber,LEDGERNAME,BasicRateOfInvoiceTax,AMOUNT
+	
+	Filter	: UploadTransPurchasesLedger
+	
+[System: Formulae]
+	
+	UploadTransPurchasesLedger	: $LedgerName!=#UploadTransPurchasesITEMWisecustomername;$PARTYLEDGERNAME
+	
+	
+[Line: UploadTransPurchasesLedger]
+	
+	Field				: /*UploadTransPurchasesLedgerinvoicenumber,*/UploadTransPurchasesLedgeradditionalledger,UploadTransPurchasesLedgerparent,+
+						  UploadTransPurchasesLedgerrateofpercentage,UploadTransPurchasesLedgeradditionalledgervalue
+						  
+	JSONTag				: "vchledgerlist"
+						  
+[Field: UploadTransPurchasesLedgerinvoicenumber]
+			
+	Set as				:$Vchaddstkvouchernumber; "dd";If NOT $$IsEmpty:$VoucherNumber	Then $VoucherNumber Else "Null"
+
+	JSONTag				: "invoicenumber"
+	
+[Field: UploadTransPurchasesLedgeradditionalledger]
+			
+	Set as				: $Vchaddledgername;if NOT $$IsEmpty:$LEDGERNAME	Then $LEDGERNAME Else "Null"
+
+	JSONTag				: "additionalledger"
+	
+[Field: UploadTransPurchasesLedgerparent]
+			
+	Set as				: $Vchaddparent;"32";if NOT $$IsEmpty:$Parent:LEDGER:$LEDGERNAME	Then $Parent:LEDGER:$LEDGERNAME Else "Null"
+
+	JSONTag				: "parent"
+	
+[Field: UploadTransPurchasesLedgerrateofpercentage]
+			
+	Set as				:$Vchaddrateofpercentage ;"32";if NOT $$IsEmpty:$BasicRateOfInvoiceTax	Then $BasicRateOfInvoiceTax Else "Null"
+
+	JSONTag				: "rateofpercentage"
+	
+[Field: UploadTransPurchasesLedgeradditionalledgervalue]
+			
+	Set as				: $Vchaddadditionalledgervalue;"32";if NOT $$IsEmpty:$$AsAmount:$AMOUNT	Then $$String:$AMOUNT:"NoComma" Else "Null"
+
+	JSONTag				: "additionalledgervalue"
+
+
+
+;;;;;;;;;;;;;;;;;;;;;
+
+;;;;;;;;;;;;;;;;
+[Collection:VchPurchasetransAdditional]
+	Source Collection:VCHStkPurchaseSource
+	Walk		:LEDGERENTRIES;AllLedgerEntries
+	By		:Vchaddstkvouchernumber	:$Vouchernumber	
+	;Compute:VchPARTYLEDGERNAME:$PARTYLEDGERNAME
+	by			:Vchaddledgername				:$LEDGERNAME;$PARTYNAME
+	Compute		:Vchaddparent					:$parent:Ledger:$Ledgername
+	Compute		:Vchaddrateofpercentage			:$BasicRateOfInvoiceTax;:voucher:$vouchernumber
+	Compute		:Vchaddadditionalledgervalue	:$AMOUNT;:ledger:$ledgername
+	
+	Fetch:LEDGERNAME,BasicRateOfInvoiceTax,AMOUNT,BASICBUYERNAME,BASICBUYERADDRESS,CONSIGNEEMAILINGNAME,CONSIGNEESTATENAME,CONSIGNEEPINCODE,CONSIGNEEGSTIN,CONSIGNEECOUNTRYNAME,PARTYNAME,address,COUNTRYOFRESIDENCE,STATENAME,PLACEOFSUPPLY,stockitemname,PARTYGSTIN,rate,amount,actualqty,billedqty ,Vouchernumber, Masterid    
+
+Filter:UploadTransPurchasesLedger
+
+
+
+;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+
+
+[Object:Upload_Master_ResponsePurchasetransVouchercreate]
+	
+
+Storage:status				:String
+Collection:returncollectionpurchasetrans:returncollectionpurchasetrans
+
+[Object:returncollectionpurchasetrans]
+
+Storage:masterid			:String	
+Storage:Vouchernumber		:String
+Storage:Vouchertype  		:String
+Storage:tally_upload_status	:String
+Storage:tally_upload_message:String
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+
+

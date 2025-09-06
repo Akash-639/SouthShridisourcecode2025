@@ -1,0 +1,57 @@
+
+
+[System: UDF]
+	
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;CMP Cust;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	VIMEnableintegration		: Logical	: 2001
+	VIMCompanyCode				: String	: 2002
+	
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;F11 Config;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	VIMMSTUploadURL				: String	: 2003
+	VIMMSTDownloadURL           : String	: 2004
+	VIMTRANSUploadURL           : String	: 2005
+	VIMMSTDownloadURLStatus		: String	: 2012
+	
+	VIMTimeHrs                  : String	: 2007
+	VIMTruncateStatusFile		: Logical	: 2008
+	VIMTruncateStatusLogFile	: String	: 2009
+	
+
+	godownname					: String	: 2010
+	
+	
+	VIMTRANSDownloadURL         : String	: 2006	
+	VIMTRANSDownloadURLStatus	: String	: 2013
+	
+	VIMTRANSDownloadURLPur		: String	: 2011
+	VIMTRANSDownloadURLPurStatus: String	: 2014
+	
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+	VIMTRANSDownloadURLCRNote		: String 	: 2015
+	VIMTRANSDownloadURLCRNoteStatus	: String 	: 2016
+	VIMTRANSDownloadURLDRNote       : String 	: 2017
+	VIMTRANSDownloadURLDRNoteStatus : String 	: 2018
+	VIMTRANSDownloadURLReceipt		: String	: 2019
+	VIMTRANSDownloadURLReceiptStatus: String	: 2020
+
+	VIMpagecount  :String:8952
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;upload url
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+VIMEnableintegrationUpload		:Logical	: 6090
+VIMMSTUploadLedgergroupURL		:String		: 6097
+VIMMSTUploadLedgerURL			:String		: 6098
+VIMMSTStockgroupUploadURL		:String		: 6094
+VIMMSTStockJournalUploadURL		:String		: 6095
+VIMMSTPurchaseUploadURL	:String		: 6096
+
+
+
+

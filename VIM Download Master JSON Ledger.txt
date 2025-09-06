@@ -1,0 +1,487 @@
+
+
+
+[Collection: Download_Master_Ledger]
+	
+;	Data Source  		: File JSON : @@VIMMSTLedDownloadURL
+	Data Source  		: HTTP JSON : @@VIMMSTDownloadURL
+		
+	RemoteRequest		: HTTP_POST_Download_Master_Ledger : UTF8
+		
+	JSON Object			: Download_Master_Ledger_Response
+		
+	Client Only			: Yes
+
+[Object: Download_Master_Ledger_Response]
+
+	Storage				: tallycode		: String
+	Storage				: tallyname		: String
+	Storage				: tallyserialno	: String
+	Storage				: requesttype	: String
+	
+	Collection			: ledgerlist	: ledgerlist
+		
+[Object: ledgerlist]
+
+	Storage				: ledgername 			: String
+	Storage				: ledgercode			: String
+	Storage				: ledgergroup			: String
+	Storage				: ledgermailing			: String
+	Storage				: ledgeraddress			: String
+	Storage				: ledgercountry			: String
+	Storage				: ledgerstate			: String
+	Storage				: ledgerpincode			: String
+	Storage				: ledgermobile			: String
+	Storage				: ledgeremail			: String
+	Storage				: ledgergstin			: String
+	Storage				: ledgerpan				: String
+	Storage				: ledgerregtype			: String
+	Storage				: ledgeraccountholder	: String
+	Storage				: ledgeraccountno		: String
+	Storage				: ledgerifsc			: String
+	Storage				: ledgerbank			: String
+	Storage				: ledgerbranch			: String
+	Storage				: ledgertaxability		: String
+	Storage				: ledgerhsn				: String
+	Storage				: ledgerigst			: String
+	Storage				: ledgercgst			: String
+	Storage				: ledgersgst			: String
+	Storage				: ledgercess			: String
+	Storage				: ledgertypesupply		: String
+	Storage				: ledgertaxhead			: String
+	Storage				: ledgertypeoftax		: String
+	Storage				: ledgertaxpercentage	: String
+	Storage				: ledgercreditperiod	: String
+	Storage				: ledgercreditlimit		: String
+	Storage				: ledgerguid			: String
+	Storage				: ipaddress				: String
+	Storage				: systemname			: String
+	Storage				: createduser			: String
+	
+
+[Report: HTTP_POST_Download_Master_Ledger]
+  
+	Form  				:  HTTP_POST_Download_Master_Ledger
+	
+	Plain JSON 			: No
+	
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Download_Master_Ledger]
+	
+    Parts 				:  HTTP_POST_Download_Master_Ledger
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Download_Master_Ledger]
+
+    Lines				:  HTTP_POST_Download_Master_Ledger
+				
+	Scroll				:  Vertical
+	
+[Line: HTTP_POST_Download_Master_Ledger]
+
+	Fields 				:  JSONCMPTallyCode_Ledger,JSONCMPTallyName_Ledger,JSONCMPTallySerial_Ledger,JSONCMPTallyrequesttype_Ledger
+	
+[Field: JSONCMPTallyCode_Ledger]
+		
+	Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+	
+[Field: JSONCMPTallyName_Ledger]
+		
+	Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+	
+[Field: JSONCMPTallySerial_Ledger]
+		
+	Set As 				:  "796530204";$$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+	
+[Field:  JSONCMPTallyrequesttype_Ledger]
+		
+	Set As 				:  "LEDGER"
+				
+	JSONTag				: 	"requesttype"
+
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock Godown Import
+	
+[Function: LEDGERFunction]
+	
+	Variable	: 	ledgertallycode		: String
+	Variable	: 	ledgertallyname		: String
+	Variable	: 	ledgertallyserialno	: String
+	Variable	: 	ledgerrequesttype	: String
+	
+	Variable	: ledgername 			: String
+	Variable	: ledgercode			: String
+	Variable	: ledgergroup			: String
+	Variable	: ledgermailing			: String
+	Variable	: ledgeraddress			: String
+	Variable	: ledgercountry			: String
+	Variable	: ledgerstate			: String
+	Variable	: ledgerpincode			: String
+	Variable	: ledgermobile			: String
+	Variable	: ledgeremail			: String
+	Variable	: ledgergstin			: String
+	Variable	: ledgerpan				: String
+	Variable	: ledgerregtype			: String	
+	Variable	: ledgeraccountholder	: String
+	Variable	: ledgeraccountno		: String
+	Variable	: ledgerifsc			: String
+	Variable	: ledgerbank			: String
+	Variable	: ledgerbranch			: String
+	Variable	: ledgertaxability		: String
+	Variable	: ledgerhsn				: String
+	Variable	: ledgerigst			: String
+	Variable	: ledgercgst			: String
+	Variable	: ledgersgst			: String
+	Variable	: ledgercess			: String
+	Variable	: ledgertypesupply		: String
+	Variable	: ledgertaxhead			: String
+	Variable	: ledgertypeoftax		: String
+	Variable	: ledgertaxpercentage	: String
+	Variable	: ledgercreditperiod	: String
+	Variable	: ledgercreditlimit		: String
+	Variable	: ledgerguid			: String
+	Variable	: ledgeripaddress		: String
+	Variable	: ledgersystemname		: String
+	Variable	: ledgercreateduser		: String
+
+
+	002	: Walk Collection	: 	Download_Master_Ledger
+
+	004	: if 		: "success" = "success"
+
+	006	: Set		: ledgertallycode		: $$LocaleString:$tallycode
+	008	: Set		: ledgertallyname		: $$LocaleString:$tallyname
+	010	: Set		: ledgertallyserialno	: $$LocaleString:$tallyserialno
+	012	: Set		: ledgerrequesttype		: $$LocaleString:$requesttype
+
+	014	: Walk Collection	: 	ledgerlist
+	
+	016	: Set		: ledgername 			: $$LocaleString:$ledgername 			
+	018	: Set		: ledgercode			: $$LocaleString:$ledgercode			
+	020	: Set		: ledgergroup			: $$LocaleString:$ledgergroup			
+	022	: Set		: ledgermailing			: $$LocaleString:$ledgermailing			
+	024	: Set		: ledgeraddress			: $$LocaleString:$ledgeraddress			
+	026	: Set		: ledgercountry			: $$LocaleString:$ledgercountry			
+	028	: Set		: ledgerstate			: $$LocaleString:$ledgerstate			
+	030	: Set		: ledgerpincode			: $$LocaleString:$ledgerpincode			
+	032	: Set		: ledgermobile			: $$LocaleString:$ledgermobile			
+	034	: Set		: ledgeremail			: $$LocaleString:$ledgeremail			
+	036	: Set		: ledgergstin			: $$LocaleString:$ledgergstin			
+	038	: Set		: ledgerpan				: $$LocaleString:$ledgerpan				
+	040	: Set		: ledgerregtype			: $$LocaleString:$ledgerregtype			
+	042	: Set		: ledgeraccountholder	: $$LocaleString:$ledgeraccountholder	
+	044	: Set		: ledgeraccountno		: $$LocaleString:$ledgeraccountno		
+	046	: Set		: ledgerifsc			: $$LocaleString:$ledgerifsc			
+	048	: Set		: ledgerbank			: $$LocaleString:$ledgerbank			
+	050	: Set		: ledgerbranch			: $$LocaleString:$ledgerbranch			
+	052	: Set		: ledgertaxability		: $$LocaleString:$ledgertaxability		
+	054	: Set		: ledgerhsn				: $$LocaleString:$ledgerhsn				
+	056	: Set		: ledgerigst			: $$LocaleString:$ledgerigst			
+	058	: Set		: ledgercgst			: $$LocaleString:$ledgercgst			
+	060	: Set		: ledgersgst			: $$LocaleString:$ledgersgst			
+	062	: Set		: ledgercess			: $$LocaleString:$ledgercess			
+	064	: Set		: ledgertypesupply		: $$LocaleString:$ledgertypesupply		
+	066	: Set		: ledgertaxhead			: $$LocaleString:$ledgertaxhead			
+	068	: Set		: ledgertypeoftax		: $$LocaleString:$ledgertypeoftax		
+	070	: Set		: ledgertaxpercentage	: $$LocaleString:$ledgertaxpercentage	
+	072	: Set		: ledgercreditperiod	: $$LocaleString:$ledgercreditperiod	
+	074	: Set		: ledgercreditlimit		: $$LocaleString:$ledgercreditlimit		
+	076	: Set		: ledgerguid			: $$LocaleString:$ledgerguid			
+	078	: Set		: ledgeripaddress		: $$LocaleString:$ipaddress		
+	080	: Set		: ledgersystemname		: $$LocaleString:$systemname		
+	082	: Set		: ledgercreateduser		: $$LocaleString:$createduser	
+	
+ 	100		: NEW OBJECT	: Ledger	
+	
+	110		:	SET VALUE	: Name		: ##ledgername
+	120		:	SET VALUE	: Parent	: ##ledgergroup
+	
+	130		:   Insert Collection Object: LEDMAILINGDETAILS
+	
+	131		:   Set Value:APPLICABLEFROM:@@BooksFromDate;"1-Apr-21"
+;
+	135		: 	Set Value	: MAILINGNAME	: ##ledgermailing
+	136		:   Set Value:PINCODE:##ledgerpincode
+	137		: 	Set Value:STATE:##ledgerstate
+	137b	: 	Set Value:COUNTRY:##ledgercountry
+;;	
+;;	
+	150		:   Insert Collection Object: ADDRESS
+	
+	155		: 	Set Value	: ADDRESS	: ##ledgeraddress
+	
+	160		: 	Set Target:..
+	
+	162		: 	Set Target:..
+ 
+	
+	165		: 	Set Value	: CountryofResidence				: ##ledgercountry
+	170		: 	Set Value	: PRIORSTATENAME					: ##ledgerstate
+	175		: 	Set Value	: PINCODE  							: ##ledgerpincode
+	180		: 	Set Value	: LedgerMobile			: ##ledgermobile
+	185		: 	Set Value	: EMAIL					: ##ledgeremail
+	190		: 	Set Value	: PARTYGSTIN			: ##ledgergstin
+	195		: 	Set Value	: INCOMETAXNUMBER		: ##ledgerpan
+;	200		: 	Set Value	: PRIORSTATENAME		: ##ledgerstate
+	205		: 	Set Value	: GSTREGISTRATIONTYPE	: ##ledgerregtype
+	210		: 	Set Value	: VATDEALERTYPE			: ##ledgerregtype
+	
+	220		:   Insert Collection Object: PAYMENTDETAILS
+	
+	225		: 	Set Value	: PAYMENTFAVOURING			: ##ledgeraccountholder
+	230		: 	Set Value	: ACCOUNTNUMBER				: ##ledgeraccountno
+	235		: 	Set Value	: IFSCODE					: ##ledgerifsc
+	240		: 	Set Value	: BANKNAME					: ##ledgerbank
+	245		: 	Set Value	: TRANSACTIONNAME			: ##ledgerbank
+	250		: 	Set Value	: TRANSACTIONNAME			: "Primary"
+	255		: 	Set Value	: SETASDEFAULT				: "No"
+	260		: 	Set Value	: DEFAULTTRANSACTIONTYPE	: "Inter Bank Transfer"
+
+	265		: 	Set Target:..
+	
+	270		: 	Insert Collection Object: GSTDETAILS
+	
+	275		: 	Set Value	: ApplicableFrom: ##SVCurrentDate
+	280		: 	Set Value	: TAXABILITY	: if Not $$IsEmpty:##ledgertaxability Then ##ledgertaxability Else " Unknown"
+	285		: 	Set Value	: HSNCODE		: if Not $$IsEmpty:##ledgerhsn Then ##ledgerhsn Else ""
+
+	290		: 	Insert Collection Object: STATEWISEDETAILS
+	
+	295		:	Set Value	: StateName	: $$SysName:Any
+	
+	300		: 	Insert Collection Object: RATEDETAILS
+	
+	305		: 	Set Value	: GSTRATEDUTYHEAD		: "Integrated Tax"
+    310		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	315		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##ledgerigst Then ##ledgerigst Else ""
+	
+	320  	: Set Target:..
+		
+	325		: 	Insert Collection Object: RATEDETAILS
+	
+	330		: 	Set Value	: GSTRATEDUTYHEAD		: "Central Tax"
+    335		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	340		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##ledgercgst Then ##ledgercgst Else ""
+	
+	345  	: Set Target:..
+	
+	350		: 	Insert Collection Object: RATEDETAILS
+	
+	355		: 	Set Value	: GSTRATEDUTYHEAD		: "State Tax"
+    360		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	365		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##ledgersgst Then ##ledgersgst Else ""
+	
+	370  	: Set Target:..
+	
+	375		: 	Insert Collection Object: RATEDETAILS
+	
+	380		: 	Set Value	: GSTRATEDUTYHEAD		: "Cess"
+    385		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	390		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##ledgercess Then ##ledgercess Else ""
+	
+	400  	: Set Target:..
+	
+	410  	: Set Target:..
+	
+	420  	: Set Target:..
+	
+	430		:   Insert Collection Object: LANGUAGENAME	
+
+	440		:	SET VALUE	: Name		: if NOT $$IsEmpty:##ledgercode Then ##ledgercode Else	""
+
+	450  	: Set Target:..
+	
+	455		: 	Set Value	: GSTTYPEOFSUPPLY		: ##ledgertypesupply
+	460		: 	Set Value	: TAXTYPE				: if NOT $$IsEmpty:##ledgertaxhead Then ##ledgertaxhead Else "Others"
+	465		: 	Set Value	: GSTDUTYHEAD			: ##ledgertypeoftax
+	470		: 	Set Value	: RateOfTaxCalculation	: ##ledgertaxpercentage
+	475		: 	Set Value	: BillCreditPeriod		: ##ledgercreditperiod
+	480		: 	Set Value	: CreditLimit			: ##ledgercreditlimit
+	
+	485		: 	Set Value	: BANKACCHOLDERNAME		: ##ledgeraccountholder
+	490		: 	Set Value	: BANKDETAILS			: ##ledgeraccountno
+	495		: 	Set Value	: IFSCODE				: ##ledgerifsc
+	500		: 	Set Value	: BANKINGCONFIGBANK		: ##ledgerbank
+	505		: 	Set Value	: BANKBRANCHNAME		: ##ledgerbranch
+
+	510		: 	Set Value	: GSTApplicable			: If Not $$IsEmpty:##ledgertaxability Then " Applicable" Else " Not Applicable"
+
+	520  	: Set Target:..
+
+	5765	: Accept Alter
+	
+	List Variable:CommonVariableUpdateLedger
+	
+	5800	: If	: $$LastResult
+
+	5810 	: Set File Log On
+	5820 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5830 	: Write File Line: "*****************"
+	5840 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: No - Type: Master - Ledger : "+##ledgername+" - Status: Imported Successfully"
+	5860 	: Close Target File
+	5870 	: Set File Log Off
+	
+5870a : LIST ADD EX :  CommonVariableUpdateLedger
+5870d :  Set : CommonVariableUpdateLedger[$$LOOPINDEX].LEDGER_NAME  		: ##ledgername;$VRDATE
+5870e :  Set : CommonVariableUpdateLedger[$$LOOPINDEX].APIRESULT_STATUS		: "Success"
+5870f :  Set : CommonVariableUpdateLedger[$$LOOPINDEX].APIRESULT_Msg		: ""
+
+	5880	: Else
+
+	5910 	: Set File Log On
+	5920 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5930 	: Write File Line: "*****************"
+	5940 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Type: Master - Ledger : "+##ledgername++" - Status: "+$$LastError
+	5960 	: Close Target File
+	5970 	: Set File Log Off
+	
+5970a : LIST ADD EX :  CommonVariableUpdateLedger
+5970d :  Set : CommonVariableUpdateLedger[$$LOOPINDEX].LEDGER_NAME  		: ##ledgername;$VRDATE
+5970e :  Set : CommonVariableUpdateLedger[$$LOOPINDEX].APIRESULT_STATUS		: "Error"
+5970f :  Set : CommonVariableUpdateLedger[$$LOOPINDEX].APIRESULT_Msg		: $$LastError
+	
+	5980	: End if
+
+	6260	: End Walk
+	
+	6270	: Else	
+	
+	6280	: Msg Box	: "Out" : "Error"
+	
+	6290	: End If
+	
+	6300 	: End Walk
+;	6301:Msg Box:"In":""
+	
+	7900	: Call	: UpdateStatusLedger
+	
+[Variable: CommonVariableUpdateLedger]
+	
+	Variable	: LEDGER_NAME		: String
+	Variable	: APIRESULT_STATUS	: String
+	Variable	: APIRESULT_Msg		: String
+	
+[Collection:StatusMain_Ledger]
+	
+Data Source:Variable : CommonVariableUpdateLedger
+
+[Collection:StatusSub_Ledger]
+
+ Source Collection	: StatusMain_Ledger
+
+By		:	LEDGER_NAME			:$LEDGER_NAME
+Compute	: 	APIRESULT_Msg		:$APIRESULT_Msg
+Compute	:	APIRESULT_STATUS	:$APIRESULT_STATUS	
+
+
+;Sort:@@InvoiceNumberIncr : $VRNO2,$INVOICETYPES2
+	
+[Function:UpdateStatusLedger]
+
+200:Walk Collection:UpdateCollection_Ledger
+
+300:End Walk
+
+
+[System: Formulae]
+	
+	VIMMSTDownloadURLStatus	: $VIMMSTDownloadURLStatus:Company:##SVCurrentCompany
+
+[Collection: UpdateCollection_Ledger]
+
+Data Source:HTTP JSON : @@VIMMSTDownloadURLStatus
+RemoteRequest:UpdateApi_HTTPStatusLedger : UTF8
+SQLObject:"WebpostingResults:1"
+Client Only:Yes
+
+[Report:UpdateApi_HTTPStatusLedger]
+
+Forms:UpdateApi_HTTPStatusLedger
+
+[Form:UpdateApi_HTTPStatusLedger]
+
+Top Parts:UpdateApi_HTTPStatusLedger
+JSONTag:""
+
+[Part:UpdateApi_HTTPStatusLedger]
+
+Top Lines:UpdateApi_HTTPStatusLedger
+Scrolled:Vertical
+
+[Line:UpdateApi_HTTPStatusLedger]
+
+Left Fields:UpdateApi_ClientTypeLedger,UpdateApi__APIClientNameLedger,UpdateApi_InvoiceTypeLedger,+
+			UpdateApi_InvoiceValueLedger
+Explode:UpdateApi_StatusLedger
+
+[Field:UpdateApi_ClientTypeLedger]
+	
+Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+
+[Field:UpdateApi__APIClientNameLedger]
+
+Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+
+[Field:UpdateApi_InvoiceTypeLedger]
+
+Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+
+[Field:UpdateApi_InvoiceValueLedger]
+
+Set As 				:  "LEDGER"
+				
+	JSONTag				: 	"requesttype"
+	
+
+
+[Part:UpdateApi_StatusLedger]
+
+Top Lines:APIRESULT_STATUSLineLedger
+Repeat:APIRESULT_STATUSLineLedger:StatusSub_Ledger
+Scrolled:Vertical
+	
+
+[Line:APIRESULT_STATUSLineLedger]
+
+Left Fields:APIRESULT_STATUSLedger,APIRESULT_MsgLedger,S_INVOICETYPES2NewLedger,InvLedger
+JSONTag:"STATUSREPORTS"
+	
+
+[Field:APIRESULT_STATUSLedger]
+
+Set As:$APIRESULT_STATUS
+JSONTag:"APIRESULT_STATUS"
+
+[Field:APIRESULT_MsgLedger]
+
+Set As:$APIRESULT_Msg;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2NewLedger]
+
+Set As:$LEDGER_NAME;"Sales"
+JSONTag:"LEDGER_NAME"
+
+[Field:InvLedger]
+
+Set As:$Parent:Ledger:$LEDGER_NAME;"Sales"
+JSONTag:"LEDGER_PARENT"
+
+
+
+
+
+

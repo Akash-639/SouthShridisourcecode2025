@@ -1,0 +1,114 @@
+
+
+[Report: HTTP_POST_Upload_Master_STK_Godown]
+  
+	Form  				: HTTP_POST_Upload_Master_STK_Godown
+	Plain JSON 			: No
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Upload_Master_STK_Godown]
+	
+    Parts 				: HTTP_POST_Upload_Master_STK_Godown
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Upload_Master_STK_Godown]
+
+    Lines				: HTTP_POST_Upload_Master_STK_Godown
+	
+	Scroll				: Vertical
+	
+
+[Line: HTTP_POST_Upload_Master_STK_Godown]
+
+	Fields 				: JSONUploadCMPTallyCode_STK_Godown,JSONUploadCMPTallyName_STK_Godown,JSONUploadCMPTallySerial_STK_Godown,+
+						  JSONUploadCMPTallyrequesttype_STK_Godown
+	Explode				: JSONUpload_STK_Godown	: yes
+
+[Field: JSONUploadCMPTallyCode_STK_Godown]
+		
+	Set As 				: $VIMCompanyCode:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallycode"
+	
+[Field: JSONUploadCMPTallyName_STK_Godown]
+		
+	Set As 				: $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: "tallyname"
+	
+[Field: JSONUploadCMPTallySerial_STK_Godown]
+		
+	Set As 				: $$LicenseInfo:SerialNumber
+				
+	JSONTag				: "tallyserialno"
+	
+[Field: JSONUploadCMPTallyrequesttype_STK_Godown]
+		
+	Set As 				: "GODOWN"
+				
+	JSONTag				: "requesttype"
+	
+[Part: JSONUpload_STK_Godown]
+	
+	Lines				: JSONUpload_STK_Godown
+
+	Repeat				: JSONUpload_STK_Godown	: ListofGodowns
+
+	Scroll				: Vertical
+	
+[Line: JSONUpload_STK_Godown]
+	
+	Field				: JSONUploadSTKgodownname,JSONUploadSTKgodowncode,JSONUploadSTKgodownparent,JSONUploadSTKgodownguid,+
+						  JSONUploadSTKipaddress,JSONUploadSTKsystemname,JSONUploadSTKcreateduser
+	
+	JSONTag				: "godownlist"
+
+[Field: JSONUploadSTKgodownname]
+		
+	Set As 				: if NOT $$IsEmpty:$NAME	Then $NAME Else "Null" 
+				
+	JSONTag				: "godownname"
+	
+[Field: JSONUploadSTKgodowncode]
+		
+	Set As 				: if NOT $$IsEmpty:@NAME	Then @NAME Else "Null" 
+	
+	Name				: $..Name[2].Name
+				
+	JSONTag				: "godowncode"
+	
+[Field: JSONUploadSTKgodownparent]
+		
+	Set As 				: if NOT $$IsEmpty:$PARENT	Then $PARENT Else "Null" 
+				
+	JSONTag				: "godownparent"
+	
+[Field: JSONUploadSTKgodownguid]
+		
+	Set As 				: if NOT $$IsEmpty:$GUID	Then $GUID Else "Null" 
+				
+	JSONTag				: "godownguid"
+	
+[Field: JSONUploadSTKipaddress]
+		
+	Set As 				: $$SysInfo:IPAddress
+				
+	JSONTag				: "ipaddress"
+	
+[Field: JSONUploadSTKsystemname]
+		
+	Set As 				: $$SysInfo:SystemName
+				
+	JSONTag				: "systemname"
+	
+[Field: JSONUploadSTKcreateduser]
+		
+	Set As 				: $$SysInfo:WindowsUser
+				
+	JSONTag				: "createduser"
+
+
+
+
+
+

@@ -1,0 +1,604 @@
+
+
+[Collection: Download_Master_Stock_Item]
+	
+	;Data Source  		: File JSON : @@VIMMSTStkDownloadURL
+	Data Source  		: HTTP JSON : @@VIMMSTDownloadURL
+		
+	RemoteRequest		: HTTP_POST_Download_Master_Stock_ITEM : UTF8
+		
+	JSON Object			: Download_Master_Stock_ITEM_Response
+	
+	Client Only			: Yes
+
+[Object: Download_Master_Stock_ITEM_Response]
+
+	Storage				: tallycode		: String
+	Storage				: tallyname		: String
+	Storage				: tallyserialno	: String
+	Storage				: requesttype	: String
+	
+	Collection			: productlist	: productlist
+		
+[Object: productlist]
+
+	Storage				: productname			: String
+	Storage				: productcode			: String
+	Storage				: productgroup			: String
+	Storage				: productpartno			: String
+	Storage				: productdescription	: String
+	Storage				: productuom			: String
+	Storage				: productgst			: String
+	Storage				: producthsn			: String
+	Storage				: producthsndescription	: String
+	Storage				: producttaxable		: String
+	Storage				: productigst			: String
+	Storage				: productcgst			: String
+	Storage				: productsgst			: String
+	Storage				: productcess			: String
+	Storage				: productgroupguid		: String
+	
+	Collection			: productsellingdetails	: productsellingdetails
+	Collection			: productcostdetails	: productcostdetails
+	
+[Object: productsellingdetails]
+
+	Storage				: sellingdate			: String
+	Storage				: sellingrate			: String
+	
+[Object: productcostdetails]
+
+	Storage				: costdate				: String
+	Storage				: costrate				: String
+
+[Report: HTTP_POST_Download_Master_Stock_ITEM]
+  
+	Form  				:  HTTP_POST_Download_Master_Stock_ITEM
+	
+	Plain JSON 			: No
+	
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Download_Master_Stock_ITEM]
+	
+    Parts 				:  HTTP_POST_Download_Master_Stock_ITEM
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Download_Master_Stock_ITEM]
+
+    Lines				:  HTTP_POST_Download_Master_Stock_ITEM
+				
+	Scroll				:  Vertical
+	
+[Line: HTTP_POST_Download_Master_Stock_ITEM]
+
+	Fields 				:  JSONCMPTallyCode_Stock_ITEM,JSONCMPTallyName_Stock_ITEM,JSONCMPTallySerial_Stock_ITEM,+
+						   JSONCMPTallyrequesttype_Stock_ITEM
+	
+[Field: JSONCMPTallyCode_Stock_ITEM]
+		
+	Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+	
+[Field: JSONCMPTallyName_Stock_ITEM]
+		
+	Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+	
+[Field: JSONCMPTallySerial_Stock_ITEM]
+		
+	Set As 				:  "796530204";$$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+	
+[Field:  JSONCMPTallyrequesttype_Stock_ITEM]
+		
+	Set As 				:  "PRODUCT"
+				
+	JSONTag				: 	"requesttype"
+
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Stock ITEM Import
+
+[Function: STOCKItemFunction]
+
+	Variable	: 	STKITEMtallycode		: String
+	Variable	: 	STKITEMtallyname		: String
+	Variable	: 	STKITEMtallyserialno	: String
+	Variable	: 	STKITEMrequesttype		: String
+
+	Variable	: 	STKITEMproductname			: String
+	Variable	:   STKITEMproductcode			: String
+	Variable	:   STKITEMproductgroup			: String	
+	Variable	:   STKITEMproductpartno		: String
+	Variable	:   STKITEMproductdescription	: String
+	Variable	:   STKITEMproductuom			: String
+	Variable	:   STKITEMproductgst			: String
+	Variable	:   STKITEMproducthsn			: String
+	Variable	:   STKITEMproducthsndescription: String
+	Variable	: 	STKITEMproducttaxable		: String
+	Variable	: 	STKITEMproductigst			: String
+	Variable	: 	STKITEMproductcgst			: String
+	Variable	: 	STKITEMproductsgst			: String
+	Variable	: 	STKITEMproductcess			: String
+	Variable	: 	STKITEMproductgroupguid		: String
+	
+	Variable	: 	STKITEMsellingdate			: String
+	Variable	: 	STKITEMsellingrate			: String
+	
+	Variable	: 	STKITEMcostdate				: String
+	Variable	: 	STKITEMcostrate				: String
+
+	2000		: Walk Collection	: 	Download_Master_Stock_Item
+	
+	2010	: if 		: "success" = "success"
+	
+	2020	: Set		: STKITEMtallycode		: $$LocaleString:$tallycode
+	2030	: Set		: STKITEMtallyname		: $$LocaleString:$tallyname
+	2040	: Set		: STKITEMtallyserialno	: $$LocaleString:$tallyserialno
+	2050	: Set		: STKITEMrequesttype	: $$LocaleString:$requesttype
+
+	2060	: Walk Collection	: 	productlist
+	
+	2070	: Set		: STKITEMproductname			: $$LocaleString:$productname				
+	2080	: Set		: STKITEMproductcode			: $$LocaleString:$productcode				
+	2090	: Set		: STKITEMproductgroup			: $$LocaleString:$productgroup			
+	2100	: Set		: STKITEMproductpartno			: $$LocaleString:$productpartno			
+	2110	: Set		: STKITEMproductdescription		: $$LocaleString:$productdescription		
+	2120	: Set		: STKITEMproductuom				: $$LocaleString:$productuom				
+	2130	: Set		: STKITEMproductgst				: $$LocaleString:$productgst				
+	2140	: Set		: STKITEMproducthsn				: $$LocaleString:$producthsn	
+	2141	: Set		: STKITEMproducthsndescription	: $$LocaleString:$producthsndescription
+	2150	: Set		: STKITEMproducttaxable			: $$LocaleString:$producttaxable			
+	2160	: Set		: STKITEMproductigst			: $$LocaleString:$productigst				
+	2170	: Set		: STKITEMproductcgst			: $$LocaleString:$productcgst				
+	2180	: Set		: STKITEMproductsgst			: $$LocaleString:$productsgst				
+	2190	: Set		: STKITEMproductcess			: $$LocaleString:$productcess				
+	2200	: Set		: STKITEMproductgroupguid		: $$LocaleString:$productgroupguid		
+
+	3100	: NEW OBJECT	: Stock Item
+	
+	3110		:	SET VALUE	: Name		: ##STKITEMproductname
+	3120		:	SET VALUE	: Parent	: if NOT $$IsEmpty:##STKITEMproductgroup Then ##STKITEMproductgroup Else " Primary"
+
+	3130	: Insert Collection Object: LANGUAGENAME	
+
+	3140		:	SET VALUE	: Name		: if NOT $$IsEmpty:##STKITEMproductcode Then ##STKITEMproductcode Else	""
+
+	3150  	: Set Target:..
+	
+	3160	: Insert Collection Object: MAILINGNAME	
+
+	3170		:	SET VALUE	: MAILINGNAME		: if NOT $$IsEmpty:##STKITEMproductpartno Then ##STKITEMproductpartno Else	""
+
+	3180  	: Set Target:..
+	
+	3190		:	SET VALUE	: BASEUNITS		: ##STKITEMproductuom
+	3200		:	SET VALUE	: VATBASEUNIT	: ##STKITEMproductuom
+	3210		:	SET VALUE	: GSTAPPLICABLE	: if NOT $$isempty:##STKITEMproductgst Then " Applicable" Else " Applicable";" Not Applicable"
+	
+;	3220	: 	Insert Collection Object: HSNDETAILS
+;	
+;	3230		: 	Set Value	: HSN			: ##STKITEMproductdescription
+;	3240		: 	Set Value	: APPLICABLEFROM: ##SVCurrentDate
+;	3250		: 	Set Value	: SRCOFHSNDETAILS: if Not $$IsEmpty:##STKITEMproducttaxable Then $$LocaleString:"Specify Details Here" Else " Unknown"
+;	3260		: 	Set Value	: HSNCODE		: if Not $$IsEmpty:##STKITEMproducthsn Then ##STKITEMproducthsn Else ""
+;	
+
+	3610		: Insert Collection Object:GSTDETAILS
+	
+	3620		: 	Set Value	: APPLICABLEFROM		: ##SVCurrentDate;$$LocaleString:"1-Apr-23"
+	3630		: 	Set Value	: TAXABILITY			: $$LocaleString:"Taxable"
+	3640		: 	Set Value	: SRCOFGSTDETAILS		: $$LocaleString:"Specify Details Here"
+	
+	3650	    : 	Insert Collection Object: STATEWISEDETAILS
+	
+	3660		:	Set Value	: StateName	: $$SysName:Any
+	
+    3670		: Insert Collection Object:RATEDETAILS
+	3680		: 	Set Value	: GSTRATEDUTYHEAD		: $$LocaleString:"CGST"
+    3690		: 	Set Value	: GSTRATEVALUATIONTYPE	: $$LocaleString:"Based on Value"
+	
+	Local Formula	: GSTRATE	: $$Number:##STKITEMproductigst/$$Number:2
+;	691		: Msg Box	: ""	: $Product_GSTRate_1
+	3700		: 	Set Value	: GSTRATE				: @GSTRATE
+	3710 	: Set Target:..
+
+	3720		: Insert Collection Object:RATEDETAILS
+	3730		: 	Set Value	: GSTRATEDUTYHEAD		: $$LocaleString:"SGST/UTGST"
+    3740		: 	Set Value	: GSTRATEVALUATIONTYPE	: $$LocaleString:"Based on Value"
+	3750		: 	Set Value	: GSTRATE				: @GSTRATE
+	3760 	: Set Target:..
+
+	3770		: Insert Collection Object:RATEDETAILS
+	3780		: 	Set Value	: GSTRATEDUTYHEAD		: $$LocaleString:"IGST"
+    3790		: 	Set Value	: GSTRATEVALUATIONTYPE	: $$LocaleString:"Based on Value"
+	3800		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKITEMproductigst Then ##STKITEMproductigst Else "";$Product_GSTRate_1
+	3810 	: Set Target:..
+	
+	3820 	: Set Target:..
+	3830 	: Set Target:..
+	
+    3840		: Insert Collection Object:HSNDETAILS
+	3850		: 	Set Value	: APPLICABLEFROM		: ##SVCurrentDate;$$LocaleString:"1-Apr-23"
+    3860		: 	Set Value	: HSNCODE				:if Not $$IsEmpty:##STKITEMproducthsn Then ##STKITEMproducthsn Else ""	
+	3870		: 	Set Value	: HSN					: $$LocaleString:##STKITEMproducthsndescription;$$LocaleString:$Product_HSNSACDesc_1
+	3880		: 	Set Value	: SRCOFHSNDETAILS		: if Not $$IsEmpty:##STKITEMproducttaxable Then $$LocaleString:"Specify Details Here" Else " Unknown"	;3900 	
+	;: Set Target:...
+	3890 	: Set Target:..
+
+;
+;Set Value	: HSN			: ##STKITEMproductdescription
+;Set Value	: APPLICABLEFROM: ##SVCurrentDate
+;Set Value	: SRCOFHSNDETAILS: if Not $$IsEmpty:##STKITEMproducttaxable Then $$LocaleString:"Specify Details Here" Else " Unknown"	3900 	: Set Target:...
+;Set Value	: HSNCODE		: if Not $$IsEmpty:##STKITEMproducthsn Then ##STKITEMproducthsn Else ""	
+
+;
+;	3290	: 	Insert Collection Object: RATEDETAILS
+;	
+;	3300		: 	Set Value	: GSTRATEDUTYHEAD		: "Integrated Tax"
+;    3310		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+;	3320		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKITEMproductigst Then ##STKITEMproductigst Else ""
+;;	3321:       Msg Box:hi:##STKITEMproductigst
+; 
+;	
+;	3330  	: Set Target:..
+		
+;	3340	: 	Insert Collection Object: RATEDETAILS
+;	
+;	3350		: 	Set Value	: GSTRATEDUTYHEAD		: "Central Tax"
+;    3360		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+;	3370		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKITEMproductcgst Then ##STKITEMproductcgst Else ""
+;	
+;	3380  	: Set Target:..
+;	
+;	3390	: 	Insert Collection Object: RATEDETAILS
+;	
+;	3400		: 	Set Value	: GSTRATEDUTYHEAD		: "State Tax"
+;    3410		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+;	3420		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKITEMproductsgst Then ##STKITEMproductsgst Else ""
+;	
+;	3430  	: Set Target:..
+;	
+;	3440	: 	Insert Collection Object: RATEDETAILS
+;	
+;	3450		: 	Set Value	: GSTRATEDUTYHEAD		: "Cess"
+;    3460		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+;	3470		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKITEMproductcess Then ##STKITEMproductcess Else ""
+;	
+;	3480  	: Set Target:..
+;	
+	4210	: Walk Collection	: 	productsellingdetails
+	
+	4220	: Set		: STKITEMsellingdate			: $$LocaleString:$sellingdate				
+	4230	: Set		: STKITEMsellingrate			: $$LocaleString:$sellingrate				
+	
+	4240	: Insert Collection Object: STANDARDPRICELIST	
+
+	4250		:	SET VALUE	: Date		: ##STKITEMsellingdate
+	4260		:	SET VALUE	: Rate		: $$TgtObject:$$AsRate:##STKITEMsellingrate
+	
+	4270  	: Set Target:..
+
+
+	4280	: End Walk
+	
+	4290	: Walk Collection	: 	productcostdetails
+	
+	4300	: Set		: STKITEMcostdate				: $$LocaleString:$costdate				
+	4310	: Set		: STKITEMcostrate				: $$LocaleString:$costrate				
+	
+	4320	: Insert Collection Object: StandardCostList	
+	
+	4330		:	SET VALUE	: Date		: ##STKITEMcostdate
+	4350		:	SET VALUE	: Rate		: ($$TgtObject:($$AsRate:##STKITEMcostrate))
+
+	4360  	: Set Target:..
+	
+	4370	: End Walk
+	
+;	4380  	: Set Target:..
+	
+	5765	: Accept Alter
+	
+	List Variable:CommonVariableUpdatePRODUCT
+	
+	5800	: If	: $$LastResult
+
+	5810 	: Set File Log On
+	5820 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5830 	: Write File Line: "*****************"
+	5840 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: No - Type: Master - Stock Item : "+##STKITEMproductname+" - Status: Imported Successfully"
+	5860 	: Close Target File
+	5870 	: Set File Log Off
+	
+5870a : LIST ADD EX :  CommonVariableUpdatePRODUCT
+5870d :  Set : CommonVariableUpdatePRODUCT[$$LOOPINDEX].LEDGER_NAME  		: ##STKITEMproductname;$VRDATE
+5870e :  Set : CommonVariableUpdatePRODUCT[$$LOOPINDEX].APIRESULT_STATUS	: "Success"
+5870f :  Set : CommonVariableUpdatePRODUCT[$$LOOPINDEX].APIRESULT_Msg		: ""
+
+	5880	: Else
+
+	5910 	: Set File Log On
+	5920 	: OPEN FILE : @@currentdate_LogFile : Text : Write
+	5930 	: Write File Line: "*****************"
+	5940 	: Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Type: Master - Stock Item : "+##STKITEMproductname++" - Status: "+$$LastError
+	5960 	: Close Target File
+	5970 	: Set File Log Off
+	
+5970a : LIST ADD EX :  CommonVariableUpdatePRODUCT
+5970d :  Set : CommonVariableUpdatePRODUCT[$$LOOPINDEX].LEDGER_NAME  		: ##STKITEMproductname;$VRDATE
+5970e :  Set : CommonVariableUpdatePRODUCT[$$LOOPINDEX].APIRESULT_STATUS		: "Error"
+5970f :  Set : CommonVariableUpdatePRODUCT[$$LOOPINDEX].APIRESULT_Msg		: $$LastError
+	
+	5980	: End if
+
+	6300	: End Walk
+	
+	6310	: Else	
+	
+	6320	: Msg Box	: "Out" : "Error"
+	
+	6330	: End If
+	
+	6340 	: End Walk
+
+
+	7900	: Call	: UpdateStatusPRODUCT
+	
+	
+[Variable: CommonVariableUpdatePRODUCT]
+	
+	Variable	: LEDGER_NAME		: String
+	Variable	: APIRESULT_STATUS	: String
+	Variable	: APIRESULT_Msg		: String
+	
+[Collection:StatusMain_PRODUCT]
+	
+Data Source:Variable : CommonVariableUpdatePRODUCT
+
+[Collection:StatusSub_PRODUCT]
+
+ Source Collection	: StatusMain_PRODUCT
+
+By		:	LEDGER_NAME			:$LEDGER_NAME
+Compute	: 	APIRESULT_Msg		:$APIRESULT_Msg
+Compute	:	APIRESULT_STATUS	:$APIRESULT_STATUS	
+
+
+;Sort:@@InvoiceNumberIncr : $VRNO2,$INVOICETYPES2
+	
+[Function:UpdateStatusPRODUCT]
+
+200:Walk Collection:UpdateCollection_PRODUCT
+
+300:End Walk
+
+
+;[System: Formulae]
+;	
+;	VIMMSTDownloadURLStatus	: $VIMMSTDownloadURLStatus:Company:##SVCurrentCompany
+
+[Collection: UpdateCollection_PRODUCT]
+
+Data Source:HTTP JSON : @@VIMMSTDownloadURLStatus
+RemoteRequest:UpdateApi_HTTPStatusPRODUCT : UTF8
+SQLObject:"WebpostingResults:1"
+Client Only:Yes
+
+[Report:UpdateApi_HTTPStatusPRODUCT]
+
+Forms:UpdateApi_HTTPStatusPRODUCT
+
+[Form:UpdateApi_HTTPStatusPRODUCT]
+
+Top Parts:UpdateApi_HTTPStatusPRODUCT
+JSONTag:""
+
+[Part:UpdateApi_HTTPStatusPRODUCT]
+
+Top Lines:UpdateApi_HTTPStatusPRODUCT
+Scrolled:Vertical
+
+[Line:UpdateApi_HTTPStatusPRODUCT]
+
+Left Fields:UpdateApi_ClientTypePRODUCT,UpdateApi__APIClientNamePRODUCT,UpdateApi_InvoiceTypePRODUCT,+
+			UpdateApi_InvoiceValuePRODUCT
+Explode:UpdateApi_StatusPRODUCT
+
+[Field:UpdateApi_ClientTypePRODUCT]
+	
+Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+
+[Field:UpdateApi__APIClientNamePRODUCT]
+
+Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+
+[Field:UpdateApi_InvoiceTypePRODUCT]
+
+Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+
+[Field:UpdateApi_InvoiceValuePRODUCT]
+
+Set As 				:  "PRODUCT"
+				
+	JSONTag				: 	"requesttype"
+	
+
+
+[Part:UpdateApi_StatusPRODUCT]
+
+Top Lines:APIRESULT_STATUSLinePRODUCT
+Repeat:APIRESULT_STATUSLinePRODUCT:StatusSub_PRODUCT
+Scrolled:Vertical
+	
+
+[Line:APIRESULT_STATUSLinePRODUCT]
+
+Left Fields:APIRESULT_STATUSPRODUCT,APIRESULT_MsgPRODUCT,S_INVOICETYPES2NewPRODUCT,InvstkPRODUCT
+JSONTag:"STATUSREPORTS"
+	
+
+[Field:APIRESULT_STATUSPRODUCT]
+
+Set As:$APIRESULT_STATUS
+JSONTag:"APIRESULT_STATUS"
+
+[Field:APIRESULT_MsgPRODUCT]
+
+Set As:$APIRESULT_Msg;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2NewPRODUCT]
+
+Set As:$LEDGER_NAME;"Sales"
+JSONTag:"PRODUCT_NAME"
+
+[Field:InvstkPRODUCT]
+
+Set As:$Parent:Ledger:$LEDGER_NAME;"Sales"
+JSONTag:"PRODUCT_PARENT"
+
+/*	
+[Function: STOCKItemFunction]
+	
+	Parameter	: STKITEMproductname	: String
+	Parameter	: STKITEMproductcode	: String
+	Parameter	: STKITEMproductgroup	: String
+
+	
+	100		: NEW OBJECT	: Stock Item
+	
+	110		:	SET VALUE	: Name		: ##STKITEMproductname
+	120		:	SET VALUE	: Parent	: if NOT $$IsEmpty:##STKITEMproductgroup Then ##STKITEMproductgroup Else " Primary"
+
+	130		: Insert Collection Object: LANGUAGENAME	
+
+	140		:	SET VALUE	: Name		: if NOT $$IsEmpty:##STKITEMproductcode Then ##STKITEMproductcode Else	""
+
+	150  	: Set Target:..
+	
+	160		: Insert Collection Object: MAILINGNAME	
+
+	170		:	SET VALUE	: MAILINGNAME		: if NOT $$IsEmpty:##STKITEMproductpartno Then ##STKITEMproductpartno Else	""
+
+	180  	: Set Target:..
+	
+	190		:	SET VALUE	: BASEUNITS		: ##STKITEMproductuom
+	200		:	SET VALUE	: VATBASEUNIT	: ##STKITEMproductuom
+	210		:	SET VALUE	: GSTAPPLICABLE	: if NOT $$isempty:##STKITEMproductgst Then " Applicable" Else " Not Applicable"
+	
+	220		: 	Insert Collection Object: GSTDETAILS
+	
+	230		: 	Set Value	: HSN			: ##STKITEMproductdescription
+	240		: 	Set Value	: ApplicableFrom: ##SVCurrentDate
+	250		: 	Set Value	: TAXABILITY	: if Not $$IsEmpty:##STKITEMproducttaxable Then ##STKITEMproducttaxable Else " Unknown"
+	260		: 	Set Value	: HSNCODE		: if Not $$IsEmpty:##STKITEMproducthsn Then ##STKITEMproducthsn Else ""
+
+	270		: 	Insert Collection Object: STATEWISEDETAILS
+	
+	280		:	Set Value	: StateName	: $$SysName:Any
+	
+	290		: 	Insert Collection Object: RATEDETAILS
+	
+	300		: 	Set Value	: GSTRATEDUTYHEAD		: "Integrated Tax"
+    310		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	320		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKITEMproductigst Then ##STKITEMproductigst Else ""
+	
+	330  	: Set Target:..
+		
+	340		: 	Insert Collection Object: RATEDETAILS
+	
+	350		: 	Set Value	: GSTRATEDUTYHEAD		: "Central Tax"
+    360		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	370		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKITEMproductcgst Then ##STKITEMproductcgst Else ""
+	
+	380  	: Set Target:..
+	
+	390		: 	Insert Collection Object: RATEDETAILS
+	
+	400		: 	Set Value	: GSTRATEDUTYHEAD		: "State Tax"
+    410		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	420		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKITEMproductsgst Then ##STKITEMproductsgst Else ""
+	
+	430  	: Set Target:..
+	
+	440		: 	Insert Collection Object: RATEDETAILS
+	
+	450		: 	Set Value	: GSTRATEDUTYHEAD		: "Cess"
+    460		: 	Set Value	: GSTRATEVALUATIONTYPE	: "Based on Value"
+	470		: 	Set Value	: GSTRATE				: if Not $$IsEmpty:##STKITEMproductcess Then ##STKITEMproductcess Else ""
+	
+	480  	: Set Target:..
+	
+	490  	: Set Target:...
+	
+;	500  	: Set Target:..
+
+;	505		: Walk Collection	: productsellingdetails
+;Variable:Rate123:String
+;	505:Set	:Rate123:@@Rate
+;	510		: Insert Collection Object: StandardCostList	
+;	520		:	SET VALUE	: Date		: "1-Apr-2020";##STKITEMcostdate
+;	525		: Msg Box:##Rate123: ##STKITEMcostrate+"/"+##STKITEMproductuom
+;	530		:	SET VALUE	: Rate		: ##Rate123;$$String:##STKITEMcostrate+$$String:"/"+$$String:##STKITEMproductuom
+;
+;	540  	: Set Target:..
+;	
+;	545		: End Walk
+;	
+;	505		: Walk Collection	: StandardCostList
+;	
+;	550		: Insert Collection Object: STANDARDPRICELIST	
+;
+;	560		:	SET VALUE	: Date		: ""
+;	570		:	SET VALUE	: Rate		: ""
+;	
+;	545		: End Walk
+;
+;	580  	: Set Target:..
+
+
+1765		: Create TARGET
+	
+1800: if:$$LastResult ; ##setLastError1='' ;$$LastError='' ;$$lastresult="yes"
+
+1810 : Set File Log On
+1820 : OPEN FILE : @@currentdate_LogFile : Text : Write
+1830 : Write File Line: "*****************"
+1840 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: No - Type: Master - Stock Item : "+##STKITEMproductname+" - Status: Imported Successfully"
+1860 : Close Target File
+1870 : Set File Log Off
+
+1880: Else
+
+1910 : Set File Log On
+1920 : OPEN FILE : @@currentdate_LogFile : Text : Write
+1930 : Write File Line: "*****************"
+1940 : Write File Line: "["+@@currentDate+" "+$$SysInfo:SystemTimeHMS+"] Error: Yes - Type: Master - Stock Item : "+##STKITEMproductname++" - Status: "+$$LastError
+1960 : Close Target File
+1970 : Set File Log Off
+
+1980: end if
+
+*/
+
+[System:Formulae]
+	
+	currentDate 				: $$LocaleString:$$SysInfo:SYSTEMDATE
+	TallyDefaultAppPath			: $$SysInfo:ApplicationPath	
+	currentdate_LogFile   		: @@TallyDefaultAppPath+"\"+@@currentDate+".log"
+
+
+
+
+
+

@@ -1,0 +1,308 @@
+
+
+
+[Report: HTTP_POST_Upload_Master_LedGroup]
+  
+	Form  				: HTTP_POST_Upload_Master_LedGroup
+	Plain JSON 			: No
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Upload_Master_LedGroup]
+	
+    Parts 				: HTTP_POST_Upload_Master_LedGroup
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Upload_Master_LedGroup]
+
+    Lines				: HTTP_POST_Upload_Master_LedGroup
+	
+	Scroll				: Vertical
+	
+
+[Line: HTTP_POST_Upload_Master_LedGroup]
+
+	Fields 				: JSONUploadCMPTallyCode_LedGroup,JSONUploadCMPTallyName_LedGroup,JSONUploadCMPTallySerial_LedGroup,+
+						  JSONUploadCMPTallyrequesttype_LedGroup
+	Explode				: JSONUploadLEDGERGROUP	: yes
+
+[Field: JSONUploadCMPTallyCode_LedGroup]
+		
+	Set As 				: $VIMCompanyCode:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallycode"
+	
+[Field: JSONUploadCMPTallyName_LedGroup]
+		
+	Set As 				: $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: "tallyname"
+	
+[Field: JSONUploadCMPTallySerial_LedGroup]
+		
+	Set As 				: $$LicenseInfo:SerialNumber
+				
+	JSONTag				: "tallyserialno"
+	
+[Field: JSONUploadCMPTallyrequesttype_LedGroup]
+		
+	Set As 				: "LEDGERGROUP"
+				
+	JSONTag				: "requesttype"
+	
+[Part: JSONUploadLEDGERGROUP]
+	
+	Lines				: JSONUploadLEDGERGROUP
+
+	Repeat				: JSONUploadLEDGERGROUP	: ListofGroups
+
+	Scroll				: Vertical
+	
+[Line: JSONUploadLEDGERGROUP]
+	
+	Field				: JSONUploadledgergroupname,JSONUploadledgergroupcode,JSONUploadledgergroupparent,JSONUploadledgertaxabilityGROUP,+
+						  JSONUploadledgerhsnGROUP,JSONUploadledgerigstGROUP,JSONUploadledgercgstGROUP,JSONUploadledgersgstGROUP,+
+						  JSONUploadledgercessGROUP,+
+						  JSONUploadledgergroupguidGROUP,JSONUploadipaddressGROUP,JSONUploadsystemnameGROUP,JSONUploadcreateduserGROUP
+	
+	JSONTag				: "ledgergrouplist"
+	
+[Field: JSONUploadledgergroupname]
+		
+	Set As 				: if NOT $$IsEmpty:$NAME	Then $NAME Else "Null" 
+				
+	JSONTag				: "ledgergroupname"
+	
+[Field: JSONUploadledgergroupcode]
+		
+	Set As 				: if NOT $$IsEmpty:@NAME	Then @NAME Else "Null"
+
+	Name				: $..Name[2].Name
+
+	JSONTag				: "ledgergroupcode"
+	
+	
+[Field: JSONUploadledgergroupparent]
+		
+	Set As 				: if NOT $$IsEmpty:$PARENT	Then $PARENT Else "Null"
+				
+	JSONTag				: "ledgergroupparent"
+	
+[Field: JSONUploadledgertaxabilityGROUP]
+		
+	Set As 				: "Null"
+				
+	JSONTag				: "ledgertaxability"
+	
+[Field: JSONUploadledgerhsnGROUP]
+		
+	Set As 				: "Null"
+				
+	JSONTag				: "ledgerhsn"
+	
+[Field: JSONUploadledgerigstGROUP]
+		
+	Set As 				: "Null"
+				
+	JSONTag				: "ledgerigst"
+	
+[Field: JSONUploadledgercgstGROUP]
+		
+	Set As 				: "Null"
+				
+	JSONTag				: "ledgercgst"
+	
+[Field: JSONUploadledgersgstGROUP]
+		
+	Set As 				: "Null"
+				
+	JSONTag				: "ledgersgst"
+	
+[Field: JSONUploadledgercessGROUP]
+		
+	Set As 				: "Null"
+				
+	JSONTag				: "ledgercess"
+	
+[Field: JSONUploadledgergroupguidGROUP]
+		
+	Set As 				: if NOT $$IsEmpty:$GUID	Then $GUID Else "Null"
+				
+	JSONTag				: "ledgergroupguid"
+	
+[Field: JSONUploadipaddressGROUP]
+		
+	Set As 				: $$SysInfo:IPAddress
+				
+	JSONTag				: "ipaddress"
+	
+[Field: JSONUploadsystemnameGROUP]
+		
+	Set As 				: $$SysInfo:SystemName
+				
+	JSONTag				: "systemname"
+	
+[Field: JSONUploadcreateduserGROUP]
+		
+	Set As 				: $$SysInfo:WindowsUser
+				
+	JSONTag				: "createduser"
+
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;
+;
+;[Report: HTTP_POST_Upload_Master_LedGroup]
+;  
+;	Form  				: HTTP_POST_Upload_Master_LedGroup
+;	Plain JSON 			: No
+;	Export Empty Fields	: Yes
+;		
+;[Form: HTTP_POST_Upload_Master_LedGroup]
+;	
+;    Parts 				: HTTP_POST_Upload_Master_LedGroup
+;	JSONTag				: ""
+;	
+;[Part: HTTP_POST_Upload_Master_LedGroup]
+;
+;    Lines				: HTTP_POST_Upload_Master_LedGroup
+;	
+;	Scroll				: Vertical
+;	
+;
+;[Line: HTTP_POST_Upload_Master_LedGroup]
+;
+;	Fields 				: JSONUploadCMPTallyCode_LedGroup,JSONUploadCMPTallyName_LedGroup,JSONUploadCMPTallySerial_LedGroup,+
+;						  JSONUploadCMPTallyrequesttype_LedGroup
+;	Explode				: JSONUploadLEDGERGROUP	: yes
+;
+;[Field: JSONUploadCMPTallyCode_LedGroup]
+;		
+;	Set As 				: $VIMCompanyCode:Company:##SVCurrentCompany
+;	
+;	JSONTag				: "tallycode"
+;	
+;[Field: JSONUploadCMPTallyName_LedGroup]
+;		
+;	Set As 				: $Name:Company:##SVCurrentCompany
+;				
+;	JSONTag				: "tallyname"
+;	
+;[Field: JSONUploadCMPTallySerial_LedGroup]
+;		
+;	Set As 				: $$LicenseInfo:SerialNumber
+;				
+;	JSONTag				: "tallyserialno"
+;	
+;[Field: JSONUploadCMPTallyrequesttype_LedGroup]
+;		
+;	Set As 				: "LEDGERGROUP"
+;				
+;	JSONTag				: "requesttype"
+;	
+;[Part: JSONUploadLEDGERGROUP]
+;	
+;	Lines				: JSONUploadLEDGERGROUP
+;
+;	Repeat				: JSONUploadLEDGERGROUP	: ListofGroups
+;
+;	Scroll				: Vertical
+;	
+;[Line: JSONUploadLEDGERGROUP]
+;	
+;	Field				: JSONUploadledgergroupname,JSONUploadledgergroupcode,JSONUploadledgergroupparent,JSONUploadledgertaxabilityGROUP,+
+;						  JSONUploadledgerhsnGROUP,JSONUploadledgerigstGROUP,JSONUploadledgercgstGROUP,JSONUploadledgersgstGROUP,+
+;						  JSONUploadledgercessGROUP,+
+;						  JSONUploadledgergroupguidGROUP,JSONUploadipaddressGROUP,JSONUploadsystemnameGROUP,JSONUploadcreateduserGROUP
+;	
+;	JSONTag				: "ledgergrouplist"
+;	
+;[Field: JSONUploadledgergroupname]
+;		
+;	Set As 				: if NOT $$IsEmpty:$NAME	Then $NAME Else "Null" 
+;				
+;	JSONTag				: "ledgergroupname"
+;	
+;[Field: JSONUploadledgergroupcode]
+;		
+;	Set As 				: if NOT $$IsEmpty:@NAME	Then @NAME Else "Null"
+;
+;	Name				: $..Name[2].Name
+;
+;	JSONTag				: "ledgergroupcode"
+;	
+;	
+;[Field: JSONUploadledgergroupparent]
+;		
+;	Set As 				: if NOT $$IsEmpty:$PARENT	Then $PARENT Else "Null"
+;				
+;	JSONTag				: "ledgergroupparent"
+;	
+;[Field: JSONUploadledgertaxabilityGROUP]
+;		
+;	Set As 				: "Null"
+;				
+;	JSONTag				: "ledgertaxability"
+;	
+;[Field: JSONUploadledgerhsnGROUP]
+;		
+;	Set As 				: "Null"
+;				
+;	JSONTag				: "ledgerhsn"
+;	
+;[Field: JSONUploadledgerigstGROUP]
+;		
+;	Set As 				: "Null"
+;				
+;	JSONTag				: "ledgerigst"
+;	
+;[Field: JSONUploadledgercgstGROUP]
+;		
+;	Set As 				: "Null"
+;				
+;	JSONTag				: "ledgercgst"
+;	
+;[Field: JSONUploadledgersgstGROUP]
+;		
+;	Set As 				: "Null"
+;				
+;	JSONTag				: "ledgersgst"
+;	
+;[Field: JSONUploadledgercessGROUP]
+;		
+;	Set As 				: "Null"
+;				
+;	JSONTag				: "ledgercess"
+;	
+;[Field: JSONUploadledgergroupguidGROUP]
+;		
+;	Set As 				: if NOT $$IsEmpty:$GUID	Then $GUID Else "Null"
+;				
+;	JSONTag				: "ledgergroupguid"
+;	
+;[Field: JSONUploadipaddressGROUP]
+;		
+;	Set As 				: $$SysInfo:IPAddress
+;				
+;	JSONTag				: "ipaddress"
+;	
+;[Field: JSONUploadsystemnameGROUP]
+;		
+;	Set As 				: $$SysInfo:SystemName
+;				
+;	JSONTag				: "systemname"
+;	
+;[Field: JSONUploadcreateduserGROUP]
+;		
+;	Set As 				: $$SysInfo:WindowsUser
+;				
+;	JSONTag				: "createduser"
+;
+;
+;
+
+
+
+

@@ -1,0 +1,152 @@
+[Function:UpdateStatus_DR]
+
+Parameter:Download_TRANS_invoicenumber:String
+Parameter:Download_TRANS_invoicedate:String
+
+
+200:Walk Collection:UpdateCollection_Main_DR
+300:End Walk
+
+[System: Formulae]
+	
+	VIMTRANSDownloadURLStatus	: $VIMTRANSDownloadURLStatus:Company:##SVCurrentCompany
+
+[Collection:UpdateCollection_Main_DR]
+
+Data Source:HTTP JSON : @@VIMTRANSDownloadURLDRNoteStatus
+;"http://192.168.0.146/ntc_baba_temple/public/api/getstatus"
+;"http://mazedemo.3utilities.com:8080/texcel/public/api/getstatus"
+;					"http://localhost/texcel/public/api/getstatus"
+;"https://epic.talentproindia.com/INVOICEAPI/InvoiceStaffingAPI.svc/BULKINVOICEANDVOUCHER_STATUSLIST"
+RemoteRequest:UpdateApi_HTTPRequestResponseData_DR : UTF8
+SQLObject:"WebpostingResults:1"
+Client Only:Yes
+
+[Report:UpdateApi_HTTPRequestResponseData_DR]
+
+Forms:UpdateApi_HTTPRequestResponseData_DR
+
+[Form:UpdateApi_HTTPRequestResponseData_DR]
+
+Top Parts:UpdateApi_HTTPRequestResponseData_DR
+JSONTag:""
+
+[Part:UpdateApi_HTTPRequestResponseData_DR]
+
+Top Lines:UpdateApi_HTTPRequestData_distributor_code_DR
+Scrolled:Vertical
+
+[Line:UpdateApi_HTTPRequestData_distributor_code_DR]
+
+Left Fields:UpdateApi_ClientType_DR,UpdateApi__APIClientName_DR,UpdateApi_InvoiceType_DR,+
+			UpdateApi_InvoiceValue_DR;,UpdateApi_APISessionID
+Explode:UpdateApi_Status_DR
+;Left Fields:STATUSRETURNSESSIONID
+
+[Field:UpdateApi_ClientType_DR]
+	
+Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+
+[Field:UpdateApi__APIClientName_DR]
+
+Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+
+[Field:UpdateApi_InvoiceType_DR]
+
+Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+
+[Field:UpdateApi_InvoiceValue_DR]
+
+Set As 				:  "DEBITNOTE"
+				
+	JSONTag				: 	"requesttype"
+
+;[Field:UpdateApi_APISessionID]
+;
+;Set:$$String:##APISessionIDVar
+;XMLTag:"APISessionID"
+;
+;[Field:STATUSRETURNSESSIONID]
+;Set:$$String:##APISessionIDVar
+;XMLTag:"STATUSRETURNSESSIONID"
+
+[Part:UpdateApi_Status_DR]
+
+Top Lines:APIRESULT_STATUSLine_DR
+Repeat:APIRESULT_STATUSLine_DR:ReadVoucherUpdateFile1_DR
+Scrolled:Vertical
+
+[Collection:ReadVoucherUpdateFileMain_DR]
+	
+Data Source:Variable : CommonVariableUpdate_DR
+
+[Collection:ReadVoucherUpdateFile1_DR]
+
+ Source Collection	: ReadVoucherUpdateFileMain_DR
+
+;By:invoicenumber:##Download_TRANS_invoicenumber;$invoicenumber
+;Method:APIRESULT_STATUS2:$APIRESULT_STATUS2
+;Method:VRDATE2:$VRDATE2
+;Method:INVOICETYPES2:$INVOICETYPES2
+;Aggr Method:INVOICETYPES3:Sum:if $APIRESULT_STATUS2="Success" then 1 else 0
+;Aggr Method:INVOICETYPES5:Sum:if $APIRESULT_STATUS2!="Success" then 1 else 0
+By		:	VRNO				:$VRNo
+Compute	: 	APIRESULT_Msg		:$APIRESULT_Msg
+Compute	:	INVOICETYPES		:$INVOICETYPES
+Compute	:	VRDATE				:$VRDATE
+Compute	:	APIRESULT_STATUS	:$APIRESULT_STATUS	
+
+
+Sort:@@InvoiceNumberIncr : $VRNO2,$INVOICETYPES2
+
+
+[Line:APIRESULT_STATUSLine_DR]
+
+Left Fields:APIRESULT_STATUS_DR,APIRESULT_Msg_DR,S_INVOICETYPES2New_DR,VRDATE_DR,VRNOField_DR
+JSONTag:"STATUSREPORTS"
+
+;VRNo
+;INVOICETYPES
+;VRDATE
+;APIRESULT_STATUS	
+
+[Field:APIRESULT_STATUS_DR]
+
+Set As:$APIRESULT_STATUS_DR;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_STATUS"
+
+[Field:APIRESULT_Msg_DR]
+
+Set As:$APIRESULT_Msg;"Sucess";$APIRESULT_STATUS2
+JSONTag:"APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2New_DR]
+
+Set As:$INVOICETYPES;"Sales"
+JSONTag:"INVOICETYPES"
+
+[Field:VRDATE_DR]
+
+Set as:$VRDATE;##Download_TRANS_invoicedate
+JSONTag:"VRDATE"
+
+[Field:VRNOField_DR]
+
+Set as:$VRNo;##Download_TRANS_invoicenumber
+JSONTag:"VRNO"
+
+
+
+
+
+
+
+
+
+
